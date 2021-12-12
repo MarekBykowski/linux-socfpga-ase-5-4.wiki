@@ -5,4 +5,6 @@ Welcome to the Intel Xen wiki for a windowed controlled "address span extender"
 [Build instructions](Build-instructions)  
 [Release notes](Release-notes)  
 [TODOs](Todos)  
-[Changelog](Changelog)
+[Changelog](Changelog)  
+   
+[Lab instructions for connecting to board](Lab-instructions-for-S10-Board)  
