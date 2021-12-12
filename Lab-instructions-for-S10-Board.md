@@ -19,18 +19,14 @@ lab.kernelgeek.org SSH port 43022
 ## Environment setup
 In order to use JTAG and Quartus tools for FSBL insertion into a bitstream, as well as ARM-DS license, the following environment variables and paths are required:
 
-`export LM_LICENSE_FILE=/opt/licenses/1c697aa15213_1633080370574.dat`
-
-`export QUARTUS_ROOTDIR=/opt/intelFPGA_pro/21.3/quartus`
-
-`export PATH=/opt/linaro/bin:$QUARTUS_ROOTDIR/bin:$PATH`
-
-`export PATH=/opt/riscv-none-embed-gcc/8.3.0-1.1/bin:$PATH`
-
-`export PATH=/opt/eclipse:$PATH`
-
-`export PATH=$QUARTUS_ROOTDIR/../syscon/bin:$PATH`
-
+```
+export LM_LICENSE_FILE=/opt/licenses/1c697aa15213_1633080370574.dat
+export QUARTUS_ROOTDIR=/opt/intelFPGA_pro/21.3/quartus
+export PATH=/opt/linaro/bin:$QUARTUS_ROOTDIR/bin:$PATH
+export PATH=/opt/riscv-none-embed-gcc/8.3.0-1.1/bin:$PATH
+export PATH=/opt/eclipse:$PATH
+export PATH=$QUARTUS_ROOTDIR/../syscon/bin:$PATH
+```
 
 ## Connecting to the board.
 The board is a shared resource, and there is only one of them.  Please ensure that nobody else is using the board through _[tbd mechanism - calendar? Teams?]_
@@ -57,108 +53,69 @@ And then load the bitstream of your choice with the Quartus programming tools.
 ## U-boot Environment
 A default environment is setup on the board.  The environment is stored in a sector of the SD card and remains constant over boots.  The following environment variables have been setup as reference - the bold ones at the top are the most likely to be adjusted during testing and development, but feel free to change things as needed.  If an environment is important, please save it to a file also, as instructed in “Saving a u-boot environment to a file on the SD card”:
 
-`bootcmd=setenv ipaddr 192.168.1.223; setenv serverip 192.168.1.43; bridge enable; tftp 0x0c100000 ase_s10/ase.bin; go 0x0c100000; tftp ${loadaddr} ase_s10/${bootfile}; run mmcfitboot`
-
-`bootargs=earlycon panic=-1 root=/dev/nfs rw nfsroot=192.168.1.43:/nfs/gc/rootfs,nolock,vers=4,tcp ip=dhcp`
-
-`bootfile=kernel.itb`
-
-`baudrate=115200`
-
-`board_id=0`
-
-`bootdelay=5`
-
-`bootimagesize=0x01F00000`
-
-`fatscript=if fatload mmc 0:1 ${scriptaddr} ${scriptfile};then source ${scriptaddr}:script; fi`
-
-`fdt_addr=8000000`
-
-`fdtcontroladdr=7fa3e520`
-
-`fdtimage=socfpga_stratix10_socdk.dtb`
-
-`fdtimagesize=0x00010000`
-
-`linux_qspi_enable=if sf probe; then echo Enabling QSPI at Linux DTB...;fdt addr ${fdt_addr}; fdt resize;fdt set /soc/spi@ff8d2000 status okay;if fdt set 
-/soc/clocks/qspi-clk clock-frequency ${qspi_clock}; i`
-
-`loadaddr=0x2000000`
-
-`mmcboot=setenv bootargs earlycon panic=-1 root=${mmcroot} rw rootwait;booti ${loadaddr} - ${fdt_addr}`
-
-`mmcfitboot=bootm ${loadaddr}`
-
-`mmcfitload=mmc rescan;load mmc 0:1 ${loadaddr} ${bootfile}`
-
-`mmcload=mmc rescan;load mmc 0:1 ${loadaddr} ${bootfile};load mmc 0:1 ${fdt_addr} ${fdtimage}`
-
-`mmcroot=/dev/mmcblk0p2`
-
-`nandboot=setenv bootargs earlycon panic=-1 root=${nandroot} rw rootwait rootfstype=jffs2; booti ${loadaddr} - ${fdt_addr}`
-
-`nandfitboot=setenv bootargs earlycon panic=-1 root=${nandroot} rw rootwait rootfstype=jffs2; `
-
-`nfsroot=/nfs/gc/rootfs`
-
-`bootm ${loadaddr}`
-
-`nandfitload=nand read ${loadaddr} kernel`
-
-`nandload=nand read ${loadaddr} kernel; nand read ${fdt_addr} dtb`
-
-`nandroot=/dev/mtdblock5`
-
-`qspi_clock=<0x17d78400>`
-
-`qspiboot=setenv bootargs earlycon root=/dev/mtdblock1 rw rootfstype=jffs2 rootwait;booti ${loadaddr} - ${fdt_addr}`
-
-`qspibootimageaddr=0x020E0000`
-
-`qspifdtaddr=0x020D0000`
-
-`qspifitboot=setenv bootargs earlycon root=/dev/mtdblock1 rw rootfstype=jffs2 rootwait;bootm ${loadaddr}`
-
-`qspifitload=sf read ${loadaddr} ${qspibootimageaddr} ${bootimagesize}`
-
-`qspiload=sf read ${loadaddr} ${qspibootimageaddr} ${bootimagesize};sf read ${fdt_addr} ${qspifdtaddr} ${fdtimagesize}`
-
-`rsu_log_level=7`
-
-`rsu_status=rsu dtb; rsu display_dcmf_version; rsu display_dcmf_status; rsu display_max_retry`
-
-`scriptaddr=0x02100000`
-
-`scriptfile=u-boot.scr`
-
-`smc_fid_rd=0xC2000007`
-
-`smc_fid_upd=0xC2000009`
-
-`smc_fid_wr=0xC2000008`
-
-`socfpga_legacy_reset_compat=1`
-
-`stderr=serial0@ffc02000`
-
-`stdin=serial0@ffc02000`
-
-`stdout=serial0@ffc02000`
+```
+bootcmd=setenv ipaddr 192.168.1.223; setenv serverip 192.168.1.43; bridge enable; tftp 0x0c100000 ase_s10/ase.bin; go 0x0c100000; tftp ${loadaddr} ase_s10/${bootfile}; run mmcfitboot
+bootargs=earlycon panic=-1 root=/dev/nfs rw nfsroot=192.168.1.43:/nfs/gc/rootfs,nolock,vers=4,tcp ip=dhcp
+bootfile=kernel.itb
+baudrate=115200
+board_id=0
+bootdelay=5
+bootimagesize=0x01F00000
+fatscript=if fatload mmc 0:1 ${scriptaddr} ${scriptfile};then source ${scriptaddr}:script; fi
+fdt_addr=8000000
+fdtcontroladdr=7fa3e520
+fdtimage=socfpga_stratix10_socdk.dtb
+fdtimagesize=0x00010000
+linux_qspi_enable=if sf probe; then echo Enabling QSPI at Linux DTB...;fdt addr ${fdt_addr}; fdt resize;fdt set /soc/spi@ff8d2000 status okay;if fdt set 
+/soc/clocks/qspi-clk clock-frequency ${qspi_clock}; 
+loadaddr=0x2000000
+mmcboot=setenv bootargs earlycon panic=-1 root=${mmcroot} rw rootwait;booti ${loadaddr} - ${fdt_addr}
+mmcfitboot=bootm ${loadaddr}
+mmcfitload=mmc rescan;load mmc 0:1 ${loadaddr} ${bootfile}
+mmcload=mmc rescan;load mmc 0:1 ${loadaddr} ${bootfile};load mmc 0:1 ${fdt_addr} ${fdtimage}
+mmcroot=/dev/mmcblk0p2
+nandboot=setenv bootargs earlycon panic=-1 root=${nandroot} rw rootwait rootfstype=jffs2; booti ${loadaddr} - ${fdt_addr}
+nandfitboot=setenv bootargs earlycon panic=-1 root=${nandroot} rw rootwait rootfstype=jffs2;
+nfsroot=/nfs/gc/rootfs
+bootm ${loadaddr}
+nandfitload=nand read ${loadaddr} kernel
+nandload=nand read ${loadaddr} kernel; nand read ${fdt_addr} dtb
+nandroot=/dev/mtdblock5
+qspi_clock=<0x17d78400>
+qspiboot=setenv bootargs earlycon root=/dev/mtdblock1 rw rootfstype=jffs2 rootwait;booti ${loadaddr} - ${fdt_addr}
+qspibootimageaddr=0x020E0000
+qspifdtaddr=0x020D0000
+qspifitboot=setenv bootargs earlycon root=/dev/mtdblock1 rw rootfstype=jffs2 rootwait;bootm ${loadaddr}
+qspifitload=sf read ${loadaddr} ${qspibootimageaddr} ${bootimagesize}
+qspiload=sf read ${loadaddr} ${qspibootimageaddr} ${bootimagesize};sf read ${fdt_addr} ${qspifdtaddr} ${fdtimagesize}
+rsu_log_level=7
+rsu_status=rsu dtb; rsu display_dcmf_version; rsu display_dcmf_status; rsu display_max_retry
+scriptaddr=0x02100000
+scriptfile=u-boot.scr
+smc_fid_rd=0xC2000007
+smc_fid_upd=0xC2000009
+smc_fid_wr=0xC2000008
+socfpga_legacy_reset_compat=1
+stderr=serial0@ffc02000
+stdin=serial0@ffc02000
+stdout=serial0@ffc02000
+```
 
 Any environment variable can be changed (please don’t change bootdelay to 0 - that’s hard to recover from), and can be saved across boots by using 
 `saveenv`
 Saving a u-boot environment to a file on the SD card
 To preserve a set of environment variables for future use, and to mitigate others using saveenv and overwriting them, you can also save your environment to a uniquely-named file:
 
-`env export -c 0x04000000 `
-
-`fatwrite mmc 0:1 0x04000000 myenv.env $filesize`
+```
+env export -c 0x04000000
+fatwrite mmc 0:1 0x04000000 myenv.env $filesize
+```
 
 On a future boot, this can then be recovered with the following commands:
 
-`fatread mmc 0:1 0x05000000 myenv.env `
-
-`env import -c 0x05000000 $filesize`
+```
+fatread mmc 0:1 0x05000000 myenv.env
+env import -c 0x05000000 $filesize
+```
 
 You can then of course save them with saveenv to persist.  The file “default.env” has been created with the default environment variables.
