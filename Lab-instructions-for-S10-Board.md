@@ -45,9 +45,9 @@ Files can be stored in your home directory and also on /nfs and /var/lib/tftpboo
 ## Booting the board
 Boot of the board is via QSPI boot flash or JTAG bitstream only.  Either of these methods requires a bitstream to be available that contains the U-boot SPL first stage boot loader along with the FPGA configuration image.  The QSPI device is pre-configured with a sample bitstream and FSBL to enable the board to boot.  Bitstreams can be used to more rapidly test FSBL modifications without writing to QSPI, and also for recovery.
 To boot from QSPI, run the script file:
-/opt/tools/s10_on_qspi.sh
+`/opt/tools/s10_on_qspi.sh`
 To boot from JTAG, run the script file:
-/opt/tools/s10_on_jtag.sh
+`/opt/tools/s10_on_jtag.sh`
 And then load the bitstream of your choice with the Quartus programming tools.
 
 ## U-boot Environment
