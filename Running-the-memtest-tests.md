@@ -40,4 +40,23 @@ and 3 etc:
 # [ 8434.861273] Processor 2 - 994581 errors
 ```
 
-Each of the memtest routines 
+The device tree entry for the extender memory test software is placed under the extender node, such that it is exposed to the great virtual pointer area for functionality.  The ram_address_space indicates the extended address for each of the memories, along with their sizes:
+```
+                 extender: extender@2080000000 {
+                        compatible = "intel,extender";
+                        reg = <0x00000020 0x80000000 0x00000000 0x200000>,  /*Address span extender CSR*/
+                              <0x00000020 0x00000000 0x00000000 0x04000000>; /*Address span extender windowed slave*/
+                        reg-names = "control", "windowed_slave";
+                        fpga_address_space = <0x0000000 0x000000000 0x00004000 0x00000000>;
+
+                        extendermemtest0: extendermemtest0 {
+                                compatible = "intel,extender-memtest";
+                                ram_address_space = <0x00000000 0x00000000 0x00000000 0x1000>,
+                                <0x00000040 0x00000000 0x00000000 0x1000>,
+                                <0x00000080 0x00000000 0x00000000 0x1000>,
+                                <0x00002000 0x00000000 0x00000000 0x1000>;
+                                interrupt-parent = <&intc>;
+                                interrupts = <0 40 4>;
+                        };
+                };
+```
