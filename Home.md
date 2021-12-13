@@ -8,3 +8,4 @@ Welcome to the Intel Xen wiki for a windowed controlled "address span extender"
 [Changelog](Changelog)  
    
 [Lab instructions for connecting to board](Lab-instructions-for-S10-Board)  
+[Address map of reference system](S10-Reference-Platform-address-map)  
