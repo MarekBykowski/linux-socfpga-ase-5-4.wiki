@@ -42,7 +42,7 @@ and 3 etc:
 
 The device tree entry for the extender memory test software is placed under the extender node, such that it is exposed to the great virtual pointer area for functionality.  The ram_address_space indicates the extended address for each of the memories, along with their sizes:
 ```
-                 extender: extender@2080000000 {
+                extender: extender@2080000000 {
                         compatible = "intel,extender";
                         reg = <0x00000020 0x80000000 0x00000000 0x200000>,  /*Address span extender CSR*/
                               <0x00000020 0x00000000 0x00000000 0x04000000>; /*Address span extender windowed slave*/
@@ -51,12 +51,31 @@ The device tree entry for the extender memory test software is placed under the 
 
                         extendermemtest0: extendermemtest0 {
                                 compatible = "intel,extender-memtest";
-                                ram_address_space = <0x00000000 0x00000000 0x00000000 0x1000>,
+                                ram_address_space = <0x00000020 0x00000000 0x00000000 0x1000>,
                                 <0x00000040 0x00000000 0x00000000 0x1000>,
-                                <0x00000080 0x00000000 0x00000000 0x1000>,
-                                <0x00002000 0x00000000 0x00000000 0x1000>;
+                                <0x00000060 0x00000000 0x00000000 0x1000>,
+                                <0x00000080 0x00000000 0x00000000 0x1000>;
                                 interrupt-parent = <&intc>;
                                 interrupts = <0 40 4>;
                         };
                 };
+
+```
+
+The memory tests are setup in a way to assist with signal tap debug.  Each CPU is "bonded" to an on-chip memory, and the write transactions have the CPU ID set into the MSBs of the data bus.  In this way, triggers can be setup in signal TAP to capture illegal events, where - for example, a transaction that should be aimed at one RAM is actually steered to the wrong one.
+
+```
+                write_value = (processor_id) << 28;
+                base += extender_memtest->ramtest_base_address[processor_id];
+
+                for(lp2=0;lp2<1000;lp2++){
+                        for (lp=0 ; lp < 0x1000;lp+=4)
+                                writel(write_value+lp, base+lp);
+
+                        for (lp=0 ; lp < 0x1000;lp+=4){
+                                if (readl(base+lp) != write_value+lp) read_error++;
+                                writel(0, base+lp);
+                        }
+                }
+                pr_info("Processor %d - %d errors\n",processor_id, read_error);
 ```
