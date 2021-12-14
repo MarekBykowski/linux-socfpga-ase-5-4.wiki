@@ -58,6 +58,9 @@ AArch64 Linux memory layout with 4KB pages + 4 levels (48-bit):
 ```              
                                                                                                
 ## VMALLOC area
+Applying to arm32 not arm64  
+
+<s>
 
 ```text
 from ./Documentation/arm/memory.rst
@@ -70,6 +73,8 @@ MALLOC_START   VMALLOC_END-1   vmalloc() / ioremap() space.
                                of the high_memory variable, and VMALLOC_END 
                                is equal to 0xff800000.                      
 ```
+
+</s>
 
 ## The start address of the great virt. area reserved
 
