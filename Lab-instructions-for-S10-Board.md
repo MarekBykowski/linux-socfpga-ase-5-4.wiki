@@ -31,7 +31,7 @@ export PATH=$QUARTUS_ROOTDIR/../syscon/bin:$PATH
 ## Connecting to the board.
 The board is a shared resource, and there is only one of them.  Please ensure that nobody else is using the board through _[tbd mechanism - calendar? Teams?]_
 Start a minicom session in one terminal (“`minicom ttyUSB1`”) , and in another terminal, power on the board with the following command:
-`/opt/tools.s10_on_qspi.sh`
+`/opt/tools/s10_on_qspi.sh`
 This command will power off the board if already on, set the correct mode pins for operation and then power on the board.  It is expected to see console output on Minicom at this stage, as u-boot starts up.
 
 
