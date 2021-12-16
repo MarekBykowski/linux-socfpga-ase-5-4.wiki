@@ -62,6 +62,7 @@ baudrate=115200
 board_id=0
 bootdelay=5
 bootimagesize=0x01F00000
+ethaddr=00:11:22:33:44:55
 fatscript=if fatload mmc 0:1 ${scriptaddr} ${scriptfile};then source ${scriptaddr}:script; fi
 fdt_addr=8000000
 fdtcontroladdr=7fa3e520
