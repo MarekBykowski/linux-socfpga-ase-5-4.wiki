@@ -79,3 +79,14 @@ The memory tests are setup in a way to assist with signal tap debug.  Each CPU i
                 }
                 pr_info("Processor %d - %d errors\n",processor_id, read_error);
 ```
+
+| CPU  | Bonded RAM | Data Write MSB |
+|------|------------|----------------|
+| 0    | Low Ram    | 0xxx_xxxx      |
+| 1    | Mid Ram    | 1xxx_xxxx      |
+| 2    | High Ram   | 2xxx_xxxx      |
+| 3    | Top Ram    | 3xxx_xxxx      |
+
+So in the case of CPU 2 writing in CPU3's ram, this can be seen by triggering a write data of 0x2XXX_XXXX onto the top RAM:
+
+![](../images/sigtap_trigger_error.jpg)
