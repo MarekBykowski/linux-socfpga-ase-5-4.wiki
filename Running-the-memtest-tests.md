@@ -89,4 +89,4 @@ The memory tests are setup in a way to assist with signal tap debug.  Each CPU i
 
 So in the case of CPU 2 writing in CPU3's ram, this can be seen by triggering a write data of 0x2XXX_XXXX onto the top RAM:
 
-![](/images/sigtap_trigger_error.jpg)
+[[/images/sigtap_trigger_error.jpg|align=center]]
