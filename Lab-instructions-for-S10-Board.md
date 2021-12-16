@@ -4,7 +4,7 @@ Due to travel restrictions during the coronavirus lockdown, the Stratix 10 SoC d
 ## Board physical configuration
 The board is configured with Ethernet, USB and PCI Express interfaces connected, and a relay board controlling boot mode and power.  
 
-![](../images/S10_lab_devkit.jpg)
+[[../images/S10_lab_devkit.jpg|align=center]]
 
 # Connecting to the lab server
 ## Access request
