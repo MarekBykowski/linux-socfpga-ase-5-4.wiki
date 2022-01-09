@@ -15,6 +15,8 @@ Getting down to the gist... I have created a git repo https://github.com/MarekBy
 
 All (almost all) of them are the loadable LKMs along with a user-space app using the module/s.
 
+## 2. EL0 and EL1 map to the same phys and fault when unmapped
+
 Below for instance is shown the mapping of the phys 0x8000_0000 to the EL0 virt 0xffff9a9f0000 read from DS-5 as programmed from the 2. The figure down is the same but screenshot of DS-5 GUI (definitely excessive, maybe unnecessary).
 ```
 mmu translate 0xffff9a9f0000 EL1N_S1
@@ -23,7 +25,7 @@ NP:0x0000000080000000
 
 [[/images/mapping_el0.png|align=center]]  
 
-## Call traces for IO and RAM memory
+### Call traces for IO and RAM memory
 
 [Trace IO](files/trace_io.txt "Trace IO")  
 [Trace IO](files/trace_mem.txt "Trace IO")  
