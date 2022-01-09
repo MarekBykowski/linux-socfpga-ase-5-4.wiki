@@ -14,12 +14,14 @@ This is considered the most critical part of it all. After exercising some I do 
 
 TODO place a figure
 
-Getting down to the gist... I have created a git repo https://github.com/MarekBykowski/mmap (private, need your github credentials to add interested) where I put together a couple of programs excercising some. Briefely they are:
-* list vma's of a process 
-* EL0 and EL1 maps to the same phys, however EL0 actually maps half to the phys with the other only reservering leading to the page fault when accessed, similary to the scheme already in place for EL1
-* kernel tracing and so on
+Getting down to the gist... I have created a git repo https://github.com/MarekBykowski/mmap (private, need your github acount) where I put together a couple of programs excercising some. Briefely what they do are:
+1. List the vma's of a process 
+2. EL0 and EL1 map to the same phys, however EL0 actually maps half to the phys with the other only reservering leading to the page fault when accessed, similary to the scheme already in place for EL1
+3. Kernel tracing and so on
 
-Below is shown the mapping of the phys 0x8000_0000 to the EL0 virt of 0xffff9a9f0000 from DS-5. The figure below is the same
+All (most) of them are loadable LKM plus user-space app.
+
+Below for instance is shown the mapping of the phys 0x8000_0000 to the EL0 virt 0xffff9a9f0000 read from DS-5 as programmed from the 2. The figure down is the same but screenshot DS-5 GUI (definitely excessive, maybe unnecessary).
 ```
 mmu translate 0xffff9a9f0000 EL1N_S1
 NP:0x0000000080000000
