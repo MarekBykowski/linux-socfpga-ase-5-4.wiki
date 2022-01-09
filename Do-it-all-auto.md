@@ -1,3 +1,4 @@
+[**HOME**](Home) » Do it all auto
 
 ## Do it 'all' auto aka transparently from the user both at EL0 and EL1
 
