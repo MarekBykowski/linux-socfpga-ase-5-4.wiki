@@ -17,6 +17,12 @@ All (almost all) of them are the loadable LKMs along with a user-space app using
 
 ## 2. EL0 and EL1 map to the same phys and fault when unmapped
 
+Use two allocators, kmalloc (allocating within the main memory), and the ioremap, allocating from IO memory. For each reserve a virt area of
+the two pages at both EL0, and EL1, but map only one page to EL1. Accessing the unmapped page should lead to the EL0 MMU fault in which the page missing gets mapped.  
+
+However for the two different types of memory and the mechanisms behind them, the fault only happens for the kmalloc and main memory. It is TODO why it
+doesn't for IO mappings. Probably the kernel folks haven't envisaged faulting to IO and as a result they return from handler early.  
+
 Below for instance is shown the mapping of the phys 0x8000_0000 to the EL0 virt 0xffff9a9f0000 read from DS-5 as programmed from the 2. The figure down is the same but screenshot of DS-5 GUI (definitely excessive, maybe unnecessary).
 ```
 mmu translate 0xffff9a9f0000 EL1N_S1
@@ -29,9 +35,3 @@ Call traces for IO and RAM memory
 
 [Trace IO](files/trace_io.txt "Trace IO")  
 [Trace MEM](files/trace_mem.txt "Trace IO")  
-
-Use two allocators, kmalloc (allocating within the main memory), and the ioremap, allocating from IO memory. For each reserve a virt area of
-the two pages at both EL0, and EL1, but map only one page to EL1. Accessing the unmapped page should lead to the EL0 MMU fault in which the page missing gets mapped.  
-
-However for the two different types of memory and the mechanisms behind them, the fault only happens for the kmalloc and main memory. It is TODO why it
-doesn't for IO mappings. Probably the kernel folks haven't envisaged faulting to IO and as a result they return from handler early.  
