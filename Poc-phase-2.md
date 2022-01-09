@@ -4,10 +4,10 @@
 
 The work should scope over:  
                                                                                                   
-[Do it 'all' auto aka transparently from the user both at EL0 and EL1. Run the feasibility study](do-it-all-auto)  
-[Support interrupt context in addition to process context](interrupt-context)  
-3. Remove the smp issue
-4. Re-work the ioremap() family to intercept the calls addressing ASE so that the drivers using the ASE transparently
+[Do it 'all' auto aka transparently from the user both at EL0 and EL1. Run the feasibility study](Do-it-all-auto)  
+[Support interrupt context in addition to process context](Interrupt-context)  
+[Remove the smp issue](Remove-concurrency-issue)  
+[Re-work the ioremap()](Re-work-ioremap)  
 
 ## 1. Do it 'all' auto aka transparently from the user both at EL0 and EL1
 
