@@ -21,7 +21,7 @@ Getting down to the gist... I have created a git repo https://github.com/MarekBy
 
 All (most) of them are loadable LKM plus user-space app.
 
-Below for instance is shown the mapping of the phys 0x8000_0000 to the EL0 virt 0xffff9a9f0000 read from DS-5 as programmed from the 2. The figure down is the same but screenshot DS-5 GUI (definitely excessive, maybe unnecessary).
+Below for instance is shown the mapping of the phys 0x8000_0000 to the EL0 virt 0xffff9a9f0000 read from DS-5 as programmed from the 2. The figure down is the same but screenshot of DS-5 GUI (definitely excessive, maybe unnecessary).
 ```
 mmu translate 0xffff9a9f0000 EL1N_S1
 NP:0x0000000080000000
