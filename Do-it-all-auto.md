@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**Poc phase-2**](Poc-phase-2) » Do it all auto
+[**HOME**](Home) » [**PoC phase-2**](Poc-phase-2) » Do it all auto
 
 ## Do it 'all' auto aka transparently from the user both at EL0 and EL1
 
