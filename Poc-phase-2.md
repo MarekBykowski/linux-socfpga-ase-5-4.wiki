@@ -2,9 +2,10 @@
 
 ## ASE PoC phase 2 work plan  
 
-The work should scope over:                                                                                                       
-1. Do it 'all' auto aka transparently from the user both at EL0 and EL1. Run the feasibility study
-2. Support interrupt context in addition to process context. As a result implement probably only non-blocking/non-sleeping locks
+The work should scope over:  
+                                                                                                  
+[Do it 'all' auto aka transparently from the user both at EL0 and EL1. Run the feasibility study](do-it-all-auto)  
+[Support interrupt context in addition to process context](interrupt-context)  
 3. Remove the smp issue
 4. Re-work the ioremap() family to intercept the calls addressing ASE so that the drivers using the ASE transparently
 
