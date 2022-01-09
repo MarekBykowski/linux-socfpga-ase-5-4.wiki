@@ -9,9 +9,9 @@ This point to address is considered the most critical part of it all. After exer
 [[/images/ase_design_el0_and_el1.png|align=center]]  
 
 Getting down to the gist... I have created a git repo https://github.com/MarekBykowski/mmap (private, need your github acount) where I put together a couple of programs excercising some. Briefely what they do are:
-1. List the vma's of a process 
-2. EL0 and EL1 map to the same phys, however EL0 actually maps half to the phys with the other only reservering leading to the page fault when accessed, similary to the scheme already in place for EL1
-3. Kernel tracing and so on
+1. List the vma's of a process/es https://github.com/MarekBykowski/mmap/tree/master/vma
+2. EL0 and EL1 map to the same phys, however EL0 actually maps half to the phys with the other only reservering leading to the page fault when accessed, similary to the scheme already in place for EL1 https://github.com/MarekBykowski/mmap/tree/master/mmap2phys
+3. Kernel tracing along with a Linux kernel defcofig enabling the tracer/s https://github.com/MarekBykowski/mmap/tree/master/tracing
 
 All (most) of them are loadable LKM plus user-space app.
 
