@@ -23,11 +23,12 @@ the two pages at both EL0, and EL1, but map only one page to EL1. Accessing the 
 However for the two different types of memory and the mechanisms behind them, the fault only happens for the kmalloc and main memory. It is TODO why it
 doesn't for IO mappings. Probably the kernel folks haven't envisaged faulting to IO and as a result they return from handler early.  
 
-Below for instance is shown the mapping of the phys 0x8000_0000 to the EL0 virt 0xffff9a9f0000 read from DS-5 as programmed from the 2. The figure down is the same but screenshot of DS-5 GUI (definitely excessive, maybe unnecessary).
+Below is shown from DS-5 the IO mapping, the phys 0x8000_0000 mapping to virt 0xffff9a9f0000 of EL0.  
 ```
 mmu translate 0xffff9a9f0000 EL1N_S1
 NP:0x0000000080000000
 ```
+The figure below is the same but screenshot from DS-5 GUI (definitely excessive, but maybe unnecessary).
 
 [[/images/mapping_el0.png|align=center]]  
 
