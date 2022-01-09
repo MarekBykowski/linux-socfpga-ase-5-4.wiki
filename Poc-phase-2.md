@@ -16,4 +16,4 @@ TODO place a figure
 
 Getting down to the gist... I have created a git branch within this repo (TODO give name and link of the branch) where I put together a couple of programs excercising some.
 
-[[/images/mapping-el0|align=center]]  
+[[/images/mapping_el0.png|align=center]]  
