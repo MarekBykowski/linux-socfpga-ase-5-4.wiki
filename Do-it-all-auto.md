@@ -25,7 +25,7 @@ NP:0x0000000080000000
 
 [[/images/mapping_el0.png|align=center]]  
 
-### Call traces for IO and RAM memory
+Call traces for IO and RAM memory  
 
 [Trace IO](files/trace_io.txt "Trace IO")  
 [Trace IO](files/trace_mem.txt "Trace IO")  
