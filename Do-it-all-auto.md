@@ -13,7 +13,7 @@ Getting down to the gist... I have created a git repo https://github.com/MarekBy
 2. EL0 and EL1 map to the same phys, however EL0 actually maps half to the phys with the other only reservering leading to the page fault when accessed, similary to the scheme already in place for EL1 https://github.com/MarekBykowski/mmap/tree/master/mmap2phys
 3. Kernel tracing along with a Linux kernel defcofig enabling the tracer/s https://github.com/MarekBykowski/mmap/tree/master/tracing
 
-All (most) of them are loadable LKM plus user-space app.
+All (most) of them are the loadable LKM along with a user-space app using the module/s.
 
 Below for instance is shown the mapping of the phys 0x8000_0000 to the EL0 virt 0xffff9a9f0000 read from DS-5 as programmed from the 2. The figure down is the same but screenshot of DS-5 GUI (definitely excessive, maybe unnecessary).
 ```
