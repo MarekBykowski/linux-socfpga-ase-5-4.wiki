@@ -1,6 +1,6 @@
 [**HOME**](Home) » [**PoC phase-2**](Poc-phase-2) » Do it all auto
 
-## Do it 'all' auto aka transparently for the user both at EL0 and EL1
+# Do it 'all' auto aka transparently for the user both at EL0 and EL1
 
 How A53 HW is prepared to MMU fault? It takes an exception to VBAR + offset (offsets are dependent on the EL, stack pointer, and execution state, whether EL0 is aarch32 or aarch64), runs the handler, exception returns (ERET), and re-executes the instruction led to the fault. So it perfectly serves our purpose and there is no doubt about it.
 
@@ -15,7 +15,7 @@ Getting down to the gist... I have created a git repo https://github.com/MarekBy
 
 All (almost all) of them are the loadable LKMs along with a user-space app using the module/s.
 
-## 2. EL0 and EL1 map to the same phys and fault when unmapped
+## App #2 from above "EL0 and EL1 map to the same phys and fault when unmapped"
 
 Use two allocators, kmalloc (allocating within the main memory), and the ioremap, allocating from IO memory. For each reserve a virt area of
 the two pages at both EL0, and EL1, but map only one page to EL1. Accessing the unmapped page should lead to the EL0 MMU fault in which the page missing gets mapped.  
@@ -32,7 +32,7 @@ The figure below is the same but screenshot from DS-5 GUI (definitely excessive,
 
 [[/images/mapping_el0.png|align=center]]  
 
-## Tracing the calls for main memory and IO
+### Tracing the calls for main memory and IO
 
 Call traces for IO and RAM memory  
 
