@@ -1,6 +1,6 @@
 [**HOME**](Home) » [**PoC phase-2**](Poc-phase-2) » Do it all auto
 
-## Do it 'all' auto aka transparently from the user both at EL0 and EL1
+## Do it 'all' auto aka transparently for the user both at EL0 and EL1
 
 How A53 HW is prepared to MMU fault? It takes an exception to VBAR + offset (offsets are dependent on the EL, stack pointer, and execution state, whether EL0 is aarch32 or aarch64), runs the handler, exception returns (ERTE), and re-executes the instruction led to the fault. So it perfectly serves our purpose and there is no doubt about it.
 
