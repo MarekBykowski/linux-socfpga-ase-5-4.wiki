@@ -32,7 +32,23 @@ The figure below is the same but screenshot from DS-5 GUI (definitely excessive,
 
 [[/images/mapping_el0.png|align=center]]  
 
+## Tracing the calls for main memory and IO
+
 Call traces for IO and RAM memory  
 
 [Trace IO](files/trace_io.txt "Trace IO")  
 [Trace MEM](files/trace_mem.txt "Trace IO")  
+
+* kmalloc
+
+```
+[18571.547505]  mmap2phys_vma_ram_fault+0x6c/0x8c [mmap2phys]
+[18571.552974]  __do_fault+0x44/0x170                        
+[18571.556365]  __handle_mm_fault+0xbf4/0x10b0               
+[18571.560533]  handle_mm_fault+0xc0/0x180                   
+[18571.564358]  do_page_fault+0x13c/0x464                    
+[18571.568095]  do_translation_fault+0x118/0x1e0             
+[18571.572436]  do_mem_abort+0x54/0xb0                       
+[18571.575912]  el0_da+0x1c/0x20                             
+```
+
