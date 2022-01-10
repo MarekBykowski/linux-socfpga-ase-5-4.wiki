@@ -37,9 +37,9 @@ The figure below is the same but screenshot from DS-5 GUI (definitely excessive,
 Call traces for IO and RAM memory  
 
 [Trace IO](files/trace_io.txt "Trace IO")  
-[Trace MEM](files/trace_mem.txt "Trace IO")  
+[Trace MEM](files/trace_mem.txt "Trace mem")  
 
-* kmalloc
+* allocate to mem (kmalloc)
 
 ```
 [18571.547505]  mmap2phys_vma_ram_fault+0x6c/0x8c [mmap2phys]
@@ -52,3 +52,4 @@ Call traces for IO and RAM memory
 [18571.575912]  el0_da+0x1c/0x20                             
 ```
 
+As seen the register MMU fault handler is called. The generic checks if it registered and if it is it calls it.
