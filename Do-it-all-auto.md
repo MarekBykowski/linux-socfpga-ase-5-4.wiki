@@ -6,7 +6,7 @@ How A53 HW is prepared to MMU fault? It takes an exception to VBAR + offset (off
 
 Addressing the point of doing it 'all' auto is considered the most critical part of it all. After exercising some **I do belive we can satisfy it**. It should work as follows. EL0 will implement the same/similar scheme to the EL1 already in place. For it to work it across the both levels changes on one level will have to be followed by the changes on the other level, namely ttbr1 will follow ttrb0, and ttbr0 - ttbr1. The EL0 virt addr and the EL1 virt addr will map to the same phys addr the ASE drives the FPGA address respectively to. To satisfy that we will create a great virt area per-level (of the same size) spaning over the size of the FPGA fabric. An offset accessed off that area will steer the ASE to map the FPGA addr off the same offset. The critical part will be to sync the changes up from the two areas, so that they remain consistent.  
 
-[[/images/ase_design_el0_and_el1.png|align=center]]  
+![Inline image](/images/ase_design_el0_and_el1.png)
 
 Getting down to the gist... I have created a git repo https://github.com/MarekBykowski/mmap (private, need your github acount) where I put together a couple of programs excercising some. Briefely what they do are:
 1. List the vma's of a process/es https://github.com/MarekBykowski/mmap/tree/master/vma
@@ -30,7 +30,7 @@ NP:0x0000000080000000
 ```
 The figure below is the same but screenshot from DS-5 GUI (definitely excessive, but maybe unnecessary).
 
-[[/images/mapping_el0.png|align=center]]  
+![Inline image](/images/mapping_el0.png)
 
 ### Tracing the calls for main memory and IO
 
