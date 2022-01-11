@@ -1,4 +1,3 @@
-
 > I kindly ask you to assist me in the problem I recently encountered working with a two-stage translation on Cortex-A53.
 > 
 > The question is about the feasibility of having the IPA address size over 40 bits for the processor, say 44 bits IPA size.
@@ -32,7 +31,7 @@ ID_AA64MMFR0_EL1.PARange. Please see sub-section 'Supported IPA size' in the lat
 
 As you have correctly observed, the effective minimum value that can be programmed into VTCR_EL2.T0SZ on the Cortex-A53 is 24, which equates to a 40-bt IPA. 
 
-[[/images/ipa_size.png|align=center]]
+![Inline Image](/images/ipa_size.png)  
 
 Kind regards
 Luke Dare
