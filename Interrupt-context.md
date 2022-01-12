@@ -6,6 +6,6 @@ int request_threaded_irq(unsigned int irq, irq_handler_t handler,
 ```
 handler is called ```in_irq()``` aka in hard (IRQ) context, whereas thread_fn in ```in_task()``` aka in task/processes context.
 
-Hard irq set in ```handle irq -> kernel/irq/irqdesc.c -> irq_enter -> preempt_count_add(HARDIRQ_OFFSET)``` and released upon ```irq_exit```.
+Hard irq is set in ```handle irq -> kernel/irq/irqdesc.c -> irq_enter -> preempt_count_add(HARDIRQ_OFFSET)``` and released upon ```irq_exit```.
 
-If it is sought to run from within thread_fn then we can treat everything as if we are not ```in_irq``` and the requirements are relaxed.
+If it is sought to access the drvier from within thread_fn then we can treat everything as if we are not ```in_irq``` and the requirements are relaxed.
