@@ -1,4 +1,4 @@
-As a result implement probably only non-blocking/non-sleeping locks but things are more complicated than it. Typically one register an irq handler with
+As a result implement probably only non-blocking/non-sleeping locks but things are more complicated than it. Typically one registers an irq with
 ```
 int request_threaded_irq(unsigned int irq, irq_handler_t handler,           
                         irq_handler_t thread_fn, unsigned long irqflags,   
