@@ -19,7 +19,7 @@ Generally I will be inclined into doing any 'regular' operations outside of hard
 Scnario #1: OS runs at EL1, MMU faults and IRQ takes in
 1. Kernel faults for MMU
 2. While in fault it does ```inherit_daif``` aka enables irq as the context interrupted was != irq 
-3. ASE handler runs, eg. doing the mapping
+3. ASE handler runs, eg. does the mapping
 4. IRQ comes in and MMU faults and we have a race
 
 The only way to work around is to disable the local irq and it must be done in arch/arm64/kernel/entry.S - will have to be careful and assess the benefits over risks.
