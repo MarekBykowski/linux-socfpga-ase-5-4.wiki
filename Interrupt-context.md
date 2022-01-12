@@ -18,7 +18,7 @@ Generally I will be inclined into doing any 'regular' operations outside of hard
 
 Scnario #1: OS runs at EL1, MMU faults and IRQ takes in
 1. Kernel faults for MMU
-2. While in fault it does ```inherit_daif``` aka enables irq if the context interrupted wan't irq
+2. While in fault it does ```inherit_daif``` aka enables irq as the context interrupted was != irq 
 3. ASE handler runs, eg. doing the mapping
 4. IRQ comes in and MMU faults and we have a race
 
