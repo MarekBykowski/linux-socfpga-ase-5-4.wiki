@@ -10,7 +10,7 @@ Hard context is set in ```handle irq -> kernel/irq/irqdesc.c -> irq_enter -> pre
 
 If it is sought to access FPGA memory from within thread_fn then we can treat everything as if we were not ```in_irq()``` and the requirements are relaxed.
 
-Generally I will be inclined into not doing any 'regular' operations outside of hard context, namely access memory all the more it may lead into setting the page tables and steering the ASE. Differed work, such as thread_fn, but also other mechanisms, eg. work queue, are usually fitted for it. For example:  
+Generally I will be inclined into not doing any 'regular' operations outside of hard context, namely access memory all the more it may lead into setting the page tables and steering the ASE. Differed work, such as thread_fn, but also other mechanisms, eg. work queue, are usually fitted for it. The do well with:  
 * allocating a lot of memory
 * obtaining a sleep lock (mutex, or sempahore)
 * perform block IO operation
