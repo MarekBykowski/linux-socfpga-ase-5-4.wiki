@@ -1,4 +1,4 @@
-## Accessing PFPGA mem from hard (IRQ) or task context
+## Accessing FPGA mem from irq
 
 If it is required the driver supports interrupt context we would probably have to employ only non-blocking/non-sleeping locks but first see it. Typically one registers an irq with
 ```
