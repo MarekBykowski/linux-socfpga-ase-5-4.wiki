@@ -10,4 +10,4 @@ Hard irq is set in ```handle irq -> kernel/irq/irqdesc.c -> irq_enter -> preempt
 
 If it is sought to access the drvier from within thread_fn then we can treat everything as if we are not ```in_irq()``` and the requirements are relaxed.
 
-Generally I may try but haven't seen code that drives the HW and sets the page tables in hard irq!!! It sounds like a perfect job for a differed (BH) mechanism such as thread_fn or workqueue.
+Generally I may try but haven't seen code that drives the HW and sets the page tables in hard irq!!! It sounds like a perfectly fitted job for a differed (BH) mechanism such as thread_fn or workqueue.
