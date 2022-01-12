@@ -22,4 +22,4 @@ Scnario #1: OS runs at EL1, MMU faults and IRQ takes in
 3. ASE handler runs, eg. doing the mapping
 4. IRQ comes in and MMU faults and we have a race
 
-The only way to work around is to disable the local irq and it must be don in arch/arm64/kernel/entry.S - will have to careful and assess the benefits over risks.
+The only way to work around is to disable the local irq and it must be done in arch/arm64/kernel/entry.S - will have to be careful and assess the benefits over risks.
