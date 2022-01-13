@@ -1,11 +1,1 @@
-[Overview](Overview)  
-[POC phase 2](Poc-phase-2)  
-[Clone the repository](Clone-the-repository)  
-[Build instructions](Build-instructions)  
-[Release notes](Release-notes)  
-[TODOs](Todos)  
-[Changelog](Changelog)  
-   
-[Lab instructions for connecting to board](Lab-instructions-for-S10-Board)  
-[Address map of reference system](S10-Reference-Platform-address-map)  
-[Running the Memory tests to show multi-cpu access](Running-the-memtest-tests)
+Unless you have anything Linux kernel 5.4 specific to update wiki go to https://gitlab.shared.pub.tds.tieto.com/AsePhaseTwo/linux-socfpga-ase-5-10/-/wikis/home
