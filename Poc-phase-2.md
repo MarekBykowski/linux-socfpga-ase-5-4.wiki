@@ -11,7 +11,7 @@
 
 1. Fix the concurrent error  
 2. Support hard (IRQ) context  
-4. Re-write ioremap()
+4. Re-write ioremap() so that it intercepts the calls to ASE and leaves out all the remaining for having them differently handled  
 4. Implement ASE around the EL0 space  
 4.1. Dedicate separate ASE windows to EL1 and EL0 and implement  
 5. Merge/sync EL1 that already in place with EL0  
