@@ -9,10 +9,10 @@
 
 ## Agreed plan
 
-1. Fix the cuncurrent error  
+1. Fix the concurrent error  
 2. Support hard (IRQ) context  
 3. Implement ASE around the EL0 space  
 3.1. Dedicate separate ASE windows to EL1 and EL0 and implement  
-4. Merge EL1 that already inplace ith EL0  
+4. Merge/sync EL1 that already in place with EL0  
 
-Somehwere along we will have implement the management of the multiple windows.
+Somewhwere along we will have implement the management of the multiple windows.
