@@ -8,20 +8,18 @@ Addressing the point of doing it 'all' auto is considered the most critical part
 
 ![Inline image](/images/ase_design_el0_and_el1.png)
 
-Getting down to the gist... I have created a git repo https://github.com/MarekBykowski/mmap (private, need your github acount) where I put together a couple of programs excercising some. Briefely what they do are:
-1. List the vma's of a process/es https://github.com/MarekBykowski/mmap/tree/master/vma
-2. EL0 and EL1 map to the same phys, however EL0 actually maps half to the phys with the other only reservering leading to the page fault when accessed, similary to the scheme already in place for EL1 https://github.com/MarekBykowski/mmap/tree/master/mmap2phys
-3. Kernel tracing along with a Linux kernel defcofig enabling the tracer/s https://github.com/MarekBykowski/mmap/tree/master/tracing
+Getting down to the gist... I have created a git repo https://gitlab.shared.pub.tds.tieto.com/AsePhaseTwo/ase_facilities where I put together a couple of programs excercising some. Briefely what they do are:
+1. List the vma's of a process/es https://gitlab.shared.pub.tds.tieto.com/AsePhaseTwo/ase_facilities/-/tree/master/vma
+2. EL0 and EL1 map to the same phys, however EL0 actually maps half to the phys with the other only reservering leading to the page fault when accessed, similary to the scheme already in place for EL1 https://gitlab.shared.pub.tds.tieto.com/AsePhaseTwo/ase_facilities/-/tree/master/mmap2phys
+3. Kernel tracing along with a Linux kernel defcofig enabling the tracer/s https://gitlab.shared.pub.tds.tieto.com/AsePhaseTwo/ase_facilities/-/tree/master/tracing
 
-All (almost all) of them are the loadable LKMs along with a user-space app using the module/s.
+All (almost all) of them are loadable LKMs along with a user-space app using them.
 
 ## App #2 from above "EL0 and EL1 map to the same phys and fault when unmapped"
 
-Use two allocators, kmalloc (allocating within the main memory), and the ioremap, allocating from IO memory. For each reserve a virt area of
-the two pages at both EL0, and EL1, but map only one page to EL1. Accessing the unmapped page should lead to the EL0 MMU fault in which the page missing gets mapped.  
+Use two allocators, namely kmalloc (allocating from within the main memory), and the ioremap, allocating from IO memory. For each reserve a virt area of the two pages at both EL0, and EL1, but map only one page to EL1. Accessing the unmapped page should lead to the EL0 MMU fault in which the page missing gets mapped.  
 
-However for the two different types of memory and the mechanisms behind them, the fault only happens for the kmalloc and main memory. It is TODO why it
-doesn't for IO mapping. Probably the kernel folks haven't envisaged faulting to IO and as a result they return from the handler early.  
+However for the two different types of memory and the mechanisms behind them, the fault only happens for the kmalloc and main memory. It is TODO why it doesn't for IO mapping. Probably the aarch64 kernel folks haven't envisaged faulting to IO and as a result they return from the handler without handling it.  
 
 Below is shown from DS-5 the IO mapping, the phys 0x8000_0000 that gets mapped to virt 0xffff9a9f0000 of EL0.  
 ```
