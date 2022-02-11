@@ -1,3 +1,3 @@
-For updating wiki go to https://gitlab.shared.pub.tds.tieto.com/AsePhaseTwo/linux-socfpga-ase-5-10/-/wikis/home
+Go to the wiki for Linux kernel 5.10 https://gitlab.shared.pub.tds.tieto.com/AsePhaseTwo/linux-socfpga-ase-5-10/-/wikis/home
 
 Put here only things Linux kernel 5.4 specific.
