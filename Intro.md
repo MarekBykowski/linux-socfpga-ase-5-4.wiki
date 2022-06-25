@@ -14,6 +14,8 @@ From the high level view the goal of the work is nicely described by Kris Chapli
 
 ![Inline image](/images/ase-overview.png)
 
+As seen from the figure above the two sub-regions of A53 are mapped to two sub-spaces of FPGA. VA is mapped by MMU to the fixed PA of the window, the ASE steers that window to the arbitrary FPGA address. 
+
 ## Algorithm design  
 
 dddd
@@ -96,3 +98,8 @@ may result in
 mapped > ffff808040000000  
 unmapped > ffff800040000000 ffff804040000000  
 ```
+
+
+References:  
+[1] "ARM® Architecture Reference Manual ARMv8, for ARMv8-A architecture profile"
+[2] 
