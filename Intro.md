@@ -14,17 +14,17 @@ From the high level view the goal of the work is nicely described by Kris Chapli
 
 ![Inline image](/images/ase-overview.png)
 
-As seen from the figure above the two sub-regions of A53 are mapped to two sub-spaces of FPGA. Virt. Addr. of Memory 1 is mapped by means of MMU (Memory Management Unit) to the fixed Phys. Addr. of the window 1. The ASE in turn, doing the similar job to MMU in some, maps the window 1 to the FPGA Memory 1. Mapping the Virt. Addr. of Memory 2 from CPU to FPGA follows the same path along.
+As seen from the figure above the two sub-regions of A53 are mapped to two sub-spaces of FPGA. Virt. Addr. of Memory 1 is mapped by means of Memory Management Unit (MMU) to the fixed Phys. Addr. of the window 1. The ASE in turn, doing the similar work to the MMU in some, maps the window 1 to the FPGA Memory 1. Mapping the Virt. Addr. of Memory 2 from CPU to FPGA follows the same path along.
 
 NOTE: Generally MMU for Cortex-A53 can be disabled (such as immidiately after reset), then the memory takes the default type, that is all data accesses are Device Type Memory, all instruction fetches are treated as cacheable, all addresses have read/write access and are executable. However we don't consider such a scenario as the extender driver is running Linux kernel and Linux kernel always operates with the MMU on (not at the start but after configuring translation tables and turnning the MMU on).
 
 ## Algorithm design  
 
-Such a mapping as described above is Static that is must be set upfront. Typically the windows are a scarce resource. that is are in a number that doesn't allow to address the whole FPGA space. Therefore to address the whole range they must be used on-demand, that is used when needed and released when not needed or even when in use but with the mapping request coming. And this is briefly what the extender driver do:
-- it maps the windows on demand. To address that it uses a feature of the MMU, namely MMU aborts exception, a Synchronous one, one of the four the A53 has,
-- it manages the windows by placing them on the two list, free and allocated and by moving the windows around. This must be reckoned the most simlistic algorithm. For anything beyond the Proof Of Concept a more sophisticated will be sought. A good reference for such algorithms could the page management from within Linux kernel.
+Such a mapping as described above is Static that is must be set upfront. Typically, the windows are a scarce resource, are in a number that doesn't allow to address the whole FPGA space. Therefore to address the whole range they must be used where they are needed. This is briefly what the extender driver does:
+- maps the windows on demand. To address that it uses MMU aborts exception, a Synchronous one, one of the four the A53 takes,
+- manages the windows by placing them on the two list, free and allocated and by moving the windows around. This must be reckoned the most simlistic algorithm. For anything beyond the Proof Of Concept a more sophisticated shall be sought. A good reference for such algorithms could the page management from in Linux.
 
-As the A53 defines two translation regimes, el0 (el - exception level), referred to typically as user-space page tabes and el1 referred to as kernel-space translation tables, and imposes different requirements on each, el0 and el1 MMU aborts are handled differently, as the faults with the extender.
+As the A53 defines two translation regimes, el0 (el - exception level), referred to typically as user-space translation tabes and el1 referred to as kernel-space translation tables, they are treated differently.
 
 ### MMU aborts from el0
 
