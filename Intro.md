@@ -16,9 +16,11 @@ From the high level view the goal of the work is nicely described by Kris Chapli
 
 As seen from the figure above the two sub-regions of A53 are mapped to two sub-spaces of FPGA. Virt. Addr. of Memory 1 is mapped by means of MMU (Memory Management Unit) to the fixed Phys. Addr. of the window 1. The ASE in turn, doing the similar job to MMU in some, maps the window 1 to the FPGA Memory 1. Mapping the Virt. Addr. of Memory 2 from CPU to FPGA follows the same path.
 
+NOTE: Generally MMU for Cortex-A53 can be disabled (such as after reset), then the memory takes the default type, that is when the HCR_EL2.DC bit is set to enable the data cache, the default memory type is Normal, Non-shareable, Inner Write-Back, read and Write Allocate, Outer Write-Back read and Write Allocate.
+
 ## Algorithm design  
 
-dddd
+Such a mapping as shown above may is Static (all must be done beforehand). But for the system that  seeks the 
 
 ## Maximum range of VA 
 
