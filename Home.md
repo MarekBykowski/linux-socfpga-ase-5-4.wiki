@@ -8,31 +8,11 @@ What the ASE is?
 
 The ASE device (Intel’s FPGA IP) allows to access a larger addres map than the width of the address signals allow. That is for example, if the bridge is 32-bit and the FPGA address range is 512 GB then the host can access only 4G from within the FPGA address space. However if you implement the ASE between the host and FPGA than you can dynamically map the 4 GB window to any area of the FPGA address space. In addition the large window can be broken down to sub-widowns/multiple-windows with each dynamically mapping to any area of the FPGA enaling the coverage of the whole FPGA span on-demand.
 
-Also the goal of the work is nicely wrapped up by Kris Chaplin at kris.chaplin@intel.com *We have an ARM Cortex-A53-based device that has a bridge to custom FPGA logic with a limited address span, and we are looking to address more range than this bridge has capacity for in a way that is transparent to the operating system, or more specific a set of device drivers in the OS that cannot/will not be modified.*  
+From the high level view the goal of the work is nicely described by Kris Chaplin at kris.chaplin@intel.com *We have an ARM Cortex-A53-based device that has a bridge to custom FPGA logic with a limited address span, and we are looking to address more range than this bridge has capacity for in a way that is transparent to the operating system, or more specific a set of device drivers in the OS that cannot/will not be modified.*  
 
 ## Algorithm design  
 
-We have three sets of addresses to manage: virt and phys addresses of A53 denoted as V and P (managed by ttbr_el1 and ttbr_el0), and the phys address of the FPGA fabric denoted as F in the ASCII diagramming below. The bottle neck is P 
-
-#### Case #1:  
-If VA used falls into V0-V1 mapped to P0-P1, windowed to F0-F1, F0-F1 from FPGA can be accessed.
-
-```text
-|--V0-V1-------| VA full range, but only subrange of V0-V1 mapped to P0-P1  
-|---P0-P1------| PA windowed slave, fixed  
-|--F0-F1-------| FPGA full range, moving F0-F1 exposed from FPGA  
-```
-
-#### Case #2:  
-If EL1 uses the VA from V2-V3 not mapped to the PA then an MMU aborts. In the exception of it we map V2-V3 to P0-P1 while releasing V0-V1. The extender window at the same time is steered/moved so that it exposes F2-F3 to P0-P1 moving away from F0-F1.
-
-```text
-|--V0-V1--V2-V3-| VA full range, but only subrange of V0-V1 mapped to P0-P1  
-|---P0-P1-------| PA windowed slave, fixed  
-|--F0-F1--F2-F3-| PA FPGA full range, moving exposure of F0-F1 to F2-F3  
-```
-
-Note the identity - VA offset is always the same offset to the PA of the FPGA, as being steered so as needed while the PA of the windowed slave remains unchanged. 
+dddd
 
 ## Maximum range of VA 
 
@@ -58,27 +38,8 @@ AArch64 Linux memory layout with 4KB pages + 4 levels (48-bit):
   fffffdffffe00000      ffffffffffdfffff           2TB          vmemmap                        
   ffffffffffe00000      ffffffffffffffff           2MB          [guard region]   
 ```              
-                                                                                               
-## VMALLOC area
-Applying to arm32 not arm64  
-
-<s>
-
-```text
-from ./Documentation/arm/memory.rst
-MALLOC_START   VMALLOC_END-1   vmalloc() / ioremap() space.                 
-                               Memory returned by vmalloc/ioremap will      
-                               be dynamically placed in this region.        
-                               Machine specific static mappings are also    
-                               located here through iotable_init().         
-                               VMALLOC_START is based upon the value        
-                               of the high_memory variable, and VMALLOC_END 
-                               is equal to 0xff800000.                      
-```
-
-</s>
-
-## The start address of the great virt. area reserved
+                                                                                          
+## How to find the extender great area
 
 Reserving the great virt. area for the extender (get_vm_area() below) may return a varying VA start addr from VMALLOC_START  through VMALLOC_END from one to another system use. It does it by searching the Red-black Trees (rbtree) satisfying contiguity in the area and a size requested.
 
