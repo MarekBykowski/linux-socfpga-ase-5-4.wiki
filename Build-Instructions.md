@@ -32,7 +32,7 @@ ARCH and CROSS_COMPILE must be set. *-j* is the number of CPUs used to paralleli
 
 # Linux kernel defconfigs    
 
-The kernel goes with two defconfigs, debug extender_debug_defconfig and production extender_defconfig. Debug enables some from the kernel hacking features.
+To build extender driver use one of the two defconfigs, extender_debug_defconfig, a debug defconfig or extender_defconfig, a production defconfig. The debug enables some from the kernel hacking features while the production one doesn't have them.
 
 ```
 make extender_defconfig
