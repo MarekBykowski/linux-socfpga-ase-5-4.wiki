@@ -20,7 +20,9 @@ NOTE: Generally MMU for Cortex-A53 can be disabled (such as immidiately after re
 
 ## Algorithm design  
 
-Such a mapping as described above is Static that is must be set upfront. Typically the windows are a scarce resource and are not enough to address the whole FPGA space. To address the whole range they must be re-mapped on-demand and this is what the extender driver is to do. To address that the MMU fault comes with help. 
+Such a mapping as described above is Static that is must be set upfront. Typically the windows are a scarce resource and are not enough to address the whole FPGA space. To address the whole range they must be re-used on-demand, that is mapped when needed and released when not needed or even taken away when in use with the map demand coming. And this is what the extender driver do:
+- maps on deman. It uses for it the MMU aborts to dynamically map in the exception handler
+- manages the windows by placing them on the free and allocated lists and by moving the windows around
 
 ## Maximum range of VA 
 
@@ -103,5 +105,5 @@ unmapped > ffff800040000000 ffff804040000000
 
 
 References:  
-[1] "ARM® Architecture Reference Manual ARMv8, for ARMv8-A architecture profile"
+[1] ARM® Architecture Reference Manual ARMv8, for ARMv8-A architecture profile
 [2] 
