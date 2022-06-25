@@ -28,7 +28,11 @@ Tool chain test:  OK, arch='aarch64', priority 5
 
 # Setting the environment
 
-ARCH and CROSS_COMPILE must be set. *-j* is the number of CPUs used to parallelize building. The kernel goes with two defconfigs, debug extender_debug_defconfig and production extender_defconfig. Debug enables some from the kernel hacking features.
+ARCH and CROSS_COMPILE must be set. *-j* is the number of CPUs used to parallelize building. 
+
+# Linux kernel defconfigs    
+
+The kernel goes with two defconfigs, debug extender_debug_defconfig and production extender_defconfig. Debug enables some from the kernel hacking features.
 
 ```
 make extender_defconfig
