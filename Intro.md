@@ -14,7 +14,7 @@ From the high level view the goal of the work is nicely described by Kris Chapli
 
 ![Inline image](/images/ase-overview.png)
 
-As seen from the figure above the two sub-regions of A53 are mapped to two sub-spaces of FPGA. Virt. Addr. of Memory 1 is mapped by means of MMU (Memory Management Unit) to the fixed Phys. Addr. of the window 1. The ASE in turn, doing the similar job to MMU in some, maps the window 1 to the FPGA Memory 1. Mapping the Virt. Addr. of Memory 2 from CPU to FPGA follows the same principle.
+As seen from the figure above the two sub-regions of A53 are mapped to two sub-spaces of FPGA. Virt. Addr. of Memory 1 is mapped by means of MMU (Memory Management Unit) to the fixed Phys. Addr. of the window 1. The ASE in turn, doing the similar job to MMU in some, maps the window 1 to the FPGA Memory 1. Mapping the Virt. Addr. of Memory 2 from CPU to FPGA follows the same path.
 
 ## Algorithm design  
 
