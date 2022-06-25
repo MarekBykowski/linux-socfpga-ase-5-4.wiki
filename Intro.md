@@ -20,11 +20,11 @@ NOTE: Generally MMU for Cortex-A53 can be disabled (such as immidiately after re
 
 ## Algorithm design  
 
-Such a mapping as described above is Static that is must be set upfront. Typically the windows are a scarce resource. that is are in a number that doesn't allow to address the whole FPGA space. Therefore to address the whole range they must be used on-demand, that is used when needed and released when not needed or even when in use with the mapping need coming. And this is briefly what the extender driver do:
-- it maps the windows on demand. To address that it uses a feature of the MMU, namely MMU aborts excpetion, a Synchronous exception, one of the four the A53 has,
-- it manages the windows by placing them on the free and allocated lists and by moving the windows around. This is the most simlistic algorithm. For anything beyond the Proof Of Concept anything more sophisticated will be needed to be devised. Good examples are in Linux for page management.
+Such a mapping as described above is Static that is must be set upfront. Typically the windows are a scarce resource. that is are in a number that doesn't allow to address the whole FPGA space. Therefore to address the whole range they must be used on-demand, that is used when needed and released when not needed or even when in use but with the mapping request coming. And this is briefly what the extender driver do:
+- it maps the windows on demand. To address that it uses a feature of the MMU, namely MMU aborts exception, a Synchronous one, one of the four the A53 has,
+- it manages the windows by placing them on the two list, free and allocated and by moving the windows around. This must be reckoned the most simlistic algorithm. For anything beyond the Proof Of Concept a more sophisticated will be sought. A good reference for such algorithms could the page management from within Linux kernel.
 
-As the A53 defines two translation regimes, el0 (el - exception level), referred to typically as user-space page tabes and el1 referred to as kernel-space translation tables, and imposes different requirements, el0 and el1 MMU aborts are handled differently, as the faults corresponded to the ASE.
+As the A53 defines two translation regimes, el0 (el - exception level), referred to typically as user-space page tabes and el1 referred to as kernel-space translation tables, and imposes different requirements on each, el0 and el1 MMU aborts are handled differently, as the faults with the extender.
 
 ### MMU aborts from el0
 
