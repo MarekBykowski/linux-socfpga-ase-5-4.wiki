@@ -21,10 +21,14 @@ NOTE: Generally MMU for Cortex-A53 can be disabled (such as immidiately after re
 ## Algorithm design  
 
 Such a mapping as described above is Static that is must be set upfront. Typically the windows are a scarce resource and are in a number that doesn't allow to address the whole FPGA space. To address the whole range they must be used on-demand, that is used when needed and released when not needed even when in use when the need for mapping arises. And this is what the extender driver do:
-- it maps the windows on demand. It uses for it the MMU abort to dynamically map in the MMU fault handler
-- manages the windows by placing them on the free and allocated lists and by moving the windows around
+- it maps the windows on demand. It uses for it the MMU aborts, a Synchronous exception, one of the four the A53 manages,
+- it manages the windows by placing them on the free and allocated lists and by moving the windows around
 
-As the 
+As the A53 defines two translation regimes, el0 (el - exception level), referred to typically as user-space page tabes and el1, referred to as kernel-space translation tables, and imposes different requirements on each, el0 and el1 MMU aborts are handled differently.
+
+### MMU aborts from el0
+
+### MMU aborts from el1
 
 ## Maximum range of VA 
 
