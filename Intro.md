@@ -14,7 +14,7 @@ From the high level view the goal of the work is nicely described by Kris Chapli
 
 ![Inline image](/images/ase-overview.png)
 
-As seen from the figure above the two sub-regions of A53 are mapped to two sub-spaces of FPGA. VA is mapped by MMU to the fixed PA of the window, the ASE steers that window to the arbitrary FPGA address. 
+As seen from the figure above the two sub-regions of A53 are mapped to two sub-spaces of FPGA. VA (Memory 1) is mapped by means of MMU (Memory Management Unit) to the fixed PA of the window, the ASE doing the similar job to MMU in some maps that window further to the FPGA Memory 1. It is the same for window 2. 
 
 ## Algorithm design  
 
