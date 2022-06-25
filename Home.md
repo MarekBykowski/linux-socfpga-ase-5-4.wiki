@@ -8,9 +8,7 @@ As stated by Kris Chaplin at kris.chaplin@intel.com *We have an ARM Cortex-A53-b
 
 ## Algorithm design  
 
-Let us assume we have three sets of addresses to manage: virt and phys addresses (ttbr_el1, note we ignore the user space for now, ttbr_el0) denoted as VA and PA, and the phys address of the FPGA fabric denoted as FPGA in the ASCII diagramming below respectively.  
-
-Assume further we reserve a great area of VA (VA full range) being the size of the FPGA full range. At all times Linux kernel uses a subrange of V from that area. We have then:
+We have three sets of addresses to manage: virt and phys addresses of A53 denoted as V and P (managed by ttbr_el1 and ttbr_el0), and the phys address of the FPGA fabric denoted as F in the ASCII diagramming below. The bottle neck is P 
 
 #### Case #1:  
 If VA used falls into V0-V1 mapped to P0-P1, windowed to F0-F1, F0-F1 from FPGA can be accessed.
