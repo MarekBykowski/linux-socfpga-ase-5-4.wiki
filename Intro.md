@@ -1,4 +1,6 @@
-[**HOME**](Home) » Intro
+[**HOME**](Home) » Intro  
+
+[Build Intructions](Build Instructions)
 
 # Overview
 
