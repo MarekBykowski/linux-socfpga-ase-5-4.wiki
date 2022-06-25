@@ -12,6 +12,8 @@ The ASE device (Intel’s FPGA IP) allows to access a larger addres map than the
 
 From the high level view the goal of the work is nicely described by Kris Chaplin at kris.chaplin@intel.com *We have an ARM Cortex-A53-based device that has a bridge to custom FPGA logic with a limited address span, and we are looking to address more range than this bridge has capacity for in a way that is transparent to the operating system, or more specific a set of device drivers in the OS that cannot/will not be modified.*  
 
+![Inline image](/images/ase-overview.png)
+
 ## Algorithm design  
 
 dddd
