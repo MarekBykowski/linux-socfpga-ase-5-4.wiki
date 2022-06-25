@@ -20,9 +20,11 @@ NOTE: Generally MMU for Cortex-A53 can be disabled (such as immidiately after re
 
 ## Algorithm design  
 
-Such a mapping as described above is Static that is must be set upfront. Typically the windows are a scarce resource and are not enough to address the whole FPGA space. To address the whole range they must be re-used on-demand, that is mapped when needed and released when not needed or even taken away when in use with the map demand coming. And this is what the extender driver do:
-- maps on deman. It uses for it the MMU aborts to dynamically map in the exception handler
+Such a mapping as described above is Static that is must be set upfront. Typically the windows are a scarce resource and are in a number that doesn't allow to address the whole FPGA space. To address the whole range they must be used on-demand, that is used when needed and released when not needed even when in use when the need for mapping arises. And this is what the extender driver do:
+- it maps the windows on demand. It uses for it the MMU abort to dynamically map in the MMU fault handler
 - manages the windows by placing them on the free and allocated lists and by moving the windows around
+
+As the 
 
 ## Maximum range of VA 
 
