@@ -14,13 +14,13 @@ From the high level view the goal of the work is nicely described by Kris Chapli
 
 ![Inline image](/images/ase-overview.png)
 
-As seen from the figure above the two sub-regions of A53 are mapped to two sub-spaces of FPGA. Virt. Addr. of Memory 1 is mapped by means of MMU (Memory Management Unit) to the fixed Phys. Addr. of the window 1. The ASE in turn, doing the similar job to MMU in some, maps the window 1 to the FPGA Memory 1. Mapping the Virt. Addr. of Memory 2 from CPU to FPGA follows the same path.
+As seen from the figure above the two sub-regions of A53 are mapped to two sub-spaces of FPGA. Virt. Addr. of Memory 1 is mapped by means of MMU (Memory Management Unit) to the fixed Phys. Addr. of the window 1. The ASE in turn, doing the similar job to MMU in some, maps the window 1 to the FPGA Memory 1. Mapping the Virt. Addr. of Memory 2 from CPU to FPGA follows the same path along.
 
-NOTE: Generally MMU for Cortex-A53 can be disabled (such as after reset), then the memory takes the default type, that is when the HCR_EL2.DC bit is set to enable the data cache, the default memory type is Normal, Non-shareable, Inner Write-Back, read and Write Allocate, Outer Write-Back read and Write Allocate. However we don't consider such a scenario as the extender driver is to run Linux kernel and Linux kernel always runs with the MMU enabled.
+NOTE: Generally MMU for Cortex-A53 can be disabled (such as immidiately after reset), then the memory takes the default type, that is all data accesses are Device Type Memory, all instruction fetches are treated as cacheable, all addresses have read/write access and are executable. However we don't consider such a scenario as the extender driver is running Linux kernel and Linux kernel always operates with the MMU on (not at the start but after configuring translation tables and turnning the MMU on).
 
 ## Algorithm design  
 
-Such a mapping as shown above may is Static (all must be done beforehand). But for the system that  seeks the 
+Such a mapping as described above is Static that is must be set upfront. Typically the windows are a scarce resource and are not enough to address the whole FPGA space. To address the whole range they must be re-mapped on-demand and this is what the extender driver is to do. To address that the MMU fault comes with help. 
 
 ## Maximum range of VA 
 
