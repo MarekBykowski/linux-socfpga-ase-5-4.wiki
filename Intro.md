@@ -48,14 +48,11 @@ What is happening is `intel_extender_do_memtest` loads (and stores) at some RAM 
 
 ## How do we know what FPGA to map at?
 
+The design is we reserve the virtual area of the size of the FPGA address space. The offset from the extender map area is the same offset as from the fpga memory. As simple as that. Have a look at the address translation shown below.
+
 ![Inline image](/images/el1_algorithm.png)
-                                                         
-We are based on the assumption that the offset from the extender map area is the same offset as from the fpga memory. As simple as that. For the assumption to spring to life we needed to reserve the great virtual area solely for the purpose of the extender. Have a look at the address translation shown below.
 
-![Inline image](/images/el1_extender_map_area.png)
-
-Taking el1 is in aarch64 execution state (address translation system used then is VMSAv8-64), VA size is 48 bit long, translation granule size - 4KB, VMALLOC area occupies ~93TB space. 
-To satisfy the requirement of having a great virtual area we took out and reserved 64TB out of the VMALLOC solely to the extender leaving yet for the VMALLOC ~29TB. See the details of the reservation in `arch/arm64/include/asm/intel_extender_map.h`
+To be able to walk through potentially a large address space of the FPGA first we must reserve a great virtual address space for the extender map area from within the available one. Let us have a look at the memory layout for aarch64 Linux.
 
 ```text
 from Documentation/arm64/memory.rst
@@ -78,7 +75,13 @@ AArch64 Linux memory layout with 4KB pages + 4 levels (48-bit):
   ffffffffffe00000      ffffffffffffffff           2MB          [guard region]   
 ```
 
-From different angle, the available system space, under the assumptions of above, is 512 * PGDs (Page Global Directories), each PGD entry spans over a 512G range. We take out for the extender 128 PGDs that is 64TB. (TODO: check what is the typical occupancy of the VMALLOC area and if the VMALLOC is going to be affected by the change. Answering from experimenting to date for a few months - the system shouldn't be affected.)
+The candidate area the part of which to be taken away and assign to the extender was VMALLOC occupying ~93TB of space. We took out 64TB out of leaving yet to VMALLOC ~29TB. See the details of the reservation in `arch/arm64/include/asm/intel_extender_map.h`.
+
+From different angle, the available system space, under the assumptions of above, is 512 * PGDs (Page Global Directories). Each PGD entry spans over a 512G range. We take out 128 PGDs that is 64TB. (TODO: check what is the typical occupancy of the VMALLOC area and if the VMALLOC is going to be affected by the change. Answering from experimenting to date for a few months - the system shouldn't be affected.)
+
+                                                         
+
+![Inline image](/images/el1_extender_map_area.png)
 
 Every FPGA region to be accessed through the extender must be provided in the device-tree. Take the aforementioned memtest app's device-tree node:
 
