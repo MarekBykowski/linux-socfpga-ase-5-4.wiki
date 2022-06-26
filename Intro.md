@@ -1,8 +1,5 @@
 [**HOME**](Home) » Intro  
 
-[Build Intructions](Build Instructions)  
-[Implementation in files](Implemenatation in files)  
-
 # Overview
 
 This repository contains the port of Linux kernel to Agilex. The main feature of this port is a windowed controller Address Span Extender, in short the ASE or the extender.
