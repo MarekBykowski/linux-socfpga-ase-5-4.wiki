@@ -48,7 +48,7 @@ What is happening is `intel_extender_do_memtest` loads (and stores) at some RAM 
 
 ## How do we know what FPGA to map at?
 
-We reserve the extender map area of the size of the FPGA address space. First we map the Memory 1 to the PA of the window given, then from that window to the FPGA Memory 1 that is the same offset within the FPGA memory as the offset within the extender map area, that is Virt. Addr = As simple as that. Have a look at the address translation shown below.
+We reserve the extender map area of the size of the FPGA address space. First we map the Memory 1 to the PA of the window given, then from that window to the FPGA Memory 1 that is the same offset within the FPGA memory as the offset within the extender map area, that is `Virt. Add. Offset = FPGA Offset`. As simple as that. Have a look at the address translation shown below.
 
 ![Inline image](/images/el1_algorithm.png)
 
