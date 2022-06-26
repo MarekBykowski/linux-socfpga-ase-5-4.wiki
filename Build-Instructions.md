@@ -30,7 +30,7 @@ Tool chain test:  OK, arch='aarch64', priority 5
 
 ARCH and CROSS_COMPILE must be set. *-j* is the number of CPUs used to parallelize building. 
 
-# Linux kernel defconfigs    
+# Extender defconfigs    
 
 To build extender driver use one of the two defconfigs, extender_debug_defconfig, a debug defconfig or extender_defconfig, a production defconfig. The debug enables some from the kernel hacking features while the production one doesn't have them.
 
