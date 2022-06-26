@@ -20,11 +20,11 @@ NOTE: Generally MMU for Cortex-A53 can be disabled (such as immidiately after re
 
 ## Algorithm design  
 
-Such a mapping as described above is Static that is must be set upfront. Typically, the windows are a scarce resource, are in a number that doesn't allow to address the whole FPGA space. Therefore to address the whole range they must be used where they are needed. This is briefly what the extender driver does:
-- maps the windows on demand. To address that it uses MMU aborts exception, a Synchronous one, one of the four the A53 takes,
-- manages the windows by placing them on the two list, free and allocated and by moving the windows around. This must be reckoned the most simlistic algorithm. For anything beyond the Proof Of Concept a more sophisticated shall be sought. A good reference for such algorithms could the page management from in Linux.
+Such a mapping as described above is Static that is must be set upfront. Typically, the windows are a scarce resource, are in a number that doesn't allow to address the whole FPGA space. Therefore to address the whole range they must be used on-demand. This is what the extender does. It:
+- maps the windows on demand. To serve the purpose it uses MMU aborts falling to a Synchronous exception, one of the four the A53 takes,
+- manages the windows by placing them on either of the two lists, free or allocated and by moving them around to satisfy the needs. This must be reckoned the most simplistic algorithm. For anything beyond the Proof Of Concept a more sophisticated shall be sought. A good reference for such algorithms could the page management mechanisms from within Linux.
 
-As the A53 defines two translation regimes, el0 (el - exception level), referred to typically as user-space translation tabes and el1 referred to as kernel-space translation tables, they are treated differently.
+As the A53 defines two translation regimes, el0 (el - exception level), referred to typically as user-space translation regime and el1 referred to as kernel-space translation regime. They are treated differently so the extender works differently with them.
 
 ### MMU aborts from el0
 
