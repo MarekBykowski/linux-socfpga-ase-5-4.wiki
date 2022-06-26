@@ -1,3 +1,5 @@
+[**HOME**](Home) » Build instructions
+
 ```text
 $ git diff 93eaed6ae8b1..HEAD --name-only
 arch/arm64/boot/dts/altera/socfpga_stratix10.dtsi
