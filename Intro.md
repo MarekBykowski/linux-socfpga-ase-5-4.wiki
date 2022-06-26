@@ -50,6 +50,7 @@ There are two questions marks coming from it, how do we know the faulting addrre
 
 #### Where we know from the faulting address is ours?  
 
+![Inline image](/images/el1_algorithm.png)
 
 #### How do we know where to steer the window?  
 
