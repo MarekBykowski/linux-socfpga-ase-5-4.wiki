@@ -30,7 +30,7 @@ As the A53 defines two translation regimes, el0 (el - exception level), referred
 
 ### MMU aborts from el1
 
-Take the extender trace call, extender_trace_call(5):include/linux/intel_extender.h, printing the function back trace and stab it in the extender fault handler intel_extender_el1_fault():drivers/misc/intel_extender.c. Then invoke a memtest, a facility writing and reading the four FPGA RAMs available, by `echo 1000 > /dev/extender_memtest_device` and you should be confronted with something like that:
+Take the extender trace call, `extender_trace_call(5):include/linux/intel_extender.h`, printing the function back trace and stab it in the extender fault handler `intel_extender_el1_fault():drivers/misc/intel_extender.c`. Then invoke a memtest, a facility writing and reading the four FPGA RAMs available, by `echo 1000 > /dev/extender_memtest_device` and you should be confronted with something like that:
 
 ```text
 1: intel_extender_el1_fault+0xa4/0x41c     
