@@ -30,7 +30,7 @@ As the A53 defines two translation regimes, el0 (el - exception level), referred
 
 ### MMU aborts from el1
 
-Take the extender trace call, `extender_trace_call():include/linux/intel_extender.h`, printing the call trace and stab it in the extender fault handler `intel_extender_el1_fault():drivers/misc/intel_extender.c`. Then invoke a memtest, a facility writing and reading the four FPGA RAMs available with `echo 1000 > /dev/extender_memtest_device`. You should end up with the trace call like that:
+Take the extender trace call, `extender_trace_call():include/linux/intel_extender.h`, printing the trace call and stab it in the extender fault handler `intel_extender_el1_fault():drivers/misc/intel_extender.c`. Then invoke a memtest, a facility writing and reading the four FPGA RAMs available with `echo 1000 > /dev/extender_memtest_device`. You should end up with the trace call like that:
 
 ```text
 1: intel_extender_el1_fault+0xa4/0x41c     
@@ -55,22 +55,6 @@ We are based on the assumption that the offset from the extender map area is the
 With the assumption that el1 is in aarch64 execution state (address translation system used then is VMSAv8-64), VA size is 48 bit long, translation granule size - 4KB, VMALLOC area occupies ~93TB space. 
 To satisfy the requirement of having a great virtual area we took out and reserved 64TB out of the VMALLOC solely to the extender leaving yet for the VMALLOC ~29TB. See the details of the reservation in `arch/arm64/include/asm/intel_extender_map.h`
 
-From different angle, the available system space, under the assumptions of above, is 512 * PGDs (Page Global Directories), each PGD entry spans over a 512G range. We take out for the extender 128 PGDs that is 64TB. (TODO: check what is the typical occupancy of the VMALLOC area and if the VMALLOC is going to be affected by the change. Answering from experimenting to date for a few months - the system shouldn't be affected.)
-
-Every FPGA region to be accessed through the extender must be provided in the device-tree. Take the aforementioned memtest app's device-tree node:
-
-```text
-extendermemtest0: extendermemtest@802000000000 {                
-                        compatible = "intel,extender-memtest";                  
-                        reg = <0x00008020 0x00000000 0x00000000 0x1000>,        
-                              <0x00008040 0x00000000 0x00000000 0x1000>,        
-                              <0x00008060 0x00000000 0x00000000 0x1000>,        
-                              <0x00008080 0x00000000 0x00000000 0x1000>;        
-                };                                                              
-```                                                                                                                                           
-
-It accesses the four FPGA RAMs, each per 'reg' field entry. First RAM spans from 0x0000_8020_0000_0000, sized 0x1000, second from 0x0000_8040_0000_0000, sized 0x1000, etc. but not really. Note 0xxxx_8xxx_xxxx_xxxx, we refer to it as the upper nibble, it is virtual in that that it serves us to signal to the extender that we don't want the real mapping but we want instead the mapping to return early with a virtual address from the extender map area. The mapping proper is done then in the fault handler. The virtual address the extender returns with is calculated as the offset from the FPGA area, eg. if a RAM is from 0x0000_8020_0000_0000, sized 0x1000, the the offset is 0x20_0000_0000. so that the address returned will be the extender area start address EXTENDER_START + that offset. EXETNDER_START through EXTENDER_END are calulated at run time, being the large chunk of the space taken off from VMALLOC, as the VMALLOC does. However typically they remain the same from system run to run.
-
 ```text
 from Documentation/arm64/memory.rst
 AArch64 Linux memory layout with 4KB pages + 4 levels (48-bit):                               
@@ -90,8 +74,25 @@ AArch64 Linux memory layout with 4KB pages + 4 levels (48-bit):
   fffffdffffc00000      fffffdffffdfffff           2MB          [guard region]                 
   fffffdffffe00000      ffffffffffdfffff           2TB          vmemmap                        
   ffffffffffe00000      ffffffffffffffff           2MB          [guard region]   
-```              
-                                                                                       
+```
+
+From different angle, the available system space, under the assumptions of above, is 512 * PGDs (Page Global Directories), each PGD entry spans over a 512G range. We take out for the extender 128 PGDs that is 64TB. (TODO: check what is the typical occupancy of the VMALLOC area and if the VMALLOC is going to be affected by the change. Answering from experimenting to date for a few months - the system shouldn't be affected.)
+
+Every FPGA region to be accessed through the extender must be provided in the device-tree. Take the aforementioned memtest app's device-tree node:
+
+```text
+extendermemtest0: extendermemtest@802000000000 {                
+                        compatible = "intel,extender-memtest";                  
+                        reg = <0x00008020 0x00000000 0x00000000 0x1000>,        
+                              <0x00008040 0x00000000 0x00000000 0x1000>,        
+                              <0x00008060 0x00000000 0x00000000 0x1000>,        
+                              <0x00008080 0x00000000 0x00000000 0x1000>;        
+                };                                                              
+```                                                                                                                                           
+
+It accesses the four FPGA RAMs, each per 'reg' field entry. First RAM spans from 0x0000_8020_0000_0000, sized 0x1000, second from 0x0000_8040_0000_0000, sized 0x1000, etc. but not really. Note 0xxxx_8xxx_xxxx_xxxx, we refer to it as the upper nibble, it is virtual in that that it serves us to signal to the extender that we don't want the real mapping to take place but we want instead the mapping to return early with a virtual address from the extender map area. The mapping proper is done then in the fault handler. The virtual address the extender returns with is calculated as the offset from the FPGA area, eg. if a RAM is from 0x0000_8020_0000_0000, sized 0x1000, the the offset is 0x20_0000_0000. so that the address returned will be the extender area start address EXTENDER_START + that offset. EXETNDER_START through EXTENDER_END are calculated at run time so does the VMALLOC, as being the large chunk of the space taken off the VMALLOC. However, typically they remain the same from system run to run.
+
+                                               
 
 ```text
 /* Pass on extra data to the child/ren */                                  
