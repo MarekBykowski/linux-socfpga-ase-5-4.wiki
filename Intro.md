@@ -53,7 +53,7 @@ There is one main principle commanding the mapping, the offset within the VA is 
 
 ![Inline image](/images/el1_algorithm.png)
 
-Now let's elaborate onto realization. To be able to address that we must find and reserve a potentially a great virtual address space dedicated to the extender. Its size must be the size of the FPGA memory space. Let us have a look at the memory layout for aarch64 Linux taken from the `Documentation/arm64/memory.rst`.
+Now let's elaborate onto realization. To be able to address that we must find and reserve a potentially a great virtual address space dedicated to the extender. Its size must be the size of the FPGA memory space. Let us have a look at the memory layout for aarch64 Linux (taken from the `Documentation/arm64/memory.rst`):
 
 ```text
 AArch64 Linux memory layout with 4KB pages + 4 levels (48-bit):                               
@@ -75,9 +75,9 @@ AArch64 Linux memory layout with 4KB pages + 4 levels (48-bit):
   ffffffffffe00000      ffffffffffffffff           2MB          [guard region]   
 ```
 
-We decided to chunk off part of the VMALLOC area for the large space it has (~93TB) and the similar machinisms around it (it is where ioremap goes to, our mapper is based on that). We took 64TB out of it leaving ~29TB to the VMALLOC. See the details of the reservation in `arch/arm64/include/asm/intel_extender_map.h`.
+We decided the most promesing candidate we can take the great chunk of the memory is the VMALLOC area,  for the large space it has (~93TB) and the similar machanisms/routines used around it (it is where ioremap goes to, our mapper is based on that). We take 64TB out of it leaving ~29TB to the VMALLOC. Please find the details of the reservation in `arch/arm64/include/asm/intel_extender_map.h`.
 
-From a different angle, the available system space, under the assumptions of above, is 512 * PGDs (Page Global Directories). Each PGD entry spans over a 512G range. We take out 128 PGDs that is 64TB. (TODO: check what is the typical occupancy of the VMALLOC area and if the VMALLOC is going to be affected by the change. Answering from experimenting to date for a few months - the system shouldn't be affected.)
+From a different angle, the available system space, under the assumptions of above, is 512 * PGDs (Page Global Directories). Each PGD entry spans over a 512G range giving all together 256TB. We take out 128 PGDs, that is 64TB. So we take one third of it - quite a lot :smile:. TODO: check what is the typical occupancy of the VMALLOC area and if the VMALLOC is going to be affected by the change. Answering from experimenting to date for a few months - the system shouldn't be affected.
 
 ![Inline image](/images/el1_extender_map_area.png)
 
