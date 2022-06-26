@@ -1,5 +1,5 @@
 ```text
-marek@lab-nuc:~/ase_build_reference/5.4/linux-socfpga-ase$ git diff 93eaed6ae8b1..HEAD --name-only
+$ git diff 93eaed6ae8b1..HEAD --name-only
 arch/arm64/boot/dts/altera/socfpga_stratix10.dtsi
 arch/arm64/boot/dts/altera/socfpga_stratix10_pcie.dtsi
 arch/arm64/boot/dts/altera/socfpga_stratix10_socdk.dts
