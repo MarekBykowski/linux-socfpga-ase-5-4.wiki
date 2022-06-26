@@ -30,7 +30,7 @@ As the A53 defines two translation regimes, el0 (el - exception level), referred
 
 ### MMU aborts from el1
 
-Take the extender trace call, `extender_trace_call(5):include/linux/intel_extender.h`, printing the function back trace and stab it in the extender fault handler `intel_extender_el1_fault():drivers/misc/intel_extender.c`. Then invoke a memtest, a facility writing and reading the four FPGA RAMs available, by `echo 1000 > /dev/extender_memtest_device` and you should be confronted with something like that:
+Take the extender trace call, `extender_trace_call(5):include/linux/intel_extender.h`, printing the function back trace and stab it in the extender fault handler `intel_extender_el1_fault():drivers/misc/intel_extender.c`. Then invoke a memtest, a facility writing and reading the four FPGA RAMs available, by `echo 1000 > /dev/extender_memtest_device`. You should end up with the trace call like that:
 
 ```text
 1: intel_extender_el1_fault+0xa4/0x41c     
@@ -40,7 +40,7 @@ Take the extender trace call, `extender_trace_call(5):include/linux/intel_extend
 5: intel_extender_do_memtest+0x90/0x100    
 ```
 
-`intel_extender_do_memtest` loads (and stores) at some RAM address that isn't mapped resuling in the fault `el1_da` (el1 - exceltion level 1, da for data abort). We test whether the faulting address is ours and if so our handler `intel_extender_el1_fault` takes in. Throughout the handler we do:
+What is happening is `intel_extender_do_memtest` loads (and stores) at some RAM address that isn't mapped resuling in the fault `el1_da` (el1 - exceltion level 1, da for data abort). We test whether the faulting address is ours and if so our handler `intel_extender_el1_fault` takes in. Throughout the handler we do:
 - reserve an extender window. There is a simply algorithm for that. We first check if there is a window/s available on the free list. If not we re-claim one from the allocated list by FIFO principle, namely the first window enterted will be the one reclaimed. By it we ensured the free list is always populated before a window is taken from. Before doing the mapping we take that window by moving it from the free to the allocated list
 - map from VA to PA of that window
 - steer the window to the FPGA address sought
