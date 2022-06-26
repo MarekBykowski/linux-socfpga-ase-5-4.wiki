@@ -30,7 +30,7 @@ The common part though is window management. The windows are placed on either of
 
 ### MMU aborts from el1
 
-Take the extender trace call, `extender_trace_call():include/linux/intel_extender.h`, printing the trace call and stab it in the extender fault handler `intel_extender_el1_fault():drivers/misc/intel_extender.c`. Invoke then a memtest, a facility writing and reading the four FPGA RAMs available with `echo 1000 > /dev/extender_memtest_device` and you should end up with the trace call like that:
+Take the extender trace call, `extender_trace_call():include/linux/intel_extender.h`, printing the trace call and stab it in the extender fault handler `intel_extender_el1_fault():drivers/misc/intel_extender.c`. Invoke then a memtest, a facility writing and reading the four FPGA RAMs available, `echo 1000 > /dev/extender_memtest_device`. You should end up with the trace like that:
 
 ```text
 1: intel_extender_el1_fault+0xa4/0x41c     
@@ -40,19 +40,19 @@ Take the extender trace call, `extender_trace_call():include/linux/intel_extende
 5: intel_extender_do_memtest+0x90/0x100    
 ```
 
-What is happening is `intel_extender_do_memtest` loads (and stores) at some RAM addresses that aren't mapped that results in the CPU is taking in the fault exception `el1_da` (el1 - exception level 1, da - data abort) and the fault handler `intel_extender_el1_fault` takes in. Throughout it we:
-- check if the faulting address is ours, that is from within the extender map area and if so we carry on, if not we return (and don't care as it is not our fault)
+What is happening is `intel_extender_do_memtest` loads (and stores) at some RAM addresses that aren't mapped which results in the CPU is taking the fault exception `el1_da` in (el1 - exception level 1, da - data abort) and the fault handler `intel_extender_el1_fault` takes in. Throughout it we:
+- check if the faulting address is ours, that is falls into the extender map area and if so we carry on, if not we return (and don't care as it is not our fault)
 - take a window in
 - resolve the fault by mapping from the faulting addr to the PA of the window taken
 - steer the window to the FPGA address sought
 
-## How do we know what FPGA to map at?
+## The double mapping from VA to PA of the A53 and then to FPGA
 
-We reserve the extender map area of the size of the FPGA address space. First we map the Memory 1 to the PA of the window given, then from that window to the FPGA Memory 1 that is the same offset within the FPGA memory as the Virt. Addr Offset within the extender map area, that is `Virt. Add. Offset = FPGA Offset`. As simple as that.
+There is one main principle commanding the mapping, the offset within the VA is the same as the offset within the FPGA, that is `Virt. Add. Offset = FPGA Offset`. And now let's elaborate onto realization.
 
 ![Inline image](/images/el1_algorithm.png)
 
-To be able to offset through potentially a large address space of the FPGA address space we must find and reserve a great virtual address space solely to the extender. Have a look at the memory layout for aarch64 Linux in search for that space.
+To be able to walk through potentially a large address space of the FPGA address space we must find and reserve a great virtual address space solely to the extender. Have a look at the memory layout for aarch64 Linux in search for that space.
 
 ```text
 from Documentation/arm64/memory.rst
