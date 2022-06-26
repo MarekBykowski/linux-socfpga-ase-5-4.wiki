@@ -48,11 +48,11 @@ What is happening is `intel_extender_do_memtest` loads (and stores) at some RAM 
 
 ## The double mapping from VA to PA of the A53 and then to FPGA
 
-There is one main principle commanding the mapping, the offset within the VA is the same as the offset within the FPGA, that is `Virt. Add. Offset = FPGA Offset`. And now let's elaborate onto realization.
+There is one main principle commanding the mapping, the offset within the VA is the same as the offset within the FPGA, that is `Virt. Add. Offset = FPGA Offset` (figure below). 
 
 ![Inline image](/images/el1_algorithm.png)
 
-To be able to walk through potentially a large address space of the FPGA address space we must find and reserve a great virtual address space solely to the extender. Have a look at the memory layout for aarch64 Linux in search for that space.
+And now let's elaborate onto realization. To be able to address that we must find and reserve a potentially a great virtual address space (solely) to the extender with the size of the FPGA memory space. So let us have a look at the memory layout for aarch64 Linux in a search for that area.
 
 ```text
 from Documentation/arm64/memory.rst
