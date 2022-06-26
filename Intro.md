@@ -56,11 +56,7 @@ We are based on the assumption that the offset from the extender map area is the
 
 ![Inline image](/images/el1_extender_map_area.png)
 
-#### How do we know where to steer the window?  
-
-## Maximum range of VA 
-
-If EL1 is in aarch64 execution state (address translation system used then is VMSAv8-64), 48 bit VA size, translation granule size of 4KB, then we have ~93TB space available for extender in the VMALLOC area shared with other system uses (TODO: check what is the typical occupancy of the VMALLOC area).
+With the assumption that el1 is in aarch64 execution state (address translation system used then is VMSAv8-64), VA size - 48 bit long, translation granule size - 4KB, VMALLOC area occupies ~93TB space . We take out 128 PGDs from that area and assign solely to the extender. The total number of PGDs is 512 with each 512G, which is 512GB * 128 = 65536GB = 64TB. In other words we take out and reserve for the extender 64TB out of ~93TB leaving yet for the VMALLOC ~29TB. (TODO: check what is the typical occupancy of the VMALLOC area)
 
 ```text
 from Documentation/arm64/memory.rst
@@ -83,6 +79,8 @@ AArch64 Linux memory layout with 4KB pages + 4 levels (48-bit):
   ffffffffffe00000      ffffffffffffffff           2MB          [guard region]   
 ```              
                                                                                           
+#### How do we know where to steer the window?  
+
 ## How to find the extender great area
 
 Reserving the great virt. area for the extender (get_vm_area() below) may return a varying VA start addr from VMALLOC_START  through VMALLOC_END from one to another system use. It does it by searching the Red-black Trees (rbtree) satisfying contiguity in the area and a size requested.
