@@ -40,12 +40,13 @@ Take the extender trace call, `extender_trace_call(5):include/linux/intel_extend
 5: intel_extender_do_memtest+0x90/0x100    
 ```
 
-What is happening is `intel_extender_do_memtest` loads (and stores) at some RAM address that isn't mapped resuling in the fault `el1_da` (el1 - exceltion level 1, da for data abort). We test whether the faulting address is ours and if so our handler `intel_extender_el1_fault` takes in. Throughout the handler we do:
+What is happening is `intel_extender_do_memtest` loads (and stores) at some RAM address that isn't mapped resuling in the CPU is taking in the fault exception `el1_da` (el1 - exception level 1, da - for data abort) and our handler `intel_extender_el1_fault` takes in. Throughout it we:
+- test whether the faulting address is ours and if so we carry on, if not we return and don't care
 - reserve an extender window. There is a simply algorithm for that. We first check if there is a window/s available on the free list. If not we re-claim one from the allocated list by FIFO principle, namely the first window enterted will be the one reclaimed. By it we ensured the free list is always populated before a window is taken from. Before doing the mapping we take that window by moving it from the free to the allocated list
 - map from VA to PA of that window
 - steer the window to the FPGA address sought
 
-There are two unknown coming from it, how do we know the faulting addrress is ours, and how do we know what FPGA address we steer the window at? Read on...
+There are two questions marks coming from it, how do we know the faulting addrress is ours, and how do we know what FPGA address we steer the window at? Read on...
 
 #### Where we know from the faulting address is ours?  
 
