@@ -30,6 +30,16 @@ As the A53 defines two translation regimes, el0 (el - exception level), referred
 
 ### MMU aborts from el1
 
+```text
+1: intel_extender_el1_fault+0xa4/0x41c     
+2: do_translation_fault+0x64/0x100         
+3: do_mem_abort+0x54/0xb0                  
+4: el1_da+0x1c/0x90                        
+5: intel_extender_do_memtest+0x90/0x100    
+```
+
+As an example to demonstrate the MMU fault handling we used a memtest [link], a facility writing and reading the four FPGA RAMs available. `intel_extender_do_memtest` loads (or stores) to address that isn't mapped leading to 
+
 ## Maximum range of VA 
 
 If EL1 is in aarch64 execution state (address translation system used then is VMSAv8-64), 48 bit VA size, translation granule size of 4KB, then we have ~93TB space available for extender in the VMALLOC area shared with other system uses (TODO: check what is the typical occupancy of the VMALLOC area).
