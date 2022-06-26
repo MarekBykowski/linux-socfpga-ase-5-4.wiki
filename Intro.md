@@ -48,7 +48,7 @@ What is happening is `intel_extender_do_memtest` loads (and stores) at some RAM 
 
 There are two question marks coming from it, how do we know the faulting addrress is ours, and how do we know what FPGA address we steer the window at? Read on...
 
-#### Where we know from the faulting address is ours?  
+#### What do we know from the faulting address is ours?  
 
 ![Inline image](/images/el1_algorithm.png)
                                                          
@@ -57,9 +57,25 @@ We are based on the assumption that the offset from the extender map area is the
 ![Inline image](/images/el1_extender_map_area.png)
 
 With the assumption that el1 is in aarch64 execution state (address translation system used then is VMSAv8-64), VA size is 48 bit long, translation granule size - 4KB, VMALLOC area occupies ~93TB space. 
-We take out and reserve solely to the extender 64TB out of it leaving yet for the VMALLOC ~29TB.
+To satisfy the requirement of having a great virtual area we took out and reserved 64TB out of the VMALLOC solely to the extender leaving yet for the VMALLOC ~29TB. See the details of the reservation in `arch/arm64/include/asm/intel_extender_map.h`
 
 From different angle, the available system space, under the assumptions of above, is 512 * PGDs (Page Global Directories), each PGD entry spans over a 512G range. We take out for the extender 128 PGDs that is 64TB. (TODO: check what is the typical occupancy of the VMALLOC area and if the VMALLOC is going to be affected by the change. Answering from experimenting to date for a few months - the system shouldn't be affected.)
+
+Every and each FPGA region to be accessed through the extender must be provided in the device-tree. Take the aforementioned memtest app:
+
+```text
+extendermemtest0: extendermemtest@802000000000 {                
+                        compatible = "intel,extender-memtest";                  
+                        reg = <0x00008020 0x00000000 0x00000000 0x1000>,        
+                              <0x00008040 0x00000000 0x00000000 0x1000>,        
+                              <0x00008060 0x00000000 0x00000000 0x1000>,        
+                              <0x00008080 0x00000000 0x00000000 0x1000>;        
+                };                                                              
+```                                                                                                                                           
+
+It access the four FPGA RAMs each per reg entry. First RAM spans from 0x0000_8020_0000_0000, sized 0x1000, second from 0x0000_8040_0000_0000, sized 0x1000, etc. ut not really. Note 0xxxx_8xxx_xxxx_xxxx, it is artifitial and that upper nibble serves us to signal the extender that we don't 
+
+
 
 ```text
 from Documentation/arm64/memory.rst
