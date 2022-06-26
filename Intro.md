@@ -1,7 +1,7 @@
 [**HOME**](Home) » Intro  
 
-[Build Intructions](Build Instructions)
-[Source code changes][Source Code]
+[Build Intructions](Build Instructions)  
+[Source code changes](Source Code)  
 
 # Overview
 
