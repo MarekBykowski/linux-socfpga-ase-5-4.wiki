@@ -38,10 +38,17 @@ As the A53 defines two translation regimes, el0 (el - exception level), referred
 5: intel_extender_do_memtest+0x90/0x100    
 ```
 
-As an example to demonstrate the MMU fault handling we use a memtest [link], a facility writing and reading the four FPGA RAMs available. `intel_extender_do_memtest` loads (and stores) at some RAM address isn't mapped resuling in the fault `el1_da` (el1 - exceltion level 1, da for data abort). We test whether read the faulting address is ours and if so our handler is called `intel_extender_el1_fault`. In the handler we do the as follows:
-- reserve an extender window. There is a simply algorithm for that. We first check if there is a window/s available on the free list. If not we re-claim one from the allocated list by FIFO principle, meaning the first enterted will be the one to be reclaimed. By it we ensured the free list holds at least one available window 
-- we map from VA to PA of that window
-- we steer the window to the FPGA address sought
+As an example to demonstrate the MMU fault handling we use a memtest [link], a facility writing and reading the four FPGA RAMs available. `intel_extender_do_memtest` loads (and stores) at some RAM address that isn't mapped resuling in the fault `el1_da` (el1 - exceltion level 1, da for data abort). We test whether the faulting address is ours and if so our handler `intel_extender_el1_fault` is called. In the handler we do as follows:
+- reserve an extender window. There is a simply algorithm for that. We first check if there is a window/s available on the free list. If not we re-claim one from the allocated list by FIFO principle, namely the first window enterted will be the one reclaimed. By it we ensure the free list is always populated before the reservation. We take that window by moving it from the free to the allocated list
+- map from VA to PA of that window
+- steer the window to the FPGA address sought
+
+There are two unknown coming from it, how do we know the faulting addrress is ours, and how do we know what FPGA address we steer the window at? Read on...
+
+#### Where we know from the faulting address is ours?  
+
+
+#### How do we know where to steer the window?  
 
 ## Maximum range of VA 
 
