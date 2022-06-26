@@ -38,7 +38,10 @@ As the A53 defines two translation regimes, el0 (el - exception level), referred
 5: intel_extender_do_memtest+0x90/0x100    
 ```
 
-As an example to demonstrate the MMU fault handling we used a memtest [link], a facility writing and reading the four FPGA RAMs available. `intel_extender_do_memtest` loads (or stores) to address that isn't mapped leading to 
+As an example to demonstrate the MMU fault handling we use a memtest [link], a facility writing and reading the four FPGA RAMs available. `intel_extender_do_memtest` loads (and stores) at some RAM address isn't mapped resuling in the fault `el1_da` (el1 - exceltion level 1, da for data abort). We test whether read the faulting address is ours and if so our handler is called `intel_extender_el1_fault`. In the handler we do the as follows:
+- reserve an extender window. There is a simply algorithm for that. We first check if there is a window/s available on the free list. If not we re-claim one from the allocated list by FIFO principle, meaning the first enterted will be the one to be reclaimed. By it we ensured the free list holds at least one available window 
+- we map from VA to PA of that window
+- we steer the window to the FPGA address sought
 
 ## Maximum range of VA 
 
