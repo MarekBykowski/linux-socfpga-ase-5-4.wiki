@@ -40,9 +40,9 @@ Take the extender trace call, `extender_trace_call():include/linux/intel_extende
 5: intel_extender_do_memtest+0x90/0x100    
 ```
 
-What is happening is `intel_extender_do_memtest` loads (and stores) at some RAM address that isn't mapped resuling in the CPU is taking in the fault exception `el1_da` (el1 - exception level 1, da - data abort). Throughout the fault handler `intel_extender_el1_fault` we:
-- test whether the faulting address is ours and if so we carry on, if not we return
-- take a window
+What is happening is `intel_extender_do_memtest` loads (and stores) at some RAM addresses that aren't mapped that results in the CPU is taking in the fault exception `el1_da` (el1 - exception level 1, da - data abort) and the fault handler `intel_extender_el1_fault` takes in. Throughout it we:
+- check if the faulting address is ours, that is from within the extender map area and if so we carry on, if not we return (and don't care as it is not our fault)
+- take a window in
 - resolve the fault by mapping from the faulting addr to the PA of the window taken
 - steer the window to the FPGA address sought
 
@@ -52,7 +52,7 @@ We reserve the extender map area of the size of the FPGA address space. First we
 
 ![Inline image](/images/el1_algorithm.png)
 
-To be able to offset through potentially a large address space of the FPGA address space we must find and reserve a great virtual address space solely to the extender. Have a look at the memory layout for aarch64 Linux.
+To be able to offset through potentially a large address space of the FPGA address space we must find and reserve a great virtual address space solely to the extender. Have a look at the memory layout for aarch64 Linux in search for that space.
 
 ```text
 from Documentation/arm64/memory.rst
@@ -75,7 +75,7 @@ AArch64 Linux memory layout with 4KB pages + 4 levels (48-bit):
   ffffffffffe00000      ffffffffffffffff           2MB          [guard region]   
 ```
 
-A candidate area we can take the space off with the least penalty and assign to the extender was decided to be the VMALLOC one for the large space it has (~93TB) and the similar machinisms around it (it is where ioremap goes to, we use similar mapper). We took 64TB out of it leaving it ~29TB. See the details of the reservation in `arch/arm64/include/asm/intel_extender_map.h`.
+We decided to chunk off part of the VMALLOC area for the large space it has (~93TB) and the similar mapping machinisms around it (it is where ioremap goes to, our mapper is based on that). We took 64TB out of it leaving it ~29TB. See the details of the reservation in `arch/arm64/include/asm/intel_extender_map.h`.
 
 From different angle, the available system space, under the assumptions of above, is 512 * PGDs (Page Global Directories). Each PGD entry spans over a 512G range. We take out 128 PGDs that is 64TB. (TODO: check what is the typical occupancy of the VMALLOC area and if the VMALLOC is going to be affected by the change. Answering from experimenting to date for a few months - the system shouldn't be affected.)
 
@@ -94,8 +94,6 @@ extendermemtest0: extendermemtest@802000000000 {
 ```                                                                                                                                           
 
 It accesses the four FPGA RAMs, each per 'reg' field entry. First RAM spans from 0x0000_8020_0000_0000, sized 0x1000, second from 0x0000_8040_0000_0000, sized 0x1000, etc. but not really. Note 0xxxx_8xxx_xxxx_xxxx, we refer to it as the upper nibble, it is virtual in that that it serves us to signal to the extender that we don't want the real mapping to take place but we want instead the mapping to return early with a virtual address from the extender map area. The mapping proper is done then in the fault handler. The virtual address the extender returns with is calculated as the offset from the FPGA area, eg. if a RAM is from 0x0000_8020_0000_0000, sized 0x1000, the the offset is 0x20_0000_0000. so that the address returned will be the extender area start address EXTENDER_START + that offset. EXETNDER_START through EXTENDER_END are calculated at run time so does the VMALLOC, as being the large chunk of the space taken off the VMALLOC. However, typically they remain the same from system run to run.
-
-                                               
 
 ```text
 /* Pass on extra data to the child/ren */                                  
