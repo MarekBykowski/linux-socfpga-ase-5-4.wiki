@@ -4,7 +4,7 @@
 
 # Overview
 
-This repository contains the port of Linux kernel to Agilex. The main feature of this port is a windowed controller Address Span Extender, in short ASE or sometime referred to as extender.
+This repository contains the port of Linux kernel to Agilex. The main feature of this port is a windowed controller Address Span Extender, in short the ASE or the extender.
 
 What the ASE is?
 
@@ -25,7 +25,7 @@ The A53 defines two translation regimes, el0 (el - exception level), and el1, re
 
 ## Window Management
 
-Despite the differences at the level the common part is window management. The windows are placed on either of the two lists, free or allocated. At start the driver populates the free list with the windows described from within the device-tree. When a mapping request comes in a window is poped from the free list and pushed onto the allocated list. If the free list gets exhausted a window is re-claimed from the allocated list by FIFO order. Such an alogorithm must be reckoned the most simplistic one. For anything beyond the Proof Of Concept a more sophisticated one shall be sought.
+Despite the differences at the levels the common part is window management. The windows are placed on either of the two lists, free or allocated. At start the driver populates the free list with the windows described from within the device-tree. When a mapping request comes in a window is poped from the free list and pushed onto the allocated list. If the free list gets exhausted a window is re-claimed from the allocated list by FIFO order. Such an alogorithm must be reckoned the most simplistic and for anything beyond the Proof Of Concept a more sophisticated shall be sought. A good examples might be found in the page management part of the Linux kernel.
 
 ## MMU aborts from el0
 
