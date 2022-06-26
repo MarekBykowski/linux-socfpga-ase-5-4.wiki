@@ -24,7 +24,7 @@ Such a mapping as described above is Static that is must be set upfront. Typical
 - maps the windows on demand. To serve the purpose it uses MMU aborts falling to a Synchronous exception, one of the four the A53 takes,
 - manages the windows by placing them on either of the two lists, free or allocated and by moving them around to satisfy the needs. This must be reckoned the most simplistic algorithm. For anything beyond the Proof Of Concept a more sophisticated shall be sought. A good reference for such algorithms could the page management mechanisms from within Linux.
 
-As the A53 defines two translation regimes, el0 (el - exception level), referred to typically as user-space translation regime and el1 referred to as kernel-space translation regime. They are treated differently so the extender works differently with them.
+As the A53 defines two translation regimes, el0 (el - exception level), referred to typically as user-space translation regime and el1 referred to as kernel-space translation regime the aborts at them are taken differently so that the ASE works differently with them.
 
 ### MMU aborts from el0
 
@@ -61,7 +61,7 @@ To satisfy the requirement of having a great virtual area we took out and reserv
 
 From different angle, the available system space, under the assumptions of above, is 512 * PGDs (Page Global Directories), each PGD entry spans over a 512G range. We take out for the extender 128 PGDs that is 64TB. (TODO: check what is the typical occupancy of the VMALLOC area and if the VMALLOC is going to be affected by the change. Answering from experimenting to date for a few months - the system shouldn't be affected.)
 
-Every and each FPGA region to be accessed through the extender must be provided in the device-tree. Take the aforementioned memtest app:
+Every FPGA region to be accessed through the extender must be provided in the device-tree. Take the aforementioned memtest app's device-tree node:
 
 ```text
 extendermemtest0: extendermemtest@802000000000 {                
@@ -73,7 +73,9 @@ extendermemtest0: extendermemtest@802000000000 {
                 };                                                              
 ```                                                                                                                                           
 
-It access the four FPGA RAMs each per reg entry. First RAM spans from 0x0000_8020_0000_0000, sized 0x1000, second from 0x0000_8040_0000_0000, sized 0x1000, etc. ut not really. Note 0xxxx_8xxx_xxxx_xxxx, it is artifitial and that upper nibble serves us to signal the extender that we don't 
+It accesses the four FPGA RAMs, each per 'reg' field entry. First RAM spans from 0x0000_8020_0000_0000, sized 0x1000, second from 0x0000_8040_0000_0000, sized 0x1000, etc. but not really. Note 0xxxx_8xxx_xxxx_xxxx, we refer to it as the upper nibble, it is virtual in that that it serves us to signal to the extender that we don't want the mapping to come through but that we want the mapping reequest to return early with an address from the extender map. There the mapping proper is done
+in the fault handler.
+
 
 
 
