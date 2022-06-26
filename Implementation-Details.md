@@ -1,16 +1,12 @@
 [**HOME**](Home) » Intro  
 
-# Overview
-
-This repository contains the port of Linux kernel to Agilex. The main feature of this port is a windowed controller Address Span Extender, in short the ASE or the extender.
-
-What the ASE is?
+# What the ASE is? Why is useful?
 
 The ASE device (Intel’s FPGA IP) allows to access a larger addres map than the width of the address signals allow. That is for example, if the bridge is 32-bit and the FPGA address range is 512 GB then the host can access only 4G from within the FPGA address space. However if you implement the ASE between the host and FPGA than you can dynamically map the 4 GB window to any area of the FPGA address space. In addition the large window can be broken down to sub-widowns/multiple-windows with each dynamically mapping to any area of the FPGA.
 
 From the high level view the goal of the work is nicely described by Kris Chaplin at kris.chaplin@intel.com *We have an ARM Cortex-A53-based device that has a bridge to custom FPGA logic with a limited address span, and we are looking to address more range than this bridge has capacity for in a way that is transparent to the operating system, or more specific a set of device drivers in the OS that cannot/will not be modified.*  
 
-# Algorithm design  
+# Designing the Intel extender driver  
 
 ![Inline image](/images/ase-overview.png)
 
