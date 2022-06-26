@@ -31,7 +31,7 @@ Despite the differences at the levels the common part is window management. The 
 
 ## MMU aborts from el1
 
-Take the extender trace call, `extender_trace_call():include/linux/intel_extender.h`, printing the trace call and stab it in the extender fault handler `intel_extender_el1_fault():drivers/misc/intel_extender.c`. Invoke then a memtest, a facility writing and reading the four FPGA RAMs available, `echo 1000 > /dev/extender_memtest_device`. You should end up with the trace like that:
+Take the extender trace call, `extender_trace_call():include/linux/intel_extender.h`, printing the trace call and stab it in the extender fault handler `intel_extender_el1_fault():drivers/misc/intel_extender.c`. Invoke a memtest then [link], a facility writing and reading the four FPGA RAMs available, `echo 1000 > /dev/extender_memtest_device`. You should be presented then with a trace call like this:
 
 ```text
 1: intel_extender_el1_fault+0xa4/0x41c     
@@ -41,11 +41,11 @@ Take the extender trace call, `extender_trace_call():include/linux/intel_extende
 5: intel_extender_do_memtest+0x90/0x100    
 ```
 
-What is happening is `intel_extender_do_memtest` loads (and stores) at some RAM addresses that aren't mapped which results in the CPU is taking the fault exception `el1_da` in (el1 - exception level 1, da - data abort) and the fault handler `intel_extender_el1_fault` takes in. Throughout it we:
-- check if the faulting address is ours, that is falls into the extender map area and if so we carry on, if not we return (and don't care as it is not our fault)
-- take a window in
+What is happening there is `intel_extender_do_memtest` writes (and reads) at some RAM addresses that aren't mappep. That results in the CPU taking the fault exception `el1_da` in (el1 - exception level 1, da - data abort) and after some the fault handler `intel_extender_el1_fault` takes in. Throughout it we:
+- check if the faulting address is ours, that is if falls into the extender map area and if so we continue, if not we exit (and don't care) as the fault isn't ours
+- take a window
 - resolve the fault by mapping from the faulting addr to the PA of the window taken
-- steer the window to the FPGA address sought
+- and steering the window to the FPGA address sought by the means of the ASE
 
 ## The double mapping from VA to PA of the A53 and then to FPGA
 
