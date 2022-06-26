@@ -24,7 +24,7 @@ Such a mapping as described above is Static that is must be set upfront. Typical
 
 As the A53 defines two translation regimes, el0 (el - exception level), and el1, referred to typically as user- and kernel-space translation tables the aborts at each are taken differently does the ASE works differently with them.
 
-The common part though is window management. The windows are placed on either of the two lists, free or allocated. At start the driver populates the free list with the windows described from within the device-tree. When a mapping request comes in a window is poped from the free list and pushed onto the allocated list. If the free list gets exhausted a window is re-claimed from the allocated list by FIFO order. Such an alogorithm must be reckoned the most simplistic one. For anything beyond the Proof Of Concept a more sophisticated one shall be sought. Good references may be found in the page management from within Linux kernel.
+The common part though is window management. The windows are placed on either of the two lists, free or allocated. At start the driver populates the free list with the windows described from within the device-tree. When a mapping request comes in a window is poped from the free list and pushed onto the allocated list. If the free list gets exhausted a window is re-claimed from the allocated list by FIFO order. Such an alogorithm must be reckoned the most simplistic one. For anything beyond the Proof Of Concept a more sophisticated one shall be sought.
 
 ### MMU aborts from el0
 
@@ -40,19 +40,21 @@ Take the extender trace call, `extender_trace_call():include/linux/intel_extende
 5: intel_extender_do_memtest+0x90/0x100    
 ```
 
-What is happening is `intel_extender_do_memtest` loads (and stores) at some RAM address that isn't mapped resuling in the CPU is taking in the fault exception `el1_da` (el1 - exception level 1, da - for data abort) and our handler `intel_extender_el1_fault` takes in. Throughout it we:
+What is happening is `intel_extender_do_memtest` loads (and stores) at some RAM address that isn't mapped resuling in the CPU is taking in the fault exception `el1_da` (el1 - exception level 1, da - data abort). Throughout the fault handler `intel_extender_el1_fault` we:
 - test whether the faulting address is ours and if so we carry on, if not we return
-- reserve an extender window. There is a simplistic algorithm for that. 
-- map from VA to PA of that window
+- take a window
+- resolve the fault by mapping from the faulting addr to the PA of the window taken
 - steer the window to the FPGA address sought
+
+## How do we know what FPGA to map at?
 
 ![Inline image](/images/el1_algorithm.png)
                                                          
-We are based on the assumption that the offset from the extender map area is the same as the offset from the fpga memory. As simple as that. For the assumption to spring to life we needed to reserve the great virtual area solely for the purpose of the extender. Have a look at the address translation shown below.
+We are based on the assumption that the offset from the extender map area is the same offset as from the fpga memory. As simple as that. For the assumption to spring to life we needed to reserve the great virtual area solely for the purpose of the extender. Have a look at the address translation shown below.
 
 ![Inline image](/images/el1_extender_map_area.png)
 
-With the assumption that el1 is in aarch64 execution state (address translation system used then is VMSAv8-64), VA size is 48 bit long, translation granule size - 4KB, VMALLOC area occupies ~93TB space. 
+Taking el1 is in aarch64 execution state (address translation system used then is VMSAv8-64), VA size is 48 bit long, translation granule size - 4KB, VMALLOC area occupies ~93TB space. 
 To satisfy the requirement of having a great virtual area we took out and reserved 64TB out of the VMALLOC solely to the extender leaving yet for the VMALLOC ~29TB. See the details of the reservation in `arch/arm64/include/asm/intel_extender_map.h`
 
 ```text
