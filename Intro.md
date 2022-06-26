@@ -53,10 +53,9 @@ There is one main principle commanding the mapping, the offset within the VA is 
 
 ![Inline image](/images/el1_algorithm.png)
 
-And now let's elaborate onto realization. To be able to address that we must find and reserve a potentially a great virtual address space (solely) to the extender with the size of the FPGA memory space. So let us have a look at the memory layout for aarch64 Linux in a search for where to sqeeze that.
+Now let's elaborate onto realization. To be able to address that we must find and reserve a potentially a great virtual address space dedicated to the extender. Its size must be the size of the FPGA memory space. Let us have a look at the memory layout for aarch64 Linux taken from the `Documentation/arm64/memory.rst`.
 
 ```text
-from Documentation/arm64/memory.rst
 AArch64 Linux memory layout with 4KB pages + 4 levels (48-bit):                               
                                                                                                
   Start                 End                     Size            Use                            
