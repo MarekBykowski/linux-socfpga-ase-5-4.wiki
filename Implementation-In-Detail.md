@@ -95,7 +95,7 @@ So far so good but here is a thing that comes - we are required to take the MMU 
 
 ## Print the windows on each of the lists
 
-The driver maintains two lists for each level (el), allocated and free, four lists all together. To see what windows are on what lists run:
+The driver maintains two lists for each level (el), the allocated and free, giving the four lists all together. To see what windows are on what lists you can run:
 
 ```text
 d=`find /sys/devices/platform -name "*extender"`; cd $d; ar=(el*)
