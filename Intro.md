@@ -51,6 +51,13 @@ There are two questions marks coming from it, how do we know the faulting addrre
 #### Where we know from the faulting address is ours?  
 
 ![Inline image](/images/el1_algorithm.png)
+                                                         
+We are based on the assumption that the offset from the extender map area is the same as the offset from the fpga memory. As simple as that.  
+
+For the assumption to spring to life we needed to reserve the great virtual area solely for the purpose of the extender. Have a look at the address translation shown below.
+
+![Inline image](images/el1_extender_map_area.png)
+
 
 #### How do we know where to steer the window?  
 
