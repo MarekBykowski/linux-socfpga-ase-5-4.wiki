@@ -22,16 +22,15 @@ NOTE: Generally MMU for Cortex-A53 can be disabled (such as immidiately after re
 
 Such a mapping as described above is Static that is must be set upfront. Typically, the windows are a scarce resource, are in a low number that doesn't allow to address the whole FPGA space. Therefore to address the whole range they must be used on-demand. The on-demand takes adavantage of MMU aborts falling to a Synchronous exception, one of the four the A53 takes. 
 
-As the A53 defines two translation regimes, el0 (el - exception level), referred to typically as user-space translation tables and el1 referred to as kernel-space translation tables and the aborts at each are taken differently does the ASE works differently with them.
+As the A53 defines two translation regimes, el0 (el - exception level), and el1, referred to typically as user- and kernel-space translation tables the aborts at each are taken differently does the ASE works differently with them.
 
-The common part though is window management. The windows by placing them on either of the two lists, free or allocated and by moving them around to satisfy the needs. This must be reckoned the most simplistic algorithm. For anything beyond the Proof Of Concept a more sophisticated shall be sought. A good reference for such algorithms could the page management mechanisms from within Linux.
-
+The common part though is window management. The windows are placed on either of the two lists, free or allocated. At start the driver populates the free list with the windows described from within the device-tree. When a mapping request comes in a window is poped from the free list and pushed onto the allocated list. If the free list gets exhausted a window is re-claimed from the allocated list by FIFO order. Such an alogorithm must be reckoned the most simplistic one. For anything beyond the Proof Of Concept a more sophisticated one shall be sought. Good references may be found in the page management from within Linux kernel.
 
 ### MMU aborts from el0
 
 ### MMU aborts from el1
 
-Take the extender trace call, `extender_trace_call():include/linux/intel_extender.h`, printing the trace call and stab it in the extender fault handler `intel_extender_el1_fault():drivers/misc/intel_extender.c`. Then invoke a memtest, a facility writing and reading the four FPGA RAMs available with `echo 1000 > /dev/extender_memtest_device`. You should end up with the trace call like that:
+Take the extender trace call, `extender_trace_call():include/linux/intel_extender.h`, printing the trace call and stab it in the extender fault handler `intel_extender_el1_fault():drivers/misc/intel_extender.c`. Invoke then a memtest, a facility writing and reading the four FPGA RAMs available with `echo 1000 > /dev/extender_memtest_device` and you should end up with the trace call like that:
 
 ```text
 1: intel_extender_el1_fault+0xa4/0x41c     
@@ -43,7 +42,7 @@ Take the extender trace call, `extender_trace_call():include/linux/intel_extende
 
 What is happening is `intel_extender_do_memtest` loads (and stores) at some RAM address that isn't mapped resuling in the CPU is taking in the fault exception `el1_da` (el1 - exception level 1, da - for data abort) and our handler `intel_extender_el1_fault` takes in. Throughout it we:
 - test whether the faulting address is ours and if so we carry on, if not we return
-- reserve an extender window. There is a simplistic algorithm for that. We first check if there is a window/s available on the free list. If not we re-claim one from the allocated list by FIFO principle, namely the first window enterted will be the one reclaimed. By it we ensured the free list is always populated before a window is taken from. Before doing the mapping we take that window by moving it from the free to the allocated list
+- reserve an extender window. There is a simplistic algorithm for that. 
 - map from VA to PA of that window
 - steer the window to the FPGA address sought
 
