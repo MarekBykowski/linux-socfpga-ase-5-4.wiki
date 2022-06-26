@@ -25,11 +25,11 @@ The A53 defines two translation regimes, el0 (el - exception level), and el1, re
 
 ## Window Management
 
-The common part though is window management. The windows are placed on either of the two lists, free or allocated. At start the driver populates the free list with the windows described from within the device-tree. When a mapping request comes in a window is poped from the free list and pushed onto the allocated list. If the free list gets exhausted a window is re-claimed from the allocated list by FIFO order. Such an alogorithm must be reckoned the most simplistic one. For anything beyond the Proof Of Concept a more sophisticated one shall be sought.
+Despite the differences at the level the common part is window management. The windows are placed on either of the two lists, free or allocated. At start the driver populates the free list with the windows described from within the device-tree. When a mapping request comes in a window is poped from the free list and pushed onto the allocated list. If the free list gets exhausted a window is re-claimed from the allocated list by FIFO order. Such an alogorithm must be reckoned the most simplistic one. For anything beyond the Proof Of Concept a more sophisticated one shall be sought.
 
 ## MMU aborts from el0
 
-### MMU aborts from el1
+## MMU aborts from el1
 
 Take the extender trace call, `extender_trace_call():include/linux/intel_extender.h`, printing the trace call and stab it in the extender fault handler `intel_extender_el1_fault():drivers/misc/intel_extender.c`. Invoke then a memtest, a facility writing and reading the four FPGA RAMs available, `echo 1000 > /dev/extender_memtest_device`. You should end up with the trace like that:
 
