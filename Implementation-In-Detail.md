@@ -93,7 +93,7 @@ EXETNDER_START through EXTENDER_END are calculated at run time so does the VMALL
 
 So far so good but here is a thing that comes - we are required to take the MMU abort exception in (and do the mapping) from within the hard irq context. Since the MMU the Linux kernel hasn't had such a requirement and as such isn't designed to do so. The hard irq context the extender to map the pages from mandates that all the sleeping locks throughout the mapping along must be replaced with the non-sleeping one, that is any mutex, and semaphore with the spin lock. That in fact led into creation of the dedicated mapper and unmapper for the extender. Please see the details of it in `arch/arm64/mm/intel_extender.c`.
 
-## Checking what area is mapped and were mapped before
+## Print the windows on each of the lists
 
 The driver maintains two lists for each level (el), allocated and free, four lists all together. To see what windows are on what lists run:
 
@@ -109,6 +109,7 @@ el0_free > 16:2010000000 17:2011000000 18:2012000000 19:2013000000 20:2014000000
 el1_allocated > 0:2000000000 1:2001000000 2:2002000000 3:2003000000 
 el1_free > 4:2004000000 5:2005000000 6:2006000000 7:2007000000 8:2008000000 9:2009000000 10:200a000000 11:200b000000 12:200c000000 13:200d000000 14:200e000000 15:200f000000 
 ```
+The windows are printed by its number (each window get a unique number at population time) and the address they are at, namely xx:yy_yyyy_yyyy.
 
 References:  
 [1] ARM® Architecture Reference Manual ARMv8, for ARMv8-A architecture profile
