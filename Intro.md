@@ -46,10 +46,6 @@ What is happening is `intel_extender_do_memtest` loads (and stores) at some RAM 
 - map from VA to PA of that window
 - steer the window to the FPGA address sought
 
-There are two question marks coming from it, how do we know the faulting addrress is ours, and how do we know what FPGA address we steer the window at? Read on...
-
-#### What do we know from the faulting address is ours?  
-
 ![Inline image](/images/el1_algorithm.png)
                                                          
 We are based on the assumption that the offset from the extender map area is the same as the offset from the fpga memory. As simple as that. For the assumption to spring to life we needed to reserve the great virtual area solely for the purpose of the extender. Have a look at the address translation shown below.
@@ -95,30 +91,7 @@ AArch64 Linux memory layout with 4KB pages + 4 levels (48-bit):
   fffffdffffe00000      ffffffffffdfffff           2TB          vmemmap                        
   ffffffffffe00000      ffffffffffffffff           2MB          [guard region]   
 ```              
-                                                                                          
-#### How do we know where to steer the window?  
-
-## How to find the extender great area
-
-Reserving the great virt. area for the extender (get_vm_area() below) may return a varying VA start addr from VMALLOC_START  through VMALLOC_END from one to another system use. It does it by searching the Red-black Trees (rbtree) satisfying contiguity in the area and a size requested.
-
-```text
-/**                                                                
- * get_vm_area - reserve a contiguous kernel virtual area          
- * @size:        size of the area                                  
- * @flags:       %VM_IOREMAP for I/O mappings or VM_ALLOC          
- *                                                                 
- * Search an area of @size in the kernel virtual mapping area,     
- * and reserved it for out purposes.  Returns the area descriptor  
- * on success or %NULL on failure.                                 
- *                                                                 
- * Return: the area descriptor on success or %NULL on failure.     
- */    
-```
-
-If the great virt. area start addr returned is to be fixed, so that it is system determined (Kconfig entry, preprocessor Macro), modifications to Linux kernel code are necessary.  
-
-If the varying is accepted an option exercised here is to populate the client device with the great virt. area in the platform_data variable.
+                                                                                       
 
 ```text
 /* Pass on extra data to the child/ren */                                  
@@ -135,9 +108,6 @@ Then a client driver receives the area from
 ```text
 void __iomem *base = *(void __iomem **)(&pdev->dev)->platform_data;                   
 ```
-
-Other options are available as well. Pass it throught the global static variable, examples of which may also be found across the Linux kernel.  
-
 ## Checking what area is mapped and were mapped before
 
 The driver maintains two lists, "mapped" and "unmapped", one with the area currently mapped and the other with the areas mapped before respectively. The lists always show the start address/es of the area/s.
