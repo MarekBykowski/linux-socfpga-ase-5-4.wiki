@@ -13,7 +13,7 @@ ret = of_platform_populate(extender->dev->of_node, NULL,
                            intel_extender_auxdata, extender->dev);
 ```
 
-Then a client driver receives the area from
+A client driver receives the area from
 ```text
 void __iomem *base = *(void __iomem **)(&pdev->dev)->platform_data;                   
 ```
