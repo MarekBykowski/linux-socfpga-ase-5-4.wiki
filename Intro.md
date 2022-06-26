@@ -47,8 +47,6 @@ What is happening there is `intel_extender_do_memtest` writes (and reads) at som
 - resolve the fault by mapping from the faulting addr to the PA of the window taken
 - and steering the window to the FPGA address sought by the means of the ASE
 
-## The double mapping from VA to PA of the A53 and then to FPGA
-
 There is one main principle commanding the mapping, the offset within the VA is the same as the offset within the FPGA, that is `Virt. Add. Offset = FPGA Offset` (figure below). 
 
 ![Inline image](/images/el1_algorithm.png)
@@ -95,9 +93,11 @@ extendermemtest0: extendermemtest@802000000000 {
 
 It accesses the four FPGA RAMs, one per 'reg' field entry. First RAM isfrom 0x0000_8020_0000_0000, sized 0x1000, second from 0x0000_8040_0000_0000, sized 0x1000, etc. but not really. Note 0xxxx_8xxx_xxxx_xxxx, we refer to it as the upper nibble, it is virtual in that that it serves us to signal to the extender that we don't want the real mapping (typically ioremap()) but we want instead to return early with a virtual address from within the extender map area. The mapping proper will be done later on in the fault handler.
 
-The virtual address the extender returns with is calculated as the offset from the FPGA area, eg. if a RAM is from 0x0000_8020_0000_0000, sized 0x1000, the the offset is 0x20_0000_0000. so that the address returned will be the extender area start address EXTENDER_START + that offset.
+The virtual address the extender returns with is calculated as the offset from the FPGA area, eg. if a RAM is from 0x0000_8020_0000_0000, sized 0x1000, the the offset is 0x20_0000_0000, so that the address returned will be the extender area start address, EXTENDER_START, plus that offset.
 
-EXETNDER_START through EXTENDER_END are calculated at run time so does the VMALLOC, as being taken off the VMALLOC. However, typically they remain the same from run to run.
+EXETNDER_START through EXTENDER_END are calculated at run time so does the VMALLOC - for the extender map area being taken off the VMALLOC. However, typically they remain the same from run to run.
+
+So far so good but here is a thing that comes - we are required to take the MMU abort exception in (and do the mapping) from within the hard irq context. Since the MMU the Linux kernel hasn't had such a requirement and as such isn't designed to do so. The hard irq context the extender to map the pages from within consequences that all the sleeping locks throughout the mapping path must be replaced with non-sleeping one, that is any mutex, semaphore with the spin lock. This in fact led into creatiuon of the dedicated mapper and unmapper. Please see the details in 
 
 ```text
 /* Pass on extra data to the child/ren */                                  
