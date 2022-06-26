@@ -56,7 +56,10 @@ We are based on the assumption that the offset from the extender map area is the
 
 ![Inline image](/images/el1_extender_map_area.png)
 
-With the assumption that el1 is in aarch64 execution state (address translation system used then is VMSAv8-64), VA size - 48 bit long, translation granule size - 4KB, VMALLOC area occupies ~93TB space . We take out 128 PGDs from that area and assign solely to the extender. The total number of PGDs is 512 with each 512G, which is 512GB * 128 = 65536GB = 64TB. In other words we take out and reserve for the extender 64TB out of ~93TB leaving yet for the VMALLOC ~29TB. (TODO: check what is the typical occupancy of the VMALLOC area)
+With the assumption that el1 is in aarch64 execution state (address translation system used then is VMSAv8-64), VA size - 48 bit long, translation granule size - 4KB, VMALLOC area occupies ~93TB space. 
+We take out and reserve solely to the extender 64TB out of it leaving yet for the VMALLOC ~29TB.
+
+From different angle, the available system space is devided to PGDs (Page Global Directories), each PGD entry spans over a 512G range. We take out for the extender 128 PGDs that equals to 64TB. (TODO: check what is the typical occupancy of the VMALLOC area and if the VMALLOC is going to be affected by the change. Answering from experimenting for a few months - the system shouldn't be affected.)
 
 ```text
 from Documentation/arm64/memory.rst
