@@ -21,13 +21,13 @@ As seen from the figure above the two sub-regions (Memory 1 and Memory 2) of A53
 NOTE: Generally MMU for Cortex-A53 can be disabled (such as immidiately after reset), aka is off, then identity mapping is valid, that is the VA is the same as the PA. However we don't consider such a scenario as the extender driver is running Linux kernel that always operates with the MMU on (preciesely after configuring translation tables and turnning the MMU on that happens early on).
 Such a mapping as described above is Static that is must be set upfront. Typically, the windows are a scarce resource, are in a low number that doesn't allow to address the whole FPGA space. Therefore to address the whole range they must be used on-demand. The on-demand takes adavantage of MMU aborts falling to a Synchronous exception, one of the four the A53 takes. 
 
-As the A53 defines two translation regimes, el0 (el - exception level), and el1, referred to typically as user- and kernel-space translation tables the aborts at each are taken differently does the ASE works differently with them.
+The A53 defines two translation regimes, el0 (el - exception level), and el1, referred to typically as user- and kernel-space translation tables. The aborts at each are taken differently hence the ASE works differently at each.
 
-### Window Management
+## Window Management
 
 The common part though is window management. The windows are placed on either of the two lists, free or allocated. At start the driver populates the free list with the windows described from within the device-tree. When a mapping request comes in a window is poped from the free list and pushed onto the allocated list. If the free list gets exhausted a window is re-claimed from the allocated list by FIFO order. Such an alogorithm must be reckoned the most simplistic one. For anything beyond the Proof Of Concept a more sophisticated one shall be sought.
 
-### MMU aborts from el0
+## MMU aborts from el0
 
 ### MMU aborts from el1
 
