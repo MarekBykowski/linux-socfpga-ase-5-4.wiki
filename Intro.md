@@ -48,11 +48,11 @@ What is happening is `intel_extender_do_memtest` loads (and stores) at some RAM 
 
 ## How do we know what FPGA to map at?
 
-We reserve the extender map area of the size of the FPGA address space. First we map the Memory 1 to the PA of the window given, then from that window to the FPGA Memory 1 that is the same offset within the FPGA memory as the Virt. Addr Offset within the extender map area, that is `Virt. Add. Offset = FPGA Offset`. As simple as that. Have a look at the address translation shown below.
+We reserve the extender map area of the size of the FPGA address space. First we map the Memory 1 to the PA of the window given, then from that window to the FPGA Memory 1 that is the same offset within the FPGA memory as the Virt. Addr Offset within the extender map area, that is `Virt. Add. Offset = FPGA Offset`. As simple as that.
 
 ![Inline image](/images/el1_algorithm.png)
 
-To be able to walk through potentially a large address space of the FPGA first we must reserve a great virtual address space for the extender map area from within the available one. Let us have a look at the memory layout for aarch64 Linux.
+To be able to offset through potentially a large address space of the FPGA address space we must find and reserve a great virtual address space solely to the extender. Have a look at the memory layout for aarch64 Linux.
 
 ```text
 from Documentation/arm64/memory.rst
@@ -75,11 +75,9 @@ AArch64 Linux memory layout with 4KB pages + 4 levels (48-bit):
   ffffffffffe00000      ffffffffffffffff           2MB          [guard region]   
 ```
 
-The candidate area the part of which to be taken away and assign to the extender was VMALLOC occupying ~93TB of space. We took out 64TB out of leaving yet to VMALLOC ~29TB. See the details of the reservation in `arch/arm64/include/asm/intel_extender_map.h`.
+A candidate area we can take the space off with the least penalty and assign to the extender was decided to be the VMALLOC one for the large space it has (~93TB) and the similar machinisms around it (it is where ioremap goes to, we use similar mapper). We took 64TB out of it leaving it ~29TB. See the details of the reservation in `arch/arm64/include/asm/intel_extender_map.h`.
 
 From different angle, the available system space, under the assumptions of above, is 512 * PGDs (Page Global Directories). Each PGD entry spans over a 512G range. We take out 128 PGDs that is 64TB. (TODO: check what is the typical occupancy of the VMALLOC area and if the VMALLOC is going to be affected by the change. Answering from experimenting to date for a few months - the system shouldn't be affected.)
-
-                                                         
 
 ![Inline image](/images/el1_extender_map_area.png)
 
