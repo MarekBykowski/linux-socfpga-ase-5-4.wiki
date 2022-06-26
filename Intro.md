@@ -56,7 +56,7 @@ We are based on the assumption that the offset from the extender map area is the
 
 For the assumption to spring to life we needed to reserve the great virtual area solely for the purpose of the extender. Have a look at the address translation shown below.
 
-![Inline image](images/el1_extender_map_area.png)
+![Inline image](/images/el1_extender_map_area.png)
 
 
 #### How do we know where to steer the window?  
