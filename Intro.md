@@ -16,7 +16,7 @@ From the high level view the goal of the work is nicely described by Kris Chapli
 
 As seen from the figure above the two sub-regions of A53 are mapped to two sub-spaces of FPGA. Virt. Addr. of Memory 1 is mapped by means of Memory Management Unit (MMU) to the fixed Phys. Addr. of the window 1. The ASE in turn, doing the similar work to the MMU in some, maps the window 1 to the FPGA Memory 1. Mapping the Virt. Addr. of Memory 2 from CPU to FPGA follows the same path along.
 
-NOTE: Generally MMU for Cortex-A53 can be disabled (such as immidiately after reset), then the memory takes the default type, that is all data accesses are Device Type Memory, all instruction fetches are treated as cacheable, all addresses have read/write access and are executable. However we don't consider such a scenario as the extender driver is running Linux kernel and Linux kernel always operates with the MMU on (not at the start but after configuring translation tables and turnning the MMU on).
+NOTE: Generally MMU for Cortex-A53 can be disabled (such as immidiately after reset), aka is not used, then there is an identity mapping, that is VA maps to the same PA. However we don't consider such a scenario as the extender driver is running Linux kernel and it always operates with the MMU on (after configuring translation tables and turnning the MMU on that happens early on).
 
 ## Algorithm design  
 
