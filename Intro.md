@@ -24,6 +24,8 @@ Such a mapping as described above is Static that is must be set upfront. Typical
 
 As the A53 defines two translation regimes, el0 (el - exception level), and el1, referred to typically as user- and kernel-space translation tables the aborts at each are taken differently does the ASE works differently with them.
 
+### Window Management
+
 The common part though is window management. The windows are placed on either of the two lists, free or allocated. At start the driver populates the free list with the windows described from within the device-tree. When a mapping request comes in a window is poped from the free list and pushed onto the allocated list. If the free list gets exhausted a window is re-claimed from the allocated list by FIFO order. Such an alogorithm must be reckoned the most simplistic one. For anything beyond the Proof Of Concept a more sophisticated one shall be sought.
 
 ### MMU aborts from el0
