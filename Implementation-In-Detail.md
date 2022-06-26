@@ -93,21 +93,6 @@ EXETNDER_START through EXTENDER_END are calculated at run time so does the VMALL
 
 So far so good but here is a thing that comes - we are required to take the MMU abort exception in (and do the mapping) from within the hard irq context. Since the MMU the Linux kernel hasn't had such a requirement and as such isn't designed to do so. The hard irq context the extender to map the pages from within consequences that all the sleeping locks throughout the mapping path must be replaced with non-sleeping one, that is any mutex, semaphore with the spin lock. This in fact led into creatiuon of the dedicated mapper and unmapper. Please see the details in 
 
-```text
-/* Pass on extra data to the child/ren */                                  
-static const struct of_dev_auxdata intel_extender_auxdata[] = {            
-        OF_DEV_AUXDATA("intel,extender-client", 0, NULL, &great_virt_area),
-        /* put here all the extender clients */                            
-        { /* sentinel */ },                                                
-};  
-ret = of_platform_populate(extender->dev->of_node, NULL,          
-                           intel_extender_auxdata, extender->dev);
-```
-
-Then a client driver receives the area from
-```text
-void __iomem *base = *(void __iomem **)(&pdev->dev)->platform_data;                   
-```
 ## Checking what area is mapped and were mapped before
 
 The driver maintains two lists, "mapped" and "unmapped", one with the area currently mapped and the other with the areas mapped before respectively. The lists always show the start address/es of the area/s.
