@@ -6,21 +6,21 @@ Unfortunately the integration of the extender fault handler for el0 is rather in
 
 The extender has been integrated into /dev/mem device types (drivers/char/mem.c) used to access areas of physical memory. As the /dev/mem allows to access the whole physical memory the system has, the /dev/intel_extender device (as we named it after the extender) allows to access the whole FPGA adress space.
 
-To use the /dev/intel_extender we have created a user-space app https://gitlab.shared.pub.tds.tieto.com/AsePhaseTwo/ase_facilities/-/blob/master/extender_el0/devmem.c. that opens the device file and creates a new mapping in the virtual address space of itself.
+To use the /dev/intel_extender we have created a user-space app https://gitlab.shared.pub.tds.tieto.com/AsePhaseTwo/ase_facilities/-/blob/master/extender_el0/devmem.c. that opens the device file and creates a new mapping in the virtual address space of the devemem app.
 
 ```text
 fd = open(/dev/intel_extender,...);
-mmap(NULL, 0x1000 /*length*/, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0x20_0000_0000 /*offset*/);
+addr = mmap(NULL, 0x1000 /*length*/, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0x20_0000_0000 /*offset*/);
 ```  
 
-However let me recall it doesn't map anything yet, it only creates the vma space the phuscial address of the FPGA will be mapped to. For that we have registered the mmap handler 
+The mmap() syscall invokes svc (supervisor call) causing the CPU to take an svc exception in el1 that calls into `do_mmap():mm/mmap.c` handler. do_mmap() creates a single vma (virtual address space) and calls the mmap handler:
 
 ```text
 const struct file_operations __maybe_unused intel_extender_el0_fops = {
         .mmap           = mmap_intel_extender_el0,
 ```  
 
-in which we have installed a pagefault handler `intel_extender_el0_fault()`
+However, in there we don't do any mapping, but only register a pagefault handler `intel_extender_el0_fault()`
 
 ```text
 const struct vm_operations_struct intel_extender_el0_ops = {  
@@ -28,12 +28,10 @@ const struct vm_operations_struct intel_extender_el0_ops = {
         .fault = intel_extender_el0_fault,                    
 };     
 ```                                                       
-                                                              
-The `intel_extender_el0_fault()` will be invoked when the MMU abort comes in.
+                                                             
+`intel_extender_el0_fault()` will be invoked when the MMU abort comes in. In there we do the standard, map from PA to the vma resrved before, and steer the window to the aporpriate address within the FPGA.
 
-The mmap syscall calls svc (supervisor call) causes the CPU to take an abort exception in el1 and invoke `do_mmap():mm/mmap.c` handler. While there it creates a single vma (virtual memory area) and calls the mmap handler. As we (as mentioned before) don't map the memory there we end up only with the virtual area reserved the pagefault handler will map the physical address to when the fault arises.
-
-Out if interest, it is easy to iterate over all the vmas of the task with:
+Out if interest, we can iterate over all the vmas of the task with:
 
 ```text
 struct task_struct *task = current;                                                 
