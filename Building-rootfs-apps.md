@@ -12,5 +12,5 @@ git clone -b master git@gitlab.shared.pub.tds.tieto.com:AsePhaseTwo/ase_faciliti
 build.sh
 ```
 
-`build.sh` does two things for us: builds all the apps on the host using [aarch64 tool chain](https://gitlab.shared.pub.tds.tieto.com/AsePhaseTwo/linux-socfpga-ase-5-4/-/wikis/Build%20Instructions#setting-the-environment) and copies them and the scripts to the rootfs. As we have used three rootfs we copy to the three of them.
+`build.sh` builds all the apps on the host using [aarch64 tool chain](https://gitlab.shared.pub.tds.tieto.com/AsePhaseTwo/linux-socfpga-ase-5-4/-/wikis/Build%20Instructions#setting-the-environment) and copies them and the scripts to the rootfs. As we have used three rootfs we copy to all of them.
 
