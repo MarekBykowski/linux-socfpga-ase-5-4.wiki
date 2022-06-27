@@ -102,3 +102,12 @@ index adb08c3fc085..da5f9596d6cc 100644
  
  void uverbs_user_mmap_disassociate(struct ib_uverbs_file *ufile)
 ```
+What is happening above we simply replace a pagfault handler from the original the RDMA had to ours. Note, the original handler served a situation in which the PCIe memory is zapped when the device gets hot unplugged
+
+> When the device is hot-unplugged we 'zap' the mmaps in user space to point 
+> to the zero page and allow the hot unplug to proceed.                      
+>                                                                            
+> This is necessary for cases like PCI physical hot unplug as the actual BAR 
+> memory may vanish after this and access to it from userspace could MCE.
+
+mm/memory.c
