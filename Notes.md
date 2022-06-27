@@ -35,7 +35,7 @@ A client driver receives the area from
 void __iomem *base = *(void __iomem **)(&pdev->dev)->platform_data;                   
 ```
 
-# Changes that may affect the extender implementation or parts of it
+# Kernel changes that may affect the extender port to higher Linux version
 
 One of them is a change in how the 5-level page translation lookup conforming to the generic is adopted to arm64 that supports up to 4 levels:
 
