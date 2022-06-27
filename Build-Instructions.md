@@ -37,5 +37,5 @@ export ARCH=arm64
 export CROSS_COMPILE=aarch64-none-linux-gnu-  
 ```
 
-[Building Linux kernel ASE driver](Building ASE)  
-[Building rootfs apps talking to ASE driver](Building rootfs apps)  
+[Building ASE](Building ASE)  
+[Building rootfs apps talking to ASE](Building rootfs apps)  
