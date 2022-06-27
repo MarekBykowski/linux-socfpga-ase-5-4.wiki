@@ -23,13 +23,14 @@ Unfortunately the integration of the extender fault handler for el0 is rather in
 
 ### devmem
 
-This extender el0 fault integration is bsed on /dev/mem device (drivers/char/mem.c) that is used to access areas of physical memory. We extended that driver in which the driver creates the extender device /dev/intel_extender and registers it with sysfs. It registers the handler for mmap syscall calling from el0
+The integration of the el0 fault to devmem is based on /dev/mem device types (drivers/char/mem.c) used to access areas of physical memory. We extended that driver in which we create and register with the sysfs the extender device /dev/intel_extender. The driver first goes and registers the handler for mmap syscall calling from el0
 
 ```text
 const struct file_operations __maybe_unused intel_extender_el0_fops = {
         .mmap           = mmap_intel_extender_el0,
 ```  
-Drivers in that mmap typically map the memory (statically) to el0, but not us. We instead within only register a pagefault handler `intel_extender_el0_fault` that will resolve the faults, map from VA to PA and steer the window chosen to the FPGA.
+
+Typically the drivers map the memory (statically) to el0 using `remap_pfn_range()` in the mmap handler, but not us. We instead register a pagefault handler `intel_extender_el0_fault()` that will resolve the faults arising, map from VA to PA in the page tables of el0 and steer the window to the FPGA. For such a driver a counterpart el0 app must be created [link]
 
 ### rdma
 
