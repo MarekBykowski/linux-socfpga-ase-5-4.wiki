@@ -2,6 +2,8 @@
 
 # Designing the Intel extender driver  
 
+As the A53 defines two translation regimes, el0 (el - exception level), and el1, referred to typically as user- and kernel-space translation tables the aborts there are treated diffrently so that the ASE works with them differently too.
+
 ![Inline image](/images/ase-overview.png)
 
 The figure above shows the two sub-regions (Memory 1 and Memory 2) of Corrtex-A53 (referred to A53 on occasion) are mapped to two sub-spaces of FPGA (respective Memories on the right hand side). Virt. Addr. of A53 is mapped through the means of the Memory Management Unit (MMU) to the (fixed) Phys. Addr. of the ASE window. The window in turn is mapped to FPGA Memory via ASE.
