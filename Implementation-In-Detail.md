@@ -19,15 +19,22 @@ const struct file_operations __maybe_unused intel_extender_el0_fops = {
 
 Typically the drivers map (statically) the memory to el0 using `remap_pfn_range()` (or families), but not with us. We instead only register a pagefault handler `intel_extender_el0_fault()` in the mmap handler that will map and steer the window on the pagefault occurance.
 
-The mmap syscall calls svc (supervisor call) causes the CPU to take an abort exception in el1 and invoke `do_mmap():mm/mmap.c` handler. While there it creates a single vma (virtual memory area) and calls the mmap handler. As we, as mentioned before, don't map the memory there we end up only with the virtual area reserved the pagefault handler will map the phsyical address to.
+The mmap syscall calls svc (supervisor call) causes the CPU to take an abort exception in el1 and invoke `do_mmap():mm/mmap.c` handler. While there it creates a single vma (virtual memory area) and calls the mmap handler. As we (as mentioned before) don't map the memory there we end up only with the virtual area reserved the pagefault handler will map the physical address to when the fault arises.
 
-Out if interest, if can iterate over the whole vmas the task has with
+Out if interest, it is easy to iterate over all the vmas of the task's has with
 
 ```text
-mm = task->mm;                                                  
-for (vma = mm->mmap; vma; vma = vma->vm_next) 
-```
+struct task_struct *task = current;                                                 
+struct vm_area_struct *vma;                                                         
+struct mm_struct *mm;                                                               
+int count = 0;                                                                      
+                                                                                    
+mm = task->mm;                                                                      
+for (vma = mm->mmap; vma; vma = vma->vm_next)                                       
+        dev_dbg(extender->dev, "vma number %d: start at %016lx ends at %016lx\n",   
+                ++count, vma->vm_start, vma->vm_end);                               
 
+```
 
 
 ```text
