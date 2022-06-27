@@ -134,4 +134,4 @@ root@agilex:~# el1_run_on_one_cpu
 root@agilex:~# 
 ```
 
-At any time you can run `print_tests` printing again the all tests available.
+At any time you can type `print_tests` printing again the all tests available.
