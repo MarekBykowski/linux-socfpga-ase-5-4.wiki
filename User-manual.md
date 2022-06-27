@@ -63,6 +63,7 @@ $ tree -f
 
 7 directories, 43 files
 ```
+
 Once on the target run `source /run.sh`:
 
 ```text
@@ -106,9 +107,9 @@ el0_rdma_lots_of_tests
 run_all                                                                                      
 ```
 
-What it tells is the System capabilites, namely how many CPUs have been brought up and what FPGA addresses the four RAMs are. Then it tells what testcases you can run. To run a test you can copy any test listed on the screen, paste to the cmdline and return. When you run `run_all` all the test listed will be run.
+It tells us the System Capabilites, namely how many CPUs have been brought up and what FPGA addresses the four RAMs are. Then it lists all the testcases ity has available. To run a test you can copy any test from the screen to the cmdline and return. When you type `run_all` all the test listed will be run.
 
-To illustrate, if you run `el1_run_on_one_cpu` running the memtest on one of the four CPUs testing all the available FPGA RAMs, if you enable debugging, `#define DEBUG`, and by some chances have the extender trace call stabbed, you may see something like that:
+To illustrate, if you type or copy `el1_run_on_one_cpu` a memtest testing a single FPGA RAM running on a single CPU will be run. If you happen to enable debugging, `#define DEBUG`, and have the extender trace call stabbed, you may see something as follows:
 
 ```text
 root@agilex:~# el1_run_on_one_cpu
