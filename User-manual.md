@@ -29,7 +29,7 @@ $ tree -f
 7 directories, 43 files
 ```
 
-`build.sh` builds on the host using the aarch64 tool chain provided and copies all to the rootfs
+`build.sh` builds on the host using the aarch64 tool chain provided and copies all to the rootfs. As we have been using the three rootfs we copy to the three.
 ```text
 marek@lab-nuc:~/ase_build_reference/5.4/linux-socfpga-ase/mmap/extender_el0$ ./build.sh 
 + [[ '' = \c\l\e\a\n ]]
@@ -49,6 +49,7 @@ sudo cp run.sh mmap_el0 devmem /nfs/gc/rootfs
 sudo cp run.sh mmap_el0 devmem /nfs/gc/angstrom
 sudo cp run.sh mmap_el0 devmem /nfs/gc/angstrom3
 ```
+
 Once on the target run `source /run.sh`:
 
 ```text
@@ -91,3 +92,5 @@ el0_rdma_lots_of_tests
 ### All in one tests ###                                                                     
 run_all                                                                                      
 ```
+
+What it tells is the System capabilites, namely how many CPUs have been brought up and what FPGA addresses the four RAMs are. Then it tells what testcases you can run. To run a test you can copy a ny test listed from the screen, paste to the cmdline and return. When you run `run_all` all the test available will be run.
