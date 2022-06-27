@@ -39,7 +39,7 @@ export CROSS_COMPILE=aarch64-none-linux-gnu-
 
 # Extender defconfigs    
 
-To build extender driver use one of the two defconfigs, extender_debug_defconfig, a debug defconfig or extender_defconfig, a production defconfig. The debug enables some from the kernel hacking features while the production one doesn't have them.
+To build extender driver use one of the two defconfigs, debug or production, extender_debug_defconfig or and extender_defconfig respectively. The debug enables some from the kernel hacking features while the production don't.
 
 ```text
 make extender_defconfig
