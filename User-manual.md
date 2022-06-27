@@ -136,7 +136,7 @@ root@agilex:~#
 
 At any time you can type `print_tests` printing again the all tests available.
 
-## Print the windows on each of the lists
+# Print the windows on each of the lists
 
 The driver maintains two lists for each level (el), the allocated and free, giving the four lists all together. To see what windows are on what lists you can run:
 
