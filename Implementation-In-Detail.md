@@ -17,10 +17,6 @@ Such a mapping as described above is Static that is must be set upfront. Typical
 
 The A53 defines two translation regimes, el0 (el - exception level), and el1, referred to typically as user- and kernel-space translation tables. The aborts at each of the levels are taken bit differently so does the ASE work to them differently too.
 
-## Window Management
-
-Despite the differences at the levels the common part is window management. The windows are placed on either of the two lists, free or allocated. At start the driver populates the free list with the windows described from within the device-tree. When a mapping request comes in a window is poped from the free list and pushed onto the allocated list. If the free list gets exhausted a window is re-claimed from the allocated list by FIFO order. Such an alogorithm must be reckoned the most simplistic and for anything beyond the Proof Of Concept a more sophisticated shall be sought. A good examples might be found in the page management part of the Linux kernel.
-
 ## MMU aborts from el0
 
 ## MMU aborts from el1
@@ -92,6 +88,12 @@ The virtual address the extender returns with is calculated as the offset from t
 EXETNDER_START through EXTENDER_END are calculated at run time so does the VMALLOC - for the extender map area being taken off the VMALLOC. However, typically they remain the same from run to run.
 
 So far so good but here is a thing that comes - we are required to take the MMU abort exception in (and do the mapping) from within the hard irq context. Since the MMU the Linux kernel hasn't had such a requirement and as such isn't designed to do so. The hard irq context the extender to map the pages from mandates that all the sleeping locks throughout the mapping along must be replaced with the non-sleeping one, that is any mutex, and semaphore with the spin lock. That in fact led into creation of the dedicated mapper and unmapper for the extender. Please see the details of it in `arch/arm64/mm/intel_extender.c`.
+
+## Window Management
+
+Despite the differences at the levels the common part is window management. The windows are placed on either of the two lists, free or allocated. At start the driver populates the free list with the windows described from within the device-tree. When a mapping request comes in a window is poped from the free list and pushed onto the allocated list. If the free list gets exhausted a window is re-claimed from the allocated list by FIFO order. Such an alogorithm must be reckoned the most simplistic and for anything beyond the Proof Of Concept a more sophisticated shall be sought. A good examples might be found in the page management part of the Linux kernel.
+
+The above is not utterly true unfortunately. The lists manipulation is common but the windows are devided into the el0 and el1 and have no linkage whatsever, that is a window from any of the lists at el0 cannot be migrated to any of the lists at el1 and vice versa. The reason for it is the mapping from el1 supports hard irq context wheras the mapping from el0 does not resulting with the different locks are used. As the locks protect the lists manipulation the windows cannot be used interchangably by simply moving a window from a free list of el0 to the allocated from el1. 
 
 ## Print the windows on each of the lists
 
