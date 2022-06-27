@@ -30,14 +30,46 @@ const struct file_operations __maybe_unused intel_extender_el0_fops = {
         .mmap           = mmap_intel_extender_el0,
 ```  
 
-Typically the drivers map the memory (statically) to el0 using `remap_pfn_range()` in the mmap handler, but not us. We instead register a pagefault handler `intel_extender_el0_fault()` that will resolve the faults arising, map from VA to PA in the page tables of el0 and steer the window to the FPGA. For such a driver a counterpart el0 app must be created [link]. 
+Typically the drivers map in the mmap handler the memory (statically) to el0 using `remap_pfn_range()`, but not us. We instead register a pagefault handler `intel_extender_el0_fault()` that when called will resolve the fault, map from VA to PA in the page tables of el0 and steer the window to the FPGA. For the driver to get called an el0 counterpart app must be created [link]. 
 
-What is interesting the mmap syscall creates a single vma (Virtual memory Area) for the entire space
+The mmap syscall calls svc (supervisor call), causing the CPU taking a Sync exception in el1 and invoking `do_mmap():mm/mmap.c` handler. It creates there a single vma (virtual memory area) after which we return. Note the chain task_struct->mm->vma, where task_struct is a structure repesenting the el0 app. There may be tens of vmas. To print all of them you can use
+
 ```text
 fd = open(/dev/intel_extender,...);
 mmap(NULL, length, PROT_READ | PROT_WRITE, MAP_SHARED, fd, offset);
 ```  
 where the offset is the FPGA addr to map from, and the length the length of the mapping.
+
+From vmf to task (struct task_struct): vmf->vma->vm_mm->owner.       
+Also this is true: vmf->vma->vm_mm->owner = current                  
+                                                                     
+From task struct to all of the vma's of the task:                    
+task->mm->mmap (struct vm_area_struct) and iteration through:        
+                                                                     
+Eg.                                                                  
+     mm = task->mm;                                                  
+     for (vma = mm->mmap; vma; vma = vma->vm_next)                   
+                                                                     
+The mm (vm_mm from vmf) is referred to as a memory descriptor        
+(struct mm_struct) all the vma's belong to. Note vma's belong to     
+mm, and mm in turn is part of the task structure (referred to        
+as process descriptor).                                              
+                                                                     
+In reclaiming a window we need to take into account that the window  
+being reclaimed may be currently in possession of another task, or that
+another task exited leaving the window 'orphaned', aka it is not used
+despite being allocated (being on the allocated_list).               
+                                                                     
+What we do to address the above is: we store the mm vma allocating   
+a window belongs to (vmf->vma->vm_mm). Later when reclaiming         
+a window we find the vma holding the address based on mm and         
+'zap' the page entries. By it the vma remains but the mapping        
+for it is torn down. Then if a task with the window reclaimed        
+accesses it faults again and goes again the steps up to it was       
+before, namely resolves the fault, allocates and steers for          
+the window.                                                          
+                                                                     
+
 
 ### rdma
 
@@ -85,7 +117,7 @@ AArch64 Linux memory layout with 4KB pages + 4 levels (48-bit):
   ffffffffffe00000      ffffffffffffffff           2MB          [guard region]   
 ```
 
-We decided the most promesing candidate we can take off the great chunk memory is the VMALLOC area,  for the large space it has (~93TB) and the similar machanisms/routines used around it (it is where ioremap goes to, our mapper is based on that). We take 64TB out of it leaving ~29TB to the VMALLOC. Please find the details of the reservation in `arch/arm64/include/asm/intel_extender_map.h`.
+We decided the most promising candidate we can take off the great chunk memory is the VMALLOC area,  for the large space it has (~93TB) and the similar machanisms/routines used around it (it is where ioremap goes to, our mapper is based on that). We take 64TB out of it leaving ~29TB to the VMALLOC. Please find the details of the reservation in `arch/arm64/include/asm/intel_extender_map.h`.
 
 From a different angle, the available system space, under the assumptions of above, is 512 * PGDs (Page Global Directories). Each PGD entry spans over a 512G range giving all together 256TB. We take out 128 PGDs, that is 64TB. So we take one third of it - quite a lot :smile:. TODO: check what is the typical occupancy of the VMALLOC area and if the VMALLOC is going to be affected by the change. Answering from experimenting to date for a few months - the system should not be affected.
 
