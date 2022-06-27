@@ -6,7 +6,24 @@ As the Cortex-A53 defines two translation regimes, el0 (el - exception level), a
 
 However defintiely the common part is Window Management
 
+# Window Management
 
+Despite the differences at the levels the common part is window management. The windows are placed on either of the two lists, free or allocated. At start the driver populates the free list with the windows described from within the device-tree. When a mapping request comes in a window is poped from the free list and pushed onto the allocated list. If the free list gets exhausted a window is re-claimed from the allocated list by FIFO order. Such an alogorithm must be reckoned the most simplistic and for anything beyond the Proof Of Concept a more sophisticated shall be sought. A good examples might be found in the page management part of the Linux kernel.
+
+The above is not utterly true unfortunately. The lists manipulation is common but the windows are devided into the el0 and el1 and have no linkage whatsever, that is a window from any of the lists at el0 cannot be migrated to any of the lists at el1 and vice versa. The reason for it is the mapping from el1 supports hard irq context wheras the mapping from el0 does not, the locks then are different. As the locks protect the lists manipulation the windows are on they cannot be used interchangably by simply moving a window from a free list of el0 to the allocated list from el1. Note though there is no reason such a machanism cannot be implemented but it would have to take account of the lock characteristics. Again, the good examples of which can be found in the page management part of the Linux kernel [5].
+
+Currently the widnows taken from the device-tree is devided qually to el1 and el0. Code parts managing it is in `drivers/misc/intel_extender.c`:
+```text
+if (curr_window < num_of_windows / 2) {                    
+        dev_dbg(extender->dev, "add win%d to el1\n",       
+                win->win_num);                             
+        list_add(&win->list, &extender->el1.free_list);    
+} else {                                                   
+        dev_dbg(extender->dev, "add win%d to el0\n",       
+                win->win_num);                             
+        list_add(&win->list, &extender->el0.free_list);    
+}
+```
 
 [MMU aborts from el0](MMU Aborts From EL0)  
 [MMU aborts from el1](MMU Aborts From EL1)  
