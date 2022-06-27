@@ -19,6 +19,20 @@ The A53 defines two translation regimes, el0 (el - exception level), and el1, re
 
 ## MMU aborts from el0
 
+Unfortunately the integration of the extender fault handler for el0 is rather individual, case by case, though the principles are the same. We have here two cases the el0 fault handler has been integrated shown below. The extender driver typically registers the mmap, a handler 
+
+### devmem
+
+This extender el0 fault integration is bsed on /dev/mem device (drivers/char/mem.c) that is used to access areas of physical memory. We extended that driver in which the driver creates the extender device /dev/intel_extender and registers it with sysfs. It registers the handler for mmap syscall calling from el0
+
+```text
+const struct file_operations __maybe_unused intel_extender_el0_fops = {
+        .mmap           = mmap_intel_extender_el0,
+```  
+Drivers in that mmap typically map the memory (statically) to el0, but not us. We instead within only register a pagefault handler `intel_extender_el0_fault` that will resolve the faults, map from VA to PA and steer the window chosen to the FPGA.
+
+### rdma
+
 ## MMU aborts from el1
 
 Take the extender trace call, `extender_trace_call():include/linux/intel_extender.h`, printing the trace call and stab it in the extender fault handler `intel_extender_el1_fault():drivers/misc/intel_extender.c`. Invoke a memtest then [link], a facility writing and reading the four FPGA RAMs available, `echo 1000 > /dev/extender_memtest_device`. You should be presented then with a trace call like this:
