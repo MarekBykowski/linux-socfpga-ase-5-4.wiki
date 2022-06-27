@@ -13,14 +13,14 @@ fd = open(/dev/intel_extender,...);
 addr = mmap(NULL, 0x1000 /*length*/, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0x20_0000_0000 /*offset*/);
 ```  
 
-The mmap() syscall invokes svc (supervisor call) causing the CPU to take an svc exception in el1 that calls into `do_mmap():mm/mmap.c` handler. `do_mmap()` creates a single vma (virtual address space) and calls the mmap handler:
+The mmap() syscall invokes svc (supervisor call) causing the CPU to take an svc exception in el1 calling then to `do_mmap():mm/mmap.c`. `do_mmap()` creates a single vma (virtual address space) and calls the mmap handler:
 
 ```text
 const struct file_operations __maybe_unused intel_extender_el0_fops = {
         .mmap           = mmap_intel_extender_el0,
 ```  
 
-However, in there we don't map anything, but only register a pagefault handler `intel_extender_el0_fault()`
+However, in the handler `mmap_intel_extender_el0()` we don't map anything, we only register a pagefault handler `intel_extender_el0_fault()`
 
 ```text
 const struct vm_operations_struct intel_extender_el0_ops = {  
@@ -29,7 +29,7 @@ const struct vm_operations_struct intel_extender_el0_ops = {
 };     
 ```                                                       
                                                              
-The handler `intel_extender_el0_fault()` will be invoked when the MMU abort comes in. In there we do the standard, map from PA to the vma reserved before, and steer the window to the aporpriate address within the FPGA.
+The pagefault handler `intel_extender_el0_fault()` will be invoked on MMU abort occurance. In there we do the standard, namely map from PA to the vma reserved before, and steer the window to the aporpriate address within the FPGA.
 
 Out if interest, we can iterate over all the vmas of the task with:
 
@@ -46,6 +46,6 @@ for (vma = mm->mmap; vma; vma = vma->vm_next)
 
 ```
 
-For  understaning anything beyond that please read the code and the comments in `intel_extender_el0_fault():drivers/misc/intel_extender.c`
+For knowing anything beyond the above please read the code and comments in `intel_extender_el0_fault():drivers/misc/intel_extender.c`
 
 # rdma
