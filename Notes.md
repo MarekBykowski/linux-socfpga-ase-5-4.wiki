@@ -20,7 +20,7 @@ void __iomem *base = *(void __iomem **)(&pdev->dev)->platform_data;
 
 # Changes that may affect the extender implementation or parts of it
 
-One of them is a change in how the 5-level page translation lookup is adopted to arm64:
+One of them is a change in how the 5-level page translation lookup conforming to the generic is adopted to arm64 that supports up to 4 levels:
 
 > 5.10
 > pgd_t *pgdp;
@@ -35,7 +35,7 @@ One of them is a change in how the 5-level page translation lookup is adopted to
 > pmd_t *pmdp;     
 > pte_t *ptep;  
 
-The commit introducing the chage is:
+The commit introducing the change is:
 
 > commit e9f6376858b9799148d07e58b72b681d4b8fa4c7
 > Author: Mike Rapoport rppt@kernel.org
@@ -46,3 +46,5 @@ The commit introducing the chage is:
 >     Implement primitives necessary for the 4th level folding, add walks of p4d
 >     level where appropriate, replace 5level-fixup.h with pgtable-nop4d.h and
 >     remove __ARCH_USE_5LEVEL_HACK.
+
+It is worth to note when porting the extender from Linux version 5.4 to any greater.
