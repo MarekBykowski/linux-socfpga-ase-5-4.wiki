@@ -32,6 +32,9 @@ Tool chain test:  OK, arch='aarch64', priority 5
 ARCH and CROSS_COMPILE must be set. Tyically we place them to ~/.bashrc
 
 ```text
+export PATH=/opt/linaro/bin:$PATH
+export ARCH=arm64                             
+export CROSS_COMPILE=aarch64-none-linux-gnu-  
 ```
 
  *-j* is the number of CPUs to be used in parallel for building. Ty
