@@ -7,7 +7,7 @@ To get a local copy of the rootfs apps source tree, either check out the tip of 
 git clone -b master git@gitlab.shared.pub.tds.tieto.com:AsePhaseTwo/ase_facilities.git
 ```
 
-# To build the app:
+# Building and deploying the apps and scripts:
 ```text
 build.sh
 ```
