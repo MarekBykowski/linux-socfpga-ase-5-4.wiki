@@ -1,1 +1,0 @@
-[**HOME**](Home) » Developer manual
