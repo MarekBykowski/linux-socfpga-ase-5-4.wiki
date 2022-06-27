@@ -2,8 +2,8 @@
 
 # Trace events
 
-The extender has been fitted with the trace events. To use them you should enable them beforehand. As some of the events get logged to the buffer at boot-up you may enable them from bootargs
-`bootargs = [...] trace_event=intel_extender`. An example log from the buffer may look like that:
+The extender has been fitted with the trace events. To use them you should enable them beforehand. As some of the events get logged to the buffer at boot-up you may want to enable them in bootargs
+`bootargs = [...] trace_event=intel_extender`. Once enabled an example log from the buffer may look like that:
 
 ```text
 root@agilex:~# cat /sys/kernel/debug/tracing/trace
