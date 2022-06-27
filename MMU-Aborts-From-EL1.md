@@ -1,4 +1,4 @@
-## MMU aborts from el1
+[**HOME**](Home) » [**Implementation In Detail**](Implementation-In-Detail) » MMU aborts from el1
 
 Take the extender trace call, `extender_trace_call():include/linux/intel_extender.h`, printing the trace call and stab it in the extender fault handler `intel_extender_el1_fault():drivers/misc/intel_extender.c`. Invoke a memtest then [link], a facility writing and reading the four FPGA RAMs available, `echo 1000 > /dev/extender_memtest_device`. You should be presented then with a trace call like this:
 
