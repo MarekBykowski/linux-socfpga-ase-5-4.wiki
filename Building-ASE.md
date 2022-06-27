@@ -9,7 +9,7 @@ git clone -b extender git@gitlab.shared.pub.tds.tieto.com:AsePhaseTwo/linux-socf
 
 # Extender defconfigs    
 
-To build extender driver use one of the two defconfigs, debug extender_debug_defconfig or production extender_defconfig respectively. The debug defconfig enables some from the kernel hacking features while the production don't.
+To build extender driver use one of the two defconfigs, debug extender_debug_defconfig or production extender_defconfig respectively. The debug defconfig enables some from the kernel hacking features while the production defconfig don't have them.
 
 ```text
 make extender_defconfig
