@@ -2,9 +2,9 @@
 
 # Fetching a tool-chain
 
-We are using a toolchain U-Boot fetches [*readme*](https://source.denx.de/u-boot/u-boot/-/blob/master/tools/buildman/README). Quick steps are:
+We are using a tool chain from U-Boot [*readme*](https://source.denx.de/u-boot/u-boot/-/blob/master/tools/buildman/README). Quick steps are:
 
-```
+```text
 $ ./buildman --fetch-arch=list
 Checking: https://www.kernel.org/pub/tools/crosstool/files/bin/x86_64/9.2.0/
 Checking: https://www.kernel.org/pub/tools/crosstool/files/bin/x86_64/7.3.0/
@@ -12,7 +12,8 @@ Checking: https://www.kernel.org/pub/tools/crosstool/files/bin/x86_64/6.4.0/
 Checking: https://www.kernel.org/pub/tools/crosstool/files/bin/x86_64/4.9.4/
 Available architectures: aarch64 alpha am33_2.0 arc arm bfin c6x cris csky frv h8300 hppa hppa64 i386 ia64 linux m32r m68k microblaze mips mips64 nds32 nds32le nios2 or1k powerpc powerpc64 ppc64le riscv32 riscv64 s390 sh2 sh4 sparc sparc64 tilegx tilepro x86_64 xtensa
 ```
-```
+
+```text
 $ ./buildman --fetch-arch=aarch64  
 Downloading toolchain for arch 'aarch64'  
 Checking: https://www.kernel.org/pub/tools/crosstool/files/bin/x86_64/9.2.0/  
@@ -28,7 +29,12 @@ Tool chain test:  OK, arch='aarch64', priority 5
 
 # Setting the environment
 
-ARCH and CROSS_COMPILE must be set. *-j* is the number of CPUs used to parallelize building. 
+ARCH and CROSS_COMPILE must be set. Tyically we place them to ~/.bashrc
+
+```text
+```
+
+ *-j* is the number of CPUs to be used in parallel for building. Ty
 
 # Extender defconfigs    
 
