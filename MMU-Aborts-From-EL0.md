@@ -13,14 +13,14 @@ fd = open(/dev/intel_extender,...);
 mmap(NULL, 0x1000 /*length*/, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0x20_0000_0000 /*offset*/);
 ```  
 
-However note it doesn't map anything yet, the mapping will be done in the pagfault handler of the extender. For that we have registered the mmap handler 
+However let me recall it doesn't map anything yet, it only creates the vma space the phuscial address of the FPGA will be mapped to. For that we have registered the mmap handler 
 
 ```text
 const struct file_operations __maybe_unused intel_extender_el0_fops = {
         .mmap           = mmap_intel_extender_el0,
 ```  
 
-in which we have registered a pagefault handler `intel_extender_el0_fault()`
+in which we have installed a pagefault handler `intel_extender_el0_fault()`
 
 ```text
 const struct vm_operations_struct intel_extender_el0_ops = {  
@@ -29,8 +29,7 @@ const struct vm_operations_struct intel_extender_el0_ops = {
 };     
 ```                                                       
                                                               
-
-
+The `intel_extender_el0_fault()` will be invoked when the MMU abort comes in.
 
 The mmap syscall calls svc (supervisor call) causes the CPU to take an abort exception in el1 and invoke `do_mmap():mm/mmap.c` handler. While there it creates a single vma (virtual memory area) and calls the mmap handler. As we (as mentioned before) don't map the memory there we end up only with the virtual area reserved the pagefault handler will map the physical address to when the fault arises.
 
