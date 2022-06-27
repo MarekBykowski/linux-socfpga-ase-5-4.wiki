@@ -64,7 +64,16 @@ $ tree -f
 7 directories, 43 files
 ```
 
-`build.sh` builds on the host using the aarch64 tool chain provided and copies all to the rootfs. As we have been using the three rootfs we copy to the three.
+`build.sh` builds on the host using the aarch64 tool chain provided~
+
+```text
+export PATH=/opt/linaro/bin:$PATH
+export ARCH=arm64                             
+export CROSS_COMPILE=aarch64-none-linux-gnu-  
+
+```
+ and copies all to the rootfs. As we have been using the three rootfs we copy to three rootfs.
+
 ```text
 marek@lab-nuc:~/ase_build_reference/5.4/linux-socfpga-ase/mmap/extender_el0$ ./build.sh 
 + [[ '' = \c\l\e\a\n ]]
