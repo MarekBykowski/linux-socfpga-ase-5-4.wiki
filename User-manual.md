@@ -3,8 +3,36 @@
 # Trace events
 
 The extender has been fitted with the trace events. To use them you should enable them beforehand. As some of the events get logged to the buffer at boot-up you may enable them from bootargs
-`bootargs = [...] trace_event=intel_extender`. To learn more on trace events read on:
+`bootargs = [...] trace_event=intel_extender`. An example log from the buffer may look like that:
 
+```text
+root@agilex:~# cat /sys/kernel/debug/tracing/trace
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 12/12   #P:4
+#
+#                                _-----=> irqs-off
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| /     delay
+#           TASK-PID     CPU#  ||||   TIMESTAMP  FUNCTION
+#              | |         |   ||||      |         |
+       swapper/0-1       [002] ....     0.758072: extender_fault_handler_entry: (el1) unable to handle paging request at VA ffffbd8000083060
+       swapper/0-1       [002] d..1     0.759055: extender_list_free_to_allocated: (el1) win0: entry: VA ffffbd8000000000 -> PA 2000000000
+       swapper/0-1       [002] ....     0.759068: extender_fault_handler_exit: (el1) resolved paging request at VA ffffbd8000083060
+       swapper/0-1       [002] ....     0.759186: extender_fault_handler_entry: (el1) unable to handle paging request at VA ffffbd8020100082
+       swapper/0-1       [002] d..1     0.760148: extender_list_free_to_allocated: (el1) win1: entry: VA ffffbd8020000000 -> PA 2001000000
+       swapper/0-1       [002] ....     0.760149: extender_fault_handler_exit: (el1) resolved paging request at VA ffffbd8020100082
+   systemd-udevd-199     [002] ....    19.531709: extender_fault_handler_entry: (el1) unable to handle paging request at VA ffffbd8010000000
+   systemd-udevd-199     [002] dn.1    19.563765: extender_list_free_to_allocated: (el1) win2: entry: VA ffffbd8010000000 -> PA 2002000000
+   systemd-udevd-199     [002] ....    19.567175: extender_fault_handler_exit: (el1) resolved paging request at VA ffffbd8010000000
+   systemd-udevd-199     [002] ....    19.950756: extender_fault_handler_entry: (el1) unable to handle paging request at VA ffffbd8012000000
+   systemd-udevd-199     [002] dn.1    19.982520: extender_list_free_to_allocated: (el1) win3: entry: VA ffffbd8012000000 -> PA 2003000000
+   systemd-udevd-199     [002] ....    19.982660: extender_fault_handler_exit: (el1) resolved paging request at VA ffffbd8012000000
+```
+
+To learn more on trace events read on:
 Part 1 : http://lwn.net/Articles/379903/   
 Part 2 is http://lwn.net/Articles/381064/  
 Part 3 is http://lwn.net/Articles/383362/  
