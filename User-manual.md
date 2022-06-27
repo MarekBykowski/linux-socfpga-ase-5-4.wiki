@@ -39,7 +39,7 @@ Part 3 is http://lwn.net/Articles/383362/
 
 # Test extender
 
-To test the extender there has been built an extensive test suite testing the extender driver both from el0 and el1. To use it clone the testset repository `https://gitlab.shared.pub.tds.tieto.com/AsePhaseTwo/ase_facilities.git.` It contains a couple of facilities but the most of use to us is extender_el0 that includes: 
+To test the extender an extensive test suite testing the extender driver both from el0 and el1 has been developed. It contains a couple of facilities but the most of use to us is extender_el0 that includes: 
 
 ```text
 $ tree -f
