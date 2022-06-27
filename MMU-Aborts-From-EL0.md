@@ -46,6 +46,6 @@ for (vma = mm->mmap; vma; vma = vma->vm_next)
 
 ```
 
-For  understaning anything beyond that please read the code and the comments from `intel_extender_el0_fault():drivers/misc/intel_extender.c`
+For  understaning anything beyond that please read the code and the comments in `intel_extender_el0_fault():drivers/misc/intel_extender.c`
 
 # rdma
