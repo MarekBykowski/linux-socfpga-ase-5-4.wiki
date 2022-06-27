@@ -21,7 +21,7 @@ Typically the drivers map (statically) the memory to el0 using `remap_pfn_range(
 
 The mmap syscall calls svc (supervisor call) causes the CPU to take an abort exception in el1 and invoke `do_mmap():mm/mmap.c` handler. While there it creates a single vma (virtual memory area) and calls the mmap handler. As we (as mentioned before) don't map the memory there we end up only with the virtual area reserved the pagefault handler will map the physical address to when the fault arises.
 
-Out if interest, it is easy to iterate over all the vmas of the task's has with
+Out if interest, it is easy to iterate over all the vmas of the task with:
 
 ```text
 struct task_struct *task = current;                                                 
