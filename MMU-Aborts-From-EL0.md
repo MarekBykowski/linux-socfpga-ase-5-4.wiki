@@ -101,5 +101,4 @@ index adb08c3fc085..da5f9596d6cc 100644
  EXPORT_SYMBOL(rdma_user_mmap_io);
  
  void uverbs_user_mmap_disassociate(struct ib_uverbs_file *ufile)
-
 ```
