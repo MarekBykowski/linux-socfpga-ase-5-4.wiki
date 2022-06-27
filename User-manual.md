@@ -93,4 +93,4 @@ el0_rdma_lots_of_tests
 run_all                                                                                      
 ```
 
-What it tells is the System capabilites, namely how many CPUs have been brought up and what FPGA addresses the four RAMs are. Then it tells what testcases you can run. To run a test you can copy a ny test listed from the screen, paste to the cmdline and return. When you run `run_all` all the test available will be run.
+What it tells is the System capabilites, namely how many CPUs have been brought up and what FPGA addresses the four RAMs are. Then it tells what testcases you can run. To run a test you can copy any test listed on the screen, paste to the cmdline and return. When you run `run_all` all the test listed will be run.
