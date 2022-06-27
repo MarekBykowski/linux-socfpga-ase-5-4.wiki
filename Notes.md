@@ -2,7 +2,22 @@
 
 # Depreciated method for passing the EXTENDER_START through END
 
-It is depreciated but yet supported - the address the extender map area starts and ends can be passed through the platform data, a void pointer, that is a pointer to any data. The requirement then is the client device must be populated from within the extender device.
+It is depreciated but yet supported - the address the extender map area starts and ends can be passed through the platform data, a void pointer, that is a pointer that can point to any data. The requirement then is the client device must be populated from within the extender device similarilu to this:
+
+```text
+extender: extender@f9000000 {
+			compatible = "intel,extender";
+			reg = <0xf9000000 0x200000>,  /*Address span extender CSR*/
+			      <0x90000000 0xfffffff>; /*Address span extender windowed slave*/
+			reg-names = "control", "windowed_slave";
+			fpga_address_space = <0x0000000 0x000000000 0x00000080 0x10000000>;
+
+			extenderclient: extenderclient {
+				compatible = "intel,extender-client";
+			};
+		};
+
+```
 
 ```text
 /* Pass on extra data to the child/ren */                                  
