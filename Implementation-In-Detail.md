@@ -2,7 +2,7 @@
 
 # Designing the Intel extender driver  
 
-As the A53 defines two translation regimes, el0 (el - exception level), and el1, referred to typically as user- and kernel-space translation tables the aborts there are treated diffrently so that the ASE works with them differently too.
+As the A53 defines two translation regimes, el0 (el - exception level), and el1, referred to typically as user- and kernel-space translation tables (or page tables) the aborts at each are treated diffrently so that the ASE works with the aborts differently too. Not to mention it must fit with its operation into the Linux MMU fault system/sub-system, or better phrased, to a set of mechanisms and routines.
 
 ## MMU aborts from el0
 
@@ -10,16 +10,25 @@ Unfortunately the integration of the extender fault handler for el0 is rather in
 
 ### devmem
 
-The integration of the el0 fault to devmem is based on /dev/mem device types (drivers/char/mem.c) used to access areas of physical memory. We extended that driver in which we create and register with the sysfs the extender device /dev/intel_extender. The driver first goes and registers the handler for mmap syscall calling from el0
+The extender has been integrated into /dev/mem device types (drivers/char/mem.c) used to access areas of physical memory. The extender device /dev/intel_extender has been created and the mmap handler registered
 
 ```text
 const struct file_operations __maybe_unused intel_extender_el0_fops = {
         .mmap           = mmap_intel_extender_el0,
 ```  
 
-Typically the drivers map in the mmap handler the memory (statically) to el0 using `remap_pfn_range()`, but not us. We instead register a pagefault handler `intel_extender_el0_fault()` that when called will resolve the fault, map from VA to PA in the page tables of el0 and steer the window to the FPGA. For the driver to get called an el0 counterpart app must be created [link]. 
+Typically the drivers map (statically) the memory to el0 using `remap_pfn_range()` (or families), but not with us. We instead only register a pagefault handler `intel_extender_el0_fault()` in the mmap handler that will map and steer the window on the pagefault occurance.
 
-The mmap syscall calls svc (supervisor call), causing the CPU taking a Sync exception in el1 and invoking `do_mmap():mm/mmap.c` handler. It creates there a single vma (virtual memory area) after which we return. Note the chain task_struct->mm->vma, where task_struct is a structure repesenting the el0 app. There may be tens of vmas. To print all of them you can use
+The mmap syscall calls svc (supervisor call) causes the CPU to take an abort exception in el1 and invoke `do_mmap():mm/mmap.c` handler. While there it creates a single vma (virtual memory area) and calls the mmap handler. As we, as mentioned before, don't map the memory there we end up only with the virtual area reserved the pagefault handler will map the phsyical address to.
+
+Out if interest, if can iterate over the whole vmas the task has with
+
+```text
+mm = task->mm;                                                  
+for (vma = mm->mmap; vma; vma = vma->vm_next) 
+```
+
+
 
 ```text
 fd = open(/dev/intel_extender,...);
