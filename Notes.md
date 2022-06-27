@@ -1,3 +1,5 @@
+[**HOME**](Home) » Notes
+
 # Depreciated method for passing the EXTENDER_START through END
 
 It is depreciated but yet supported - the address the extender map area starts and ends can be passed through the platform data, a void pointer, that is a pointer to any data. The requirement then is the client device must be populated from within the extender device.
