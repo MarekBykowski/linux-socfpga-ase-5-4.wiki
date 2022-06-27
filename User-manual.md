@@ -135,3 +135,21 @@ root@agilex:~#
 ```
 
 At any time you can type `print_tests` printing again the all tests available.
+
+## Print the windows on each of the lists
+
+The driver maintains two lists for each level (el), the allocated and free, giving the four lists all together. To see what windows are on what lists you can run:
+
+```text
+d=`find /sys/devices/platform -name "*extender"`; cd $d; ar=(el*)
+for list in ${ar[@]}; do echo "$list > $(cat $list)"; done
+```
+A sample output can be:
+
+```text
+el0_allocated > 
+el0_free > 16:2010000000 17:2011000000 18:2012000000 19:2013000000 20:2014000000 21:2015000000 22:2016000000 23:2017000000 24:2018000000 25:2019000000 26:201a000000 27:201b000000 28:201c000000 29:201d000000 30:201e000000 31:201f000000 
+el1_allocated > 0:2000000000 1:2001000000 2:2002000000 3:2003000000 
+el1_free > 4:2004000000 5:2005000000 6:2006000000 7:2007000000 8:2008000000 9:2009000000 10:200a000000 11:200b000000 12:200c000000 13:200d000000 14:200e000000 15:200f000000 
+```
+The windows are printed by its number (each window get a unique number at population time) and the address they are at, namely xx:yy_yyyy_yyyy.
