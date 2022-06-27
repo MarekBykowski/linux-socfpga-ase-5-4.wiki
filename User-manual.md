@@ -153,4 +153,6 @@ root@agilex:~# el1_run_on_one_cpu
 [  155.482126] intel-extender 2000000000.extender:  el1: l: win4: free -> allocated: holds VA ffffbda000000000 -> PA 2004000000
 [  155.493309] Processor 0 - 0 errors
 root@agilex:~# 
-text
+```
+
+At any time you can run `print_tests` printing again the all tests available.
