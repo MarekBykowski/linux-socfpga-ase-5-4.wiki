@@ -12,9 +12,7 @@ git clone -b master git@gitlab.shared.pub.tds.tieto.com:AsePhaseTwo/ase_faciliti
 build.sh
 ```
 
-`build.sh` builds all the apps on the host using [aarch64 tool chain](https://gitlab.shared.pub.tds.tieto.com/AsePhaseTwo/linux-socfpga-ase-5-4/-/wikis/Build%20Instructions#setting-the-environment) and copies them and the scripts to the rootfs. As we have used three rootfs we copy to all of them.
-
-`build.sh` builds on the host using [aarch64 tool chain](https://gitlab.shared.pub.tds.tieto.com/AsePhaseTwo/linux-socfpga-ase-5-4/-/wikis/Build%20Instructions#setting-the-environment) provided and copies all to the rootfs. As we have been using the three rootfs we copy to three rootfs.
+`build.sh` builds all the apps on the host using [aarch64 tool chain](https://gitlab.shared.pub.tds.tieto.com/AsePhaseTwo/linux-socfpga-ase-5-4/-/wikis/Build%20Instructions#setting-the-environment) and copies them and the scripts to the rootfs. As we have used three rootfs we copy to all of them. An example from bulding is shown below:
 
 ```text
 marek@lab-nuc:~/ase_build_reference/5.4/linux-socfpga-ase/mmap/extender_el0$ ./build.sh 
