@@ -1,7 +1,7 @@
 [**HOME**](Home) » Build instructions
 
-(Building Linux kernel ASE driver)[Building ASE]  
-(Building rootfs apps talking to ASE driver)[Building rootfs apps]  
+[Building Linux kernel ASE driver](Building ASE)  
+[Building rootfs apps talking to ASE driver](Building rootfs apps)  
 
 # Fetching a tool-chain
 
