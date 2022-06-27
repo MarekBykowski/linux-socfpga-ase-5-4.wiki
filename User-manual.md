@@ -130,7 +130,7 @@ run_all
 
 What it tells is the System capabilites, namely how many CPUs have been brought up and what FPGA addresses the four RAMs are. Then it tells what testcases you can run. To run a test you can copy any test listed on the screen, paste to the cmdline and return. When you run `run_all` all the test listed will be run.
 
-To illustrate if you run `el1_run_on_one_cpu` running the memtest on one of the four CPUs testing all the available FPGA RAMs, and if you enable debugging, `#define DEBUG` you may see something like that:
+To illustrate, if you run `el1_run_on_one_cpu` running the memtest on one of the four CPUs testing all the available FPGA RAMs, if you enable debugging, `#define DEBUG`, and by some chances have the extender trace call stabbed, you may see something like that:
 
 ```text
 root@agilex:~# el1_run_on_one_cpu
