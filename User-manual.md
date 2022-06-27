@@ -129,3 +129,28 @@ run_all
 ```
 
 What it tells is the System capabilites, namely how many CPUs have been brought up and what FPGA addresses the four RAMs are. Then it tells what testcases you can run. To run a test you can copy any test listed on the screen, paste to the cmdline and return. When you run `run_all` all the test listed will be run.
+
+To illustrate if you run `el1_run_on_one_cpu` running the memtest on one of the four CPUs testing all the available FPGA RAMs, and if you enable debugging, `#define DEBUG` you may see something like that:
+
+```text
+root@agilex:~# el1_run_on_one_cpu
+
+###### el1_run_on_cpu 1000 #######
+[  155.400360] Write: 1 0 0 0
+[  155.406225] Memtest - Processor 0 Base ffffbda000000000 Len 1000
+[  155.412211] extender trace call:
+[  155.415438] 1: intel_extender_el1_fault+0xa4/0x41c 
+[  155.415449] 2: do_translation_fault+0x64/0x100
+[  155.424731] 3: do_mem_abort+0x54/0xb0
+[  155.428381] 4: el1_da+0x1c/0x90
+[  155.431511] 5: intel_extender_do_memtest+0x90/0x100
+[  155.436373] 6: flush_smp_call_function_queue+0xb0/0x160
+[  155.441578] 7: generic_smp_call_function_single_interrupt+0x1c/0x24
+[  155.447823] 8: handle_IPI+0x210/0x3b0
+[  155.451478] intel-extender 2000000000.extender: (el1) unable to handle paging request at VA ffffbda000000000
+[  155.462200] intel-extender 2000000000.extender: (el1) mapping offset from the great virt area 2000000000
+[  155.471645] intel-extender 2000000000.extender: (el1) steer: CSR val 2000000000 @ first_in->control ffff80001003d020
+[  155.482126] intel-extender 2000000000.extender:  el1: l: win4: free -> allocated: holds VA ffffbda000000000 -> PA 2004000000
+[  155.493309] Processor 0 - 0 errors
+root@agilex:~# 
+text
