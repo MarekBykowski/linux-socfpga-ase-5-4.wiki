@@ -30,7 +30,14 @@ const struct file_operations __maybe_unused intel_extender_el0_fops = {
         .mmap           = mmap_intel_extender_el0,
 ```  
 
-Typically the drivers map the memory (statically) to el0 using `remap_pfn_range()` in the mmap handler, but not us. We instead register a pagefault handler `intel_extender_el0_fault()` that will resolve the faults arising, map from VA to PA in the page tables of el0 and steer the window to the FPGA. For such a driver a counterpart el0 app must be created [link]
+Typically the drivers map the memory (statically) to el0 using `remap_pfn_range()` in the mmap handler, but not us. We instead register a pagefault handler `intel_extender_el0_fault()` that will resolve the faults arising, map from VA to PA in the page tables of el0 and steer the window to the FPGA. For such a driver a counterpart el0 app must be created [link]. 
+
+What is interesting the mmap syscall creates a single vma (Virtual memory Area) for the entire space
+```text
+fd = open(/dev/intel_extender,...);
+mmap(NULL, length, PROT_READ | PROT_WRITE, MAP_SHARED, fd, offset);
+```  
+where the offset is the FPGA addr to map from, and the length the length of the mapping.
 
 ### rdma
 
