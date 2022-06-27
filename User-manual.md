@@ -2,6 +2,13 @@
 
 # Trace events
 
+The extender has been fitted with the extensive trace events. To use them you should enable them beforehand. As some of the events get logged to the buffer at boot-up you may enable them from bootargs
+`bootargs = [...] trace_event=intel_extender`. To learn more on trace events read on:
+
+Part 1 : http://lwn.net/Articles/379903/   
+Part 2 is http://lwn.net/Articles/381064/  
+Part 3 is http://lwn.net/Articles/383362/  
+
 # Test extender
 
 To test the extender there has been built an extenesive test suite testing the extender driver both from el0 and el1. To use it clone the testset repository `https://gitlab.shared.pub.tds.tieto.com/AsePhaseTwo/ase_facilities.git.` It contains a couple of facilities but the most of use to us is extender_el0 that includes: 
