@@ -35,7 +35,7 @@ Take the extender trace call, `extender_trace_call():include/linux/intel_extende
 5: intel_extender_do_memtest+0x90/0x100    
 ```
 
-What is happening there is `intel_extender_do_memtest` writes (and reads) at some RAM addresses that aren't mappep. That results in the CPU taking the fault exception `el1_da` in (el1 - exception level 1, da - data abort) and after some the fault handler `intel_extender_el1_fault` takes in. Throughout it we:
+What is happening there is `intel_extender_do_memtest` writes (and reads) at some RAM addresses that aren't mappep. That results the CPU taking the fault exception in el1 `el1_da` (el1 - exception level 1, da - data abort) and after some the fault handler `intel_extender_el1_fault` takes in. Throughout it we:
 - check if the faulting address is ours, that is if falls into the extender map area and if so we continue, if not we exit (and don't care) as the fault isn't ours
 - take a window
 - resolve the fault by mapping from the faulting addr to the PA of the window taken
