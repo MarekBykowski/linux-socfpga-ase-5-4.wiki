@@ -102,7 +102,7 @@ index adb08c3fc085..da5f9596d6cc 100644
  
  void uverbs_user_mmap_disassociate(struct ib_uverbs_file *ufile)
 ```
-What is happening above we simply replace a pagfault handler from the original the RDMA had to ours. Note, the original handler served a situation in which the PCIe memory is zapped when the device gets hot unplugged
+What is happening above we simply replace a pagfault handler from the original the RDMA had to ours. Note, the original handler served a situation in which the PCIe memory is zapped when the device gets hot unplugged. Read a coment from the source file.
 
 > When the device is hot-unplugged we 'zap' the mmaps in user space to point 
 > to the zero page and allow the hot unplug to proceed.                      
@@ -110,4 +110,37 @@ What is happening above we simply replace a pagfault handler from the original t
 > This is necessary for cases like PCI physical hot unplug as the actual BAR 
 > memory may vanish after this and access to it from userspace could MCE.
 
-mm/memory.c
+It also takes advantage of the upper nibble singalization (read on here). 
+```text
+diff --git a/mm/memory.c b/mm/memory.c
+index c432e7c76445..74990fec3f9e 100644
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -80,6 +80,8 @@
+ #include <asm/tlbflush.h>
+ #include <asm/pgtable.h>
+ 
++#include <linux/intel_extender.h>
++
+ #include "internal.h"
+ 
+ #if defined(LAST_CPUPID_NOT_IN_PAGE_FLAGS) && !defined(CONFIG_COMPILE_TEST)
+@@ -1913,8 +1915,17 @@ int remap_pfn_range(struct vm_area_struct *vma, unsigned long addr,
+        unsigned long end = addr + PAGE_ALIGN(size);
+        struct mm_struct *mm = vma->vm_mm;
+        unsigned long remap_pfn = pfn;
++       phys_addr_t phys_addr = pfn << PAGE_SHIFT;
+        int err;
+ 
++       if (phys_addr & EXTENDER_PHYS_FLAG_RAISE) {
++               pr_debug("(el0) %s() calling to extender. Intercept!",
++                        __func__);
++               extender_trace_call(3, "vma %px addr %lx pfn %lx size %zx prot %llx\n",
++                                   vma, addr, pfn, size, pgprot_val(prot));
++               return 0;
++       }
++
+        /*
+         * Physically remapped pages are special. Tell the
+         * rest of the world about it:
+```
