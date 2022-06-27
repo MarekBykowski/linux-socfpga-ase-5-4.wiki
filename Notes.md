@@ -17,3 +17,32 @@ A client driver receives the area from
 ```text
 void __iomem *base = *(void __iomem **)(&pdev->dev)->platform_data;                   
 ```
+
+# Changes that may affect the extender implementation or parts of it
+
+One of them is a change in how the 5-level page translation lookup is adopted to arm64:
+
+> 5.10
+> pgd_t *pgdp;
+> p4d_t *p4dp; 
+> pud_t *pudp;  
+> pmd_t *pmdp;  
+> pte_t *ptep;  
+> 
+> 5.4
+> pgd_t *pgdp;
+> pud_t *pudp;     
+> pmd_t *pmdp;     
+> pte_t *ptep;  
+
+The commit introducing the chage is:
+
+> commit e9f6376858b9799148d07e58b72b681d4b8fa4c7
+> Author: Mike Rapoport rppt@kernel.org
+> Date:   Thu Jun 4 16:46:23 2020 -0700
+> 
+>     arm64: add support for folded p4d page tables
+> 
+>     Implement primitives necessary for the 4th level folding, add walks of p4d
+>     level where appropriate, replace 5level-fixup.h with pgtable-nop4d.h and
+>     remove __ARCH_USE_5LEVEL_HACK.
