@@ -49,3 +49,57 @@ for (vma = mm->mmap; vma; vma = vma->vm_next)
 For knowing anything beyond the above please read the code and comments in `intel_extender_el0_fault():drivers/misc/intel_extender.c`
 
 # rdma
+
+Integration of the extender driver around rdma took literaly a few lines
+
+```text
+diff --git a/drivers/infiniband/core/uverbs_main.c b/drivers/infiniband/core/uverbs_main.c
+index adb08c3fc085..da5f9596d6cc 100644
+--- a/drivers/infiniband/core/uverbs_main.c
++++ b/drivers/infiniband/core/uverbs_main.c
+@@ -57,6 +57,8 @@
+ #include "core_priv.h"
+ #include "rdma_core.h"
+ 
++#include <linux/intel_extender.h>
++
+ MODULE_AUTHOR("Roland Dreier");
+ MODULE_DESCRIPTION("InfiniBand userspace verbs access");
+ MODULE_LICENSE("Dual BSD/GPL");
+@@ -926,7 +928,11 @@ static vm_fault_t rdma_umap_fault(struct vm_fault *vmf)
+ static const struct vm_operations_struct rdma_umap_ops = {
+        .open = rdma_umap_open,
+        .close = rdma_umap_close,
++#if IS_ENABLED(CONFIG_INTEL_EXTENDER)
++       .fault = intel_extender_el0_fault,
++#else
+        .fault = rdma_umap_fault,
++#endif
+ };
+ 
+ /*
+@@ -957,14 +963,22 @@ int rdma_user_mmap_io(struct ib_ucontext *ucontext, struct vm_area_struct *vma,
+                return -ENOMEM;
+ 
+        vma->vm_page_prot = prot;
++
+        if (io_remap_pfn_range(vma, vma->vm_start, pfn, size, prot)) {
+                kfree(priv);
+                return -EAGAIN;
+        }
+ 
++       /*
++        * Where (to hell) am I to store the pfn I map the VA to in the
++        * pagefault handler? It seems a good place.
++        */
++       vma->vm_pgoff = pfn;
+        rdma_umap_priv_init(priv, vma);
++
+        return 0;
+ }
++
+ EXPORT_SYMBOL(rdma_user_mmap_io);
+ 
+ void uverbs_user_mmap_disassociate(struct ib_uverbs_file *ufile)
+
+```
