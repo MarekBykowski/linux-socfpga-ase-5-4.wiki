@@ -1,8 +1,5 @@
 [**HOME**](Home) » Build instructions
 
-[Building Linux kernel ASE driver](Building ASE)  
-[Building rootfs apps talking to ASE driver](Building rootfs apps)  
-
 # Fetching a tool-chain
 
 We are using a tool chain from U-Boot [*readme*](https://source.denx.de/u-boot/u-boot/-/blob/master/tools/buildman/README). Quick steps are:
@@ -39,3 +36,6 @@ export PATH=/opt/linaro/bin:$PATH
 export ARCH=arm64                             
 export CROSS_COMPILE=aarch64-none-linux-gnu-  
 ```
+
+[Building Linux kernel ASE driver](Building ASE)  
+[Building rootfs apps talking to ASE driver](Building rootfs apps)  
