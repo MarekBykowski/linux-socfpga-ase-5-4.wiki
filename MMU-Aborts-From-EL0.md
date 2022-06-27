@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**Implementation In Detail**](Implementation-In-Detail) » MMU aborts from el0
+[**HOME**](Home) » [**Implementation Details**](Implementation-Details) » MMU aborts from el0
 
 Unfortunately the integration of the extender fault handler for el0 is rather individual, case by case, though the principles are the same. We have here two cases the el0 fault handler has been integrated shown below. The extender driver typically registers the mmap, a handler 
 
