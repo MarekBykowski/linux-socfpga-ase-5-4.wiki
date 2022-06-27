@@ -28,4 +28,4 @@ if (curr_window < num_of_windows / 2) {
 }
 ```
 
-The extender has been equipped with a facility to inspect where the windows are, wethear there are on the free or allocated list on el0 or el1 handler. 
+The extender has been equipped with a facility to inspect where the windows are, wethear there are on the free or allocated list at el0 or el1. 
