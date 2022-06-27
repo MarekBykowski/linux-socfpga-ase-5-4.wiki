@@ -29,7 +29,7 @@ Tool chain test:  OK, arch='aarch64', priority 5
 
 # Setting the environment
 
-ARCH and CROSS_COMPILE must be set. Tyically we place them to ~/.bashrc
+ARCH and CROSS_COMPILE must be set. Typically we place them to ~/.bashrc. For example:
 
 ```text
 export PATH=/opt/linaro/bin:$PATH
