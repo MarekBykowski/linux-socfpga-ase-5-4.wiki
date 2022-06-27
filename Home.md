@@ -1,7 +1,7 @@
 [Overview](Overview)  
 [Build Intructions](Build Instructions)  
 [User Manual](User-manual)  
-[Implementation In Detail - for developers](Implementation In Detail)  
+[Implementation Details - for developers](Implementation In Detail)  
 [Implementation In Files](Implemenatation In Files)  
 [Notes](Notes)  
 [References](References)  
