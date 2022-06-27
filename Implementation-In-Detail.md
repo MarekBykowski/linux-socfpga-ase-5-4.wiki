@@ -15,7 +15,7 @@ The figure above shows the two sub-regions (Memory 1 and Memory 2) of Corrtex-A5
 NOTE: Generally MMU for Cortex-A53 can be disabled (such as immidiately after reset), aka is off, then identity mapping is valid, that is the VA is the same as the PA. However we don't consider such a scenario as the extender driver is running Linux kernel that always operates with the MMU on (preciesely after configuring translation tables and turnning the MMU on that happens early on).
 Such a mapping as described above is Static that is must be set upfront. Typically, the windows are a scarce resource, are in a low number that doesn't allow to address the whole FPGA space. Therefore to address the whole range they must be used on-demand. The on-demand takes adavantage of MMU aborts falling to a Synchronous exception, one of the four the A53 takes. 
 
-The A53 defines two translation regimes, el0 (el - exception level), and el1, referred to typically as user- and kernel-space translation tables. The aborts at each of them are taken differently hence does the ASE to them.
+The A53 defines two translation regimes, el0 (el - exception level), and el1, referred to typically as user- and kernel-space translation tables. The aborts at each of the levels are taken bit differently so does the ASE work to them differently too.
 
 ## Window Management
 
