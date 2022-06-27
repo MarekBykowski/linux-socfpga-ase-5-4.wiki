@@ -95,6 +95,19 @@ Despite the differences at the levels the common part is window management. The 
 
 The above is not utterly true unfortunately. The lists manipulation is common but the windows are devided into the el0 and el1 and have no linkage whatsever, that is a window from any of the lists at el0 cannot be migrated to any of the lists at el1 and vice versa. The reason for it is the mapping from el1 supports hard irq context wheras the mapping from el0 does not resulting with the different locks are used. As the locks protect the lists manipulation the windows cannot be used interchangably by simply moving a window from a free list of el0 to the allocated from el1. 
 
+Currently the widnows taken from the device-tree is devided qually to el1 and el0. Code parts managing it is in `drivers/misc/intel_extender.c`:
+```text
+if (curr_window < num_of_windows / 2) {                    
+        dev_dbg(extender->dev, "add win%d to el1\n",       
+                win->win_num);                             
+        list_add(&win->list, &extender->el1.free_list);    
+} else {                                                   
+        dev_dbg(extender->dev, "add win%d to el0\n",       
+                win->win_num);                             
+        list_add(&win->list, &extender->el0.free_list);    
+}
+```
+
 ## Print the windows on each of the lists
 
 The driver maintains two lists for each level (el), the allocated and free, giving the four lists all together. To see what windows are on what lists you can run:
