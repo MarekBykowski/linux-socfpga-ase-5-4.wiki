@@ -37,7 +37,7 @@ void __iomem *base = *(void __iomem **)(&pdev->dev)->platform_data;
 
 # Kernel changes that may affect the extender port to higher Linux version
 
-One of them is a change in how the 5-level page translation lookup conforming to the generic is adopted to arm64 that supports up to 4 levels:
+One of them is a change in how the 5-level page translation lookup, conforming to the generic, got adopted to arm64 supporting up to 4 levels:
 
 > 5.10
 > pgd_t *pgdp;
