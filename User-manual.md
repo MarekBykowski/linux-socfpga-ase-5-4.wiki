@@ -138,7 +138,7 @@ If you happen to get passed the test list on the screen at any time you can type
 
 # Print the windows on each of the lists
 
-The driver maintains two lists for each level (el), the allocated and free, giving the four lists all together taking there are two exceptions. To see what windows are on what lists you can run:
+The driver maintains two lists for each level (el), the allocated and free. To see what windows are on what lists you can run:
 
 ```text
 d=`find /sys/devices/platform -name "*extender"`; cd $d; ar=(el*)
