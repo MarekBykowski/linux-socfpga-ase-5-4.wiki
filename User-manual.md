@@ -32,10 +32,10 @@ root@agilex:~# cat /sys/kernel/debug/tracing/trace
    systemd-udevd-199     [002] ....    19.982660: extender_fault_handler_exit: (el1) resolved paging request at VA ffffbd8012000000
 ```
 
-To learn more on trace events read on:
-Part 1 : http://lwn.net/Articles/379903/   
-Part 2 is http://lwn.net/Articles/381064/  
-Part 3 is http://lwn.net/Articles/383362/  
+To learn more on the trace events read on:
+Part 1 http://lwn.net/Articles/379903/   
+Part 2 http://lwn.net/Articles/381064/  
+Part 3 http://lwn.net/Articles/383362/  
 
 # Test extender
 
