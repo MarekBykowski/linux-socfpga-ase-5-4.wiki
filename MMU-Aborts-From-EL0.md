@@ -46,6 +46,8 @@ for (vma = mm->mmap; vma; vma = vma->vm_next)
 
 ```
 
+Also note, becase with the /dev/intel_extender device we target to access the whole FPGA area there is no device-tree required and used by the driver.
+
 For knowing anything beyond the above please read the code and comments in `intel_extender_el0_fault():drivers/misc/intel_extender.c`
 
 # rdma
@@ -103,10 +105,12 @@ index adb08c3fc085..da5f9596d6cc 100644
  void uverbs_user_mmap_disassociate(struct ib_uverbs_file *ufile)
 ```
 
-What is happening above we simply replace a pagfault handler from the original the RDMA had to ours. Note, the original handler served a situation in which the PCIe memory is zapped when the device gets hot unplugged. Read on a comment from the source file.
+What is happening above we simply replaced a pagfault handler from the original the RDMA had to ours. Note, the original handler served a situation in which the PCIe memory is zapped when the device gets hot unplugged. Read on a comment from the source file:
 
 *"When the device is hot-unplugged we 'zap' the mmaps in user space to point to the zero page and allow the hot unplug to proceed. This is necessary for cases like PCI physical hot unplug as the actual BAR 
 memory may vanish after this and access to it from userspace could MCE."*
+
+By swapping the handlers to ours we literally discarded the feature above.
 
 It also takes advantage of the upper nibble signalization (https://gitlab.shared.pub.tds.tieto.com/AsePhaseTwo/linux-socfpga-ase-5-4/-/wikis/MMU-Aborts-From-EL1#signalization-of-the-fpga-area-to-the-extender). 
 
