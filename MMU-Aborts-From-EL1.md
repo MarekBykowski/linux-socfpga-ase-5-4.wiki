@@ -68,7 +68,7 @@ The virtual address the extender returns with is calculated as the offset from t
 
 EXETNDER_START through EXTENDER_END are calculated at run time so does the VMALLOC - for the extender map area being taken off the VMALLOC. However, typically they remain the same from run to run.
 
-You can inspect the extender memory map to the FPGA from /proc/iomem. 0xxxx_8xxx_xxxx_xxxx indicates the mapping request has been intercepted by the extender and is going through the extender driver.
+You can inspect the extender memory map to the FPGA from /proc/iomem. 0xxxx_8xxx_xxxx_xxxx (or 8xxxxxxxxxxx below) indicates the mapping request has been intercepted by the extender and is going through the extender driver.
 
 ```text
 800000080000-800000087fff : 800020000000.pcie Cra                                                 
