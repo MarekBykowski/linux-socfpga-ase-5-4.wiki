@@ -108,7 +108,7 @@ What is happening above we simply replace a pagfault handler from the original t
 *"When the device is hot-unplugged we 'zap' the mmaps in user space to point to the zero page and allow the hot unplug to proceed. This is necessary for cases like PCI physical hot unplug as the actual BAR 
 memory may vanish after this and access to it from userspace could MCE."*
 
-It also takes advantage of the upper nibble signalization (read on here). 
+It also takes advantage of the upper nibble signalization (https://gitlab.shared.pub.tds.tieto.com/AsePhaseTwo/linux-socfpga-ase-5-4/-/wikis/MMU-Aborts-From-EL1#signalization-of-the-fpga-area-to-the-extender). 
 
 ```text
 diff --git a/mm/memory.c b/mm/memory.c
