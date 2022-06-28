@@ -32,7 +32,7 @@ root@agilex:~# cat /sys/kernel/debug/tracing/trace
    systemd-udevd-199     [002] ....    19.982660: extender_fault_handler_exit: (el1) resolved paging request at VA ffffbd8012000000
 ```
 
-To learn more on the trace events read on:
+To learn more on the trace events read on:  
 Part 1 http://lwn.net/Articles/379903/   
 Part 2 http://lwn.net/Articles/381064/  
 Part 3 http://lwn.net/Articles/383362/  
@@ -107,7 +107,7 @@ el0_rdma_lots_of_tests
 run_all                                                                                      
 ```
 
-It tells us the System Capabilites, namely how many CPUs have been brought up and what FPGA addresses the four RAMs are. Then it lists all the testcases ity has available. To run a test you can copy any test from the screen to the cmdline and return. When you type `run_all` all the test listed will be run.
+It tells us the System Capabilities, namely how many CPUs have been brought up and what FPGA addresses the four RAMs are at. Then it lists all the testcases it has available. To run a test you can copy any test from the screen to the cmdline and return. When you copy or type `run_all` all the test listed will be run.
 
 To illustrate, if you type or copy `el1_run_on_one_cpu` a memtest testing a single FPGA RAM running on a single CPU will be run. If you happen to enable debugging, `#define DEBUG`, and have the extender trace call stabbed, you may see something as follows:
 
@@ -134,11 +134,11 @@ root@agilex:~# el1_run_on_one_cpu
 root@agilex:~# 
 ```
 
-At any time you can type `print_tests` printing again the all tests available.
+If you happen to get passed the test list on the screen at any time you can type `print_tests` printing again the all tests available.
 
 # Print the windows on each of the lists
 
-The driver maintains two lists for each level (el), the allocated and free, giving the four lists all together. To see what windows are on what lists you can run:
+The driver maintains two lists for each level (el), the allocated and free, giving the four lists all together taking there are two exceptions. To see what windows are on what lists you can run:
 
 ```text
 d=`find /sys/devices/platform -name "*extender"`; cd $d; ar=(el*)
