@@ -1,10 +1,10 @@
 [**HOME**](Home) » [**Implementation Details**](Implementation-Details) » MMU aborts from el0
 
-Unfortunately the integration of the extender fault handler for el0 is rather individual, case by case, though the principles are the same. We have here two cases the el0 fault handler has been integrated shown below. The extender driver typically registers the mmap, a handler 
+Unfortunately the integration of the extender fault handler for el0 is rather individual, case by case, though the same principles are behind, namely we reserve the virtual space the physical address will be mapped to, we don't map anything upfront and install a pagefault handler. The page fault is thrown, catched, and resolved by the pagefault handler by means of mapping from the PA of the window to VA reserved and then the ASE controls steer the window to the appropriate FPGA address. We have here two cases, devmem and rdma, the extender integration around are described below in detail.
 
 # devmem
 
-The extender has been integrated into /dev/mem device types (drivers/char/mem.c) used to access areas of physical memory. As the /dev/mem allows to access the whole physical memory the system has, the /dev/intel_extender device (as we named it after the extender) allows to access the whole FPGA adress space.
+The extender has been integrated into /dev/mem device types (drivers/char/mem.c) used to access areas of physical memory. As the /dev/mem allows to access the whole physical memory the system has, the /dev/intel_extender device (as we named the device after the extender) allows to access the whole FPGA address space.
 
 To use the /dev/intel_extender we have created a user-space app https://gitlab.shared.pub.tds.tieto.com/AsePhaseTwo/ase_facilities/-/blob/master/extender_el0/devmem.c. that opens the device file and creates a new mapping in the virtual address space of the devemem app.
 
@@ -13,14 +13,14 @@ fd = open(/dev/intel_extender,...);
 addr = mmap(NULL, 0x1000 /*length*/, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0x20_0000_0000 /*offset*/);
 ```  
 
-The mmap() syscall invokes svc (supervisor call) causing the CPU to take an svc exception in el1 calling then to `do_mmap():mm/mmap.c`. `do_mmap()` creates a single vma (virtual address space) and calls the mmap handler:
+The mmap() syscall invokes svc (supervisor call) causing the CPU to take an svc (Supervisor Call) exception in el1 and calls then to the respective handler `do_mmap():mm/mmap.c`. `do_mmap()` creates a single vma (virtual address space) and calls the mmap handler:
 
 ```text
 const struct file_operations __maybe_unused intel_extender_el0_fops = {
         .mmap           = mmap_intel_extender_el0,
 ```  
 
-However, in the handler `mmap_intel_extender_el0()` we don't map anything, we only register a pagefault handler `intel_extender_el0_fault()`
+Typically, the drivers in the handler map from PA to VA using `remap_pfn_range()`, however not us. We instead only register a pagefault handler `intel_extender_el0_fault()` in the handler `mmap_intel_extender_el0()` 
 
 ```text
 const struct vm_operations_struct intel_extender_el0_ops = {  
@@ -29,7 +29,7 @@ const struct vm_operations_struct intel_extender_el0_ops = {
 };     
 ```                                                       
                                                              
-The pagefault handler `intel_extender_el0_fault()` will be invoked on MMU abort occurance. In there we do the standard, namely map from PA to the vma reserved before, and steer the window to the aporpriate address within the FPGA.
+When the fault arises the pagefault handler `intel_extender_el0_fault()` will be invoked resolving the fault.
 
 Out if interest, we can iterate over all the vmas of the task with:
 
@@ -50,7 +50,7 @@ For knowing anything beyond the above please read the code and comments in `inte
 
 # rdma
 
-Integration of the extender driver around rdma took literaly a few lines
+Integration of the extender driver around rdma took literaly a few lines:
 
 ```text
 diff --git a/drivers/infiniband/core/uverbs_main.c b/drivers/infiniband/core/uverbs_main.c
@@ -102,15 +102,14 @@ index adb08c3fc085..da5f9596d6cc 100644
  
  void uverbs_user_mmap_disassociate(struct ib_uverbs_file *ufile)
 ```
-What is happening above we simply replace a pagfault handler from the original the RDMA had to ours. Note, the original handler served a situation in which the PCIe memory is zapped when the device gets hot unplugged. Read a coment from the source file.
 
-> When the device is hot-unplugged we 'zap' the mmaps in user space to point 
-> to the zero page and allow the hot unplug to proceed.                      
->                                                                            
-> This is necessary for cases like PCI physical hot unplug as the actual BAR 
-> memory may vanish after this and access to it from userspace could MCE.
+What is happening above we simply replace a pagfault handler from the original the RDMA had to ours. Note, the original handler served a situation in which the PCIe memory is zapped when the device gets hot unplugged. Read on a comment from the source file.
 
-It also takes advantage of the upper nibble singalization (read on here). 
+*"When the device is hot-unplugged we 'zap' the mmaps in user space to point to the zero page and allow the hot unplug to proceed. This is necessary for cases like PCI physical hot unplug as the actual BAR 
+memory may vanish after this and access to it from userspace could MCE."*
+
+It also takes advantage of the upper nibble signalization (read on here). 
+
 ```text
 diff --git a/mm/memory.c b/mm/memory.c
 index c432e7c76445..74990fec3f9e 100644
