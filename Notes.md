@@ -64,4 +64,4 @@ The commit introducing the change is:
 >     level where appropriate, replace 5level-fixup.h with pgtable-nop4d.h and
 >     remove __ARCH_USE_5LEVEL_HACK.
 
-It is worth to take a note of when porting the extender from Linux version 5.4 to greater.
+It is worth to take a note of it when porting the extender from Linux version 5.4 to greater.
