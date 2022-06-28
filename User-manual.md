@@ -152,4 +152,18 @@ el0_free > 16:2010000000 17:2011000000 18:2012000000 19:2013000000 20:2014000000
 el1_allocated > 0:2000000000 1:2001000000 2:2002000000 3:2003000000 
 el1_free > 4:2004000000 5:2005000000 6:2006000000 7:2007000000 8:2008000000 9:2009000000 10:200a000000 11:200b000000 12:200c000000 13:200d000000 14:200e000000 15:200f000000 
 ```
-The windows are printed by its number (each window get a unique number at population time) and the address they are at, namely xx:yy_yyyy_yyyy.
+The windows are printed by its number (each window gets a unique number at population time) and the physical address it is at, namely xx:yy_yyyy_yyyy. Shall you have other fields shown feel free to amend in the code `drivers/misc/intel_extender.c`:
+
+```text
+static ssize_t show_list(struct device *dev, char *buf, struct list_head *lh)
+{
+        struct window_struct *win;
+        int len = 0;
+
+        list_for_each_entry_reverse(win, lh, list)
+                len += sprintf(buf + len, "%u:%llx ",
+                               win->win_num, win->phys_addr);
+
+        return len;
+}
+```
