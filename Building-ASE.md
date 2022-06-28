@@ -14,7 +14,7 @@ To build extender driver use one of the two defconfigs, debug extender_debug_def
 
 ```text
 make extender_defconfig
-make -j 8 ARCH=arm64 CROSS_COMPILE=aarch64-linux-
+make -j 8
 ```
 
 where *-j* is the number of CPUs to be used in parallel for building.
