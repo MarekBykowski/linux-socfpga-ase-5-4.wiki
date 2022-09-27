@@ -38,4 +38,4 @@ export CROSS_COMPILE=aarch64-none-linux-gnu-
 ```
 
 [[Building ASE]]  
-[[Building rootfs apps talking to ASE]]  
+[[Building rootfs apps]]  
