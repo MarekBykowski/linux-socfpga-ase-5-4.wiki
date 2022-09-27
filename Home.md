@@ -1,5 +1,5 @@
 [Overview](Overview)  
-[Build Intructions](Build Instructions)  
+[Build Intructions](Build Instructions)
 [User Manual](User-manual)  
 [Implementation Details - for developers](Implementation Details)  
 [Implementation In Files](Implemenatation In Files)  
