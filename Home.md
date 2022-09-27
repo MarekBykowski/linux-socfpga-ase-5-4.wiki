@@ -2,6 +2,6 @@
 [[Build Instructions]]   
 [[User Manual]]  
 [[Implementation Details - for developers]]  
-[[Implementation In Files]]  
+[[Implemenatation In Files]]  
 [[Notes]]  
 [[References]]  
