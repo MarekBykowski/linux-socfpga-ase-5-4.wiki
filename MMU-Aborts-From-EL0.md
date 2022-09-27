@@ -1,6 +1,6 @@
 [**HOME**](Home) » [**Implementation Details**](Implementation-Details) » MMU aborts from el0
 
-Unfortunately the integration of the extender fault handler for el0 is rather individual, case by case, though the same principles are behind, namely we reserve the virtual space the physical address will be mapped to, we don't map anything upfront and install a pagefault handler. The page fault is thrown, catched, and resolved by the pagefault handler by means of mapping from the PA of the window to VA reserved and then the ASE controls steer the window to the appropriate FPGA address. We have here two cases, devmem and rdma, the extender integration around are described below in detail.
+Unfortunately the integration of the extender fault handler for el0 is rather individual, case by case, though the same principles are behind, namely we reserve the virtual space the physical address will be mapped to, we don't map anything upfront and install a pagefault handler. The page fault is thrown, catched, and resolved by the pagefault handler by means of mapping from the PA of the window to VA reserved and then the ASE controls steer the window to the appropriate FPGA address. We have here two cases, devmem and rdma, the extender integration around them is described below in detail.
 
 # devmem
 
