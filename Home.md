@@ -1,5 +1,5 @@
 [[Overview]]  
-[[Build Intructions]]  
+[[Build Instructions]]   
 [[User Manual]]  
 [[Implementation Details - for developers]]  
 [[Implementation In Files]]  
