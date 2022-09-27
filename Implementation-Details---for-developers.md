@@ -29,4 +29,4 @@ if (curr_window < num_of_windows / 2) {
 }
 ```
 
-The extender has been equipped with a facility to inspect what lists the windows are, wethear there are on the free or allocated list at el0 or el1. See https://gitlab.shared.pub.tds.tieto.com/AsePhaseTwo/linux-socfpga-ase-5-4/-/wikis/User-manual#print-the-windows-on-each-of-the-lists
+The extender has been equipped with a facility to inspect what lists the windows are, wethear there are on the free or allocated list at el0 or el1. See https://github.com/MarekBykowski/linux-socfpga-ase-5-4/wiki/User-manual#print-the-windows-on-each-of-the-lists
