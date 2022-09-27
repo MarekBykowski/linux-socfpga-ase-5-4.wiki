@@ -4,7 +4,7 @@
 To get a local copy of the rootfs apps source tree, check out the tip of the ***master*** branch:
 
 ```
-git clone -b master git@gitlab.shared.pub.tds.tieto.com:AsePhaseTwo/ase_facilities.git
+git clone -b master git@github.com:MarekBykowski/linux-socfpga-ase-el0.git
 ```
 
 # Building and deploying the apps and scripts:
