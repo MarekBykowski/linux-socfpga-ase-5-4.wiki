@@ -7,7 +7,7 @@ As the Cortex-A53 defines two translation regimes, el0 (el - exception level), a
 [[MMU aborts from el0]]  
 [[MMU aborts from el1]]  
 
-Nonetheless, there the common parts and Window Management is one of them. Read on...
+Nonetheless, there are the common parts and Window Management is one of them. Read on...
 
 # Window Management
 
