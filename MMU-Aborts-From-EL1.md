@@ -46,7 +46,7 @@ The most promising candidate area we can take the space off is VMALLOC, for the 
 
 From a different angle, the available system space under the assumptions of above is 512 * PGDs (Page Global Directories). Each PGD entry spans over a 512G range giving all together 256TB. We take out 128 PGDs, that is 64TB. So we take one third of it - quite a lot :smile:. TODO: check what is the typical occupancy of the VMALLOC area and if we affect the VMALLOC by the change. Answering from experimenting to date for a few months - the system should not be affected.
 
-![Inline image](/images/el1_extender_map_area.png)
+![Inline image](images/el1_extender_map_area.png)
 
 ## Signalization of the FPGA area to the extender
 
