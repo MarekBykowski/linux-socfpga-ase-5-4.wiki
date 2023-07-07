@@ -4,7 +4,7 @@ The ASE device (Intel’s FPGA IP) allows to access a larger address map than th
 
 The goal of the driver's operation is nicely described by Kris Chaplin at kris.chaplin@intel.com *We have an ARM Cortex-A53-based device that has a bridge to custom FPGA logic with a limited address span, and we are looking to address more range than this bridge has capacity for in a way that is transparent to the operating system, or more specific a set of device drivers in the OS that cannot/will not be modified.*  
 
-![Inline image](/images/ase-overview.png)
+![Inline image](images/ase-overview.png)
 
 The figure above shows the two sub-regions (Memory 1 and Memory 2) of Corrtex-A53 (referred to as A53 on occasion) are mapped to the two sub-spaces of FPGA (respective Memories on the right hand side). Virt. Addr. (VA) of A53 is mapped through the means of the Memory Management Unit (MMU) to the (fixed) Phys. Addr. (PA) of the ASE window. The ASE window in turn is mapped (steered) to the FPGA Memory via ASE.
 
