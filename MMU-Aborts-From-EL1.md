@@ -11,14 +11,14 @@ Take the extender trace call, `extender_trace_call():include/linux/intel_extende
 ```
 
 What is happening there is `intel_extender_do_memtest` writes (and reads) at some RAM addresses that aren't mapped. That results with the CPU taking the fault exception in el1 `el1_da` (el1 - exception level 1, da - data abort) and after some the fault handler `intel_extender_el1_fault` takes in. Throughout the handler we:
-- check if the faulting address is ours, that is if falls into the extender map area and if so we continue, if not we exit (and don't care) as the fault isn't ours
+- check if the faulting address is ours, that is if falls into the extender map area, if so we continue, if not we exit and don't care as the fault isn't ours
 - take a window
 - resolve the fault by mapping from the faulting addr to the PA of the window taken
-- and steering the window to the FPGA address sought by the means of the ASE
+- finally steer the window taken to the FPGA address sought by means of the ASE
 
 There is one main principle commanding the mapping, the offset within the VA is the same as the offset within the FPGA, that is `Virt. Add. Offset = FPGA Offset` (figure below). 
 
-![Inline image](/images/el1_algorithm.png)
+![Inline image](images/el1_algorithm.png)
 
 Now let's elaborate onto realization. To be able to address that we must find and reserve a potentially a great virtual address space dedicated to the extender. Its size must be the size of the FPGA memory space. Let us have a look at the memory layout for aarch64 Linux (taken from the `Documentation/arm64/memory.rst`):
 
