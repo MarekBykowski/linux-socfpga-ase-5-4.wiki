@@ -2,7 +2,7 @@
 
 # Fetching a tool-chain
 
-We are using a tool chain U-Boot fetches [*readme*](https://source.denx.de/u-boot/u-boot/-/blob/master/tools/buildman/README). So first clone u-boot then:
+We are using a tool chain U-Boot fetches and the way it fetches [*readme*](https://source.denx.de/u-boot/u-boot/-/blob/master/tools/buildman/README). So first clone u-boot then:
 
 ```text
 $ cd u-boot/buildman; ./buildman --fetch-arch=list
