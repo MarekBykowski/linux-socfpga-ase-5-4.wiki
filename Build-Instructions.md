@@ -2,10 +2,10 @@
 
 # Fetching a tool-chain
 
-We are using a tool chain from U-Boot [*readme*](https://source.denx.de/u-boot/u-boot/-/blob/master/tools/buildman/README). Quick steps are:
+We are using a tool chain U-Boot fetches [*readme*](https://source.denx.de/u-boot/u-boot/-/blob/master/tools/buildman/README). So first clone u-boot then:
 
 ```text
-$ ./buildman --fetch-arch=list
+$ cd u-boot/buildman; ./buildman --fetch-arch=list
 Checking: https://www.kernel.org/pub/tools/crosstool/files/bin/x86_64/9.2.0/
 Checking: https://www.kernel.org/pub/tools/crosstool/files/bin/x86_64/7.3.0/
 Checking: https://www.kernel.org/pub/tools/crosstool/files/bin/x86_64/6.4.0/
