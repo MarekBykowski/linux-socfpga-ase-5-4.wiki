@@ -2,7 +2,7 @@
 
 # Designing the Intel extender driver  
 
-As the Cortex-A53 defines two translation regimes, el0 (el - exception level), and el1, referred to typically as user- and kernel-space translation tables (or page tables) the aborts at each of the levels are treated diffrently so that the ASE works differently with them. Not to mention the extender with its implementation must fit into the Linux MMU fault system/sub-system, or better phrased, to a set of mechanisms and routines the Linux defines for them, which also holds differences across the levels.
+As the Cortex-A53 defines two translation regimes, `el0` (`el - exception level`), and `el1`, referred to typically as user- and kernel-space translation tables (or page tables) the aborts at each of the levels are treated diffrently so that the ASE works differently with them. Not to mention the extender with its implementation must fit into the Linux MMU fault system/sub-system, or better phrased, to a set of mechanisms and routines the Linux defines for them, which also holds differences across the levels.
 
 [[MMU aborts from el0]]  
 [[MMU aborts from el1]]  
