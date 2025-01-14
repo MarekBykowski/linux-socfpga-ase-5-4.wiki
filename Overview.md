@@ -6,7 +6,7 @@ The goal of the driver's operation is nicely described by Kris Chaplin at kris.c
 
 ![Inline image](images/ase-overview.png)
 
-The figure above shows the two sub-regions (Memory 1 and Memory 2) of Corrtex-A53 (referred to as A53 on occasion) are mapped to the two sub-spaces of FPGA (respective Memories on the right hand side). Virt. Addr. (VA) of A53 is mapped through the means of the Memory Management Unit (MMU) to the (fixed) Phys. Addr. (PA) of the ASE window. The ASE window in turn is mapped (steered) to the FPGA Memory via ASE.
+The figure above shows the two sub-regions (Memory 1 and Memory 2) of Cortex-A53 (referred to as A53) are mapped to the two sub-spaces of FPGA (respective Memories on the right hand side). Virt. Addr. (VA) of A53 is mapped through the means of the Memory Management Unit (MMU) to the (fixed) Phys. Addr. (PA) of the ASE window. The ASE window in turn is mapped (steered) to the FPGA Memory via ASE.
 
 Such a mapping as described above is Static that is must be set upfront. Typically, the windows are a scarce resource, are in a low number that doesn't allow to address the whole FPGA space. To overcome the limitation the windows must be used on-demand. The on-demand takes advantage of MMU aborts falling to a Synchronous exception, one of the four on the A53 ARMv8-A architecture, and resolving them in an exception handler associated with the aborts.
 
