@@ -10,7 +10,7 @@ git clone -b extender git@github.com:MarekBykowski/linux-socfpga-ase-5-4.git
 
 # Extender defconfigs    
 
-To build extender driver use one of the two defconfigs, debug extender_debug_defconfig or production extender_defconfig respectively. The debug defconfig enables some of the features from kernel hacking while the production defconfig doesn't have them.
+To build the `extender driver` use one of the two defconfigs, a debug `extender_debug_defconfig` or production `extender_defconfig` respectively. The debug defconfig enables some of the features from kernel hacking while the production defconfig does not.
 
 ```text
 make extender_defconfig
