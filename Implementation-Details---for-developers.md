@@ -15,7 +15,7 @@ Despite the differences at the levels the common part is window management. The 
 
 The above is not utterly true unfortunately. The lists manipulation is common but the windows are divided into the el0 and el1 and have no linkage whatsoever between, that is a window from any of the lists at el0 cannot be migrated to any of the lists at el1 and vice versa. The reason for it is the mapping from el1 supports hard irq context whereas the mapping from el0 does not, the locks are different then. Note though there is no reason such a mechanism cannot be implemented but it would have to take account of the lock characteristics. Again, good examples of which can be found in the page management part of the Linux kernel (pageout daemon, zone watermarks, etc.) [5].
 
-As of the present state of the implementation the windows taken from the device-tree is divided qually to el1 and el0. Code parts managing it is in `drivers/misc/intel_extender.c`:
+As of now the windows (described in the device-tree) is divided qually to `el1` and `el0`. Code parts managing it is in `drivers/misc/intel_extender.c`:
 
 ```text
 if (curr_window < num_of_windows / 2) {                    
